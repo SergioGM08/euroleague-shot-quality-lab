@@ -26,7 +26,7 @@ no dice quién lo hace mejor. El xP separa las dos cosas: un triple de esquina e
 el 45 % de las veces y vale 0,45 × 3 = **1,35 puntos**; un tiro de 4,5 m vale
 **0,77**.
 
-**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones en curso: motor, jornadas 1-18 reconstruidas y evaluadas, y tarea diaria en la nube que congela cada jornada desde la 19 (D23). Falta la pestaña de previsiones de la app.
+**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones en curso: motor, jornadas 1-18 reconstruidas y evaluadas, y tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23). Falta la pestaña de previsiones de la app.
 
 ---
 
@@ -138,7 +138,7 @@ API Euroliga ─► tiros + play-by-play ─► contexto ─► xP (GAM) ─► 
  ingest_chunked    data/raw/            features    compute_xp    players (PyMC)   dmm     app/
                                                          │
                                                          └─► previsión por jornada ─► forecasts/
-                                                              (tarea diaria en la nube)
+                                                              (GitHub Actions, cada día)
 ```
 
 1. **Datos** (`src/elsq/ingest_chunked.py`): descarga partido a partido, reanudable.
@@ -150,7 +150,7 @@ API Euroliga ─► tiros + play-by-play ─► contexto ─► xP (GAM) ─► 
 5. **Roles** (`src/elsq/style.py`, `src/elsq/dmm.py`): tabla de estilo y mezcla de recuentos.
 6. **App** (`app/`): Streamlit y Plotly; `core.py` tiene la lógica sin Streamlit, para los tests.
 7. **Previsiones** (`src/elsq/forecast.py`, `scripts/forecast.py`,
-   `scripts/daily_update.py`): una tarea programada descarga cada día los partidos
+   `scripts/daily_update.py`): un workflow de GitHub Actions descarga cada día los partidos
    nuevos, congela la jornada siguiente cuando falta poco para que empiece y evalúa
    las anteriores.
 
@@ -184,7 +184,7 @@ python scripts/forecast.py reconstruct --rounds 1-18   # previsiones reconstruid
 python scripts/forecast.py evaluate                    # evaluación
 ```
 
-- Actualización diaria (lo que hace la tarea en la nube): `python scripts/daily_update.py`
+- Actualización diaria (lo que hace GitHub Actions): `python scripts/daily_update.py`
 - Tests: `python -m pytest tests`
 
 ### Estructura
@@ -352,7 +352,7 @@ green is better than usual and red, worse.
 5. **Roles** (`src/elsq/style.py`, `src/elsq/dmm.py`): style table and count mixture.
 6. **App** (`app/`): Streamlit and Plotly; `core.py` holds the logic without Streamlit, for testing.
 7. **Forecasts** (`src/elsq/forecast.py`, `scripts/forecast.py`,
-   `scripts/daily_update.py`): a scheduled task downloads new games every day,
+   `scripts/daily_update.py`): a GitHub Actions workflow downloads new games every day,
    freezes the next round shortly before it starts and evaluates the previous ones.
 
 ### Setup and running it

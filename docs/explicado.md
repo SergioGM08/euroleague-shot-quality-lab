@@ -280,7 +280,7 @@ La app no entrena ningún modelo, solo lee resultados ya calculados, así que va
 - **Copiar partidos reales, no una fórmula.** Una distribución de Poisson para el número de tiros se queda corta: los minutos cambian mucho de un partido a otro (faltas, rotaciones, partidos decididos). Copiar sus partidos recientes recoge esa variación tal cual.
 - **Su nivel con lo sabido hasta ese día.** Usamos la temporada anterior y lo jugado esta temporada hasta la jornada anterior, con el mismo freno de siempre a quien tira poco. El modelo de tiro no se vuelve a entrenar.
 - **Frente a sí mismo.** El rango es el de ese jugador, no el de la liga: un percentil 90 de un suplente y uno de una estrella significan lo mismo, "mucho mejor de lo que suele hacer".
-- **Congelado en GitHub.** Una tarea en la nube descarga los partidos cada día, congela la jornada siguiente cuando faltan menos de 36 horas y lo sube al repositorio. La fecha del commit demuestra que la previsión es anterior al partido, y no hace falta tener el PC encendido.
+- **Congelado en GitHub.** Una tarea automática de GitHub (GitHub Actions, gratis y sin depender de nadie) descarga los partidos cada día, congela la jornada siguiente cuando faltan menos de 36 horas y lo sube al repositorio. La fecha del commit demuestra que la previsión es anterior al partido, y no hace falta tener el PC encendido.
 
 **Qué esperábamos.** Que el 80 % de las actuaciones cayeran dentro del rango, y que ganáramos a una referencia sencilla (su media de los últimos 15 partidos, más o menos su variación habitual), aunque por poco: en un solo partido manda el azar.
 
