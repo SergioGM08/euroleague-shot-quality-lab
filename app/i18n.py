@@ -5,7 +5,7 @@ LANGS = {"es": "Español", "en": "English"}
 T = {
     "es": {
         "title": "EuroLeague Shot Quality Lab",
-        "subtitle": "Calidad de tiro en la Euroliga: puntos esperados (xP) de cada tiro, desde la 2015-16",
+        "subtitle": "¿Quién elige buenos tiros y quién los mete? Euroliga desde la 2015-16",
         "lang": "Idioma",
         "season": "Temporada",
         "season_note_2019": "La 2019-20 se cortó por la COVID: no entra en el entrenamiento ni tiene roles.",
@@ -19,7 +19,7 @@ T = {
         "inc_buzzer": "Incluir tiros sobre la bocina (≤ 3 s en el cuarto)",
         "inc_heave": "Incluir tiros desde medio campo",
         "inc_garbage": "Incluir minutos de la basura",
-        "approx_badge": "Has quitado algunos tiros: el PAx ajustado se ha recalculado al momento con un método rápido, casi idéntico al oficial (ver Metodología).",
+        "approx_badge": "Has quitado algunos tiros: los «puntos de más» se han recalculado al momento. El resultado es casi idéntico al oficial (detalle en Metodología).",
         "tab_map": "Mapa de tiros",
         "tab_rank": "Ranking",
         "tab_player": "Ficha de jugador",
@@ -33,9 +33,9 @@ T = {
         "search_player": "Buscar jugador",
         "search_team": "Buscar equipo",
         "shots": "Tiros",
-        "xp_shot": "xP por tiro",
+        "xp_shot": "Calidad de sus tiros",
         "pps": "Puntos por tiro",
-        "pax100": "PAx por 100 tiros",
+        "pax100": "Puntos de más por cada 100 tiros",
         "no_data": "No hay tiros con estos filtros.",
         "rank_sort": "Ordenar por",
         "rank_sort_pax": "Quién mete más de lo esperado",
@@ -57,7 +57,7 @@ T = {
         "pct_role": "Su rol",
         "pct_league": "Toda la liga",
         "pct_group": "Grupo de comparación: {n} jugadores con al menos {m} tiros.",
-        "pct_note": "Las variables de estilo usan todos los tiros; xP por tiro y PAx respetan los tiros que hayas quitado.",
+        "pct_note": "Las barras de estilo usan todos los tiros; la calidad de sus tiros y el acierto tienen en cuenta los tiros que hayas quitado.",
         "m_pct_triple": "% triples",
         "m_pct_pintura": "% en la pintura",
         "m_pct_media": "% media distancia",
@@ -78,10 +78,11 @@ T = {
         "c_ft": "TL por tiro",
         "c_seg": "% segundas oportunidades",
         "c_prob": "Encaje en el rol",
+        "method_intro": "Esta pestaña es para quien quiera el detalle técnico. Para usar la app no hace falta: basta con la «Guía rápida» de arriba.",
         "method_md": """
-**xP (puntos esperados).** Para cada tiro se estima la probabilidad de anotarlo con un modelo aditivo (GAM con P-splines) que usa la posición en la pista y el contexto reconstruido desde el play-by-play (segundos de posesión, cómo empezó, reloj, marcador). xP = probabilidad × valor del tiro. Cada temporada la calcula un modelo que no la ha visto.
+**xP (puntos esperados; en la app, «calidad de sus tiros»).** Para cada tiro se estima la probabilidad de anotarlo con un modelo aditivo (GAM con P-splines) que usa la posición en la pista y el contexto reconstruido desde el play-by-play (segundos de posesión, cómo empezó, reloj, marcador). xP = probabilidad × valor del tiro. Cada temporada la calcula un modelo que no la ha visto.
 
-**PAx (puntos sobre lo esperado).** Puntos anotados menos xP. Mide la *conversión*: anotar más o menos de lo que suele anotarse desde esos tiros. El xP por tiro mide la *selección*: lo buenos que son los tiros que elige.
+**PAx (puntos sobre lo esperado; en la app, «puntos de más»).** Puntos anotados menos xP. Mide la *conversión*: anotar más o menos de lo que suele anotarse desde esos tiros. El xP por tiro mide la *selección*: lo buenos que son los tiros que elige.
 
 **Shrinkage bayesiano.** Con pocos tiros, un PAx alto puede ser suerte. Un modelo jerárquico encoge cada jugador hacia la media según su muestra. El ranking usa ese valor, no el p-valor.
 
@@ -124,10 +125,10 @@ T = {
         "cb_more": "anota más",
         "guide_title": "Guía rápida: cómo leer la app",
         "guide_md": """
-- **xP por tiro**: lo que vale de media un tiro como ese en la Euroliga (según dónde y cuándo se lanza). 1,10 son tiros mejores que la media; 0,90, peores. Mide la **selección de tiro**.
-- **PAx por 100 tiros**: puntos de más (+) o de menos (−) frente a lo esperado con esos tiros. **0 es lo normal**; +16 es meter 16 puntos más de lo esperado cada 100 tiros. Mide el **acierto**.
-- **Ajustado**: con pocos tiros, un número alto puede ser suerte, así que el valor ajustado se acerca a 0. El **intervalo** dice entre qué valores está casi seguro su nivel real: cuanto más ancho, menos tiros hay para juzgarle.
-- **Comparación (0 a 100)**: 80 = supera al 80 % de los jugadores con los que se compara (por defecto, los de su mismo rol).
+- **Calidad de sus tiros** (¿elige bien?): lo que vale de media un tiro como los suyos para cualquier jugador de la liga, según desde dónde y en qué situación tira. Una bandeja vale mucho; un tiro forzado de media distancia, poco. Mide **qué tiros elige**, no si los mete.
+- **Puntos de más por cada 100 tiros** (¿los mete?): cuánto más (+) o menos (−) anota de lo que valían esos tiros. **0 es lo normal**; +10 es meter 10 puntos más de lo esperado cada 100 tiros. Fallar un tiro difícil apenas cuenta; fallar una bandeja, mucho.
+- **Con pocos tiros**, un número alto puede ser una racha, así que la app lo acerca a 0. Con «Mostrar margen de duda» ves entre qué valores está casi seguro su nivel real: cuanto más ancho, menos tiros hay para juzgarle.
+- **«Mejor que el 80 %»**: supera al 80 % de los jugadores con los que se compara (en la ficha, por defecto, los de su mismo rol).
 - **Mapas**: el de la izquierda muestra lo buenos que son los tiros de cada zona (amarillo = valen mucho, morado = poco); el de la derecha, si anota más (azul) o menos (rojo) de lo esperado allí.
 - **Previsiones**: antes de cada jornada se guarda el **rango normal** de puntos en tiros de campo de cada jugador (lo que hace en 8 de cada 10 partidos). Después se compara con **su partido típico**, en dos cosas: los **puntos** que anotó y su **puntería**. La puntería mira solo si acertó, teniendo en cuenta lo difíciles que eran sus tiros (fallar un tiro muy difícil apenas cuenta) y su acierto habitual (a un gran tirador se le exige más).
 """,
@@ -142,8 +143,8 @@ T = {
         "h_pax_adj": "Puntos de más (+) o de menos (−) que mete por cada 100 tiros, frente a lo que valían. Con pocos tiros se acerca a 0 para no premiar una racha. La barra dice a qué % de los jugadores de la tabla supera: verde = de los que más; rojo = de los que menos.",
         "h_interval": "Entre estos dos valores está casi seguro (90 %) su nivel real.",
         "h_pct": "80 = supera al 80 % de los jugadores con los que se compara.",
-        "vs_league": "frente a la media de la liga",
-        "pax100_adj": "PAx por 100 tiros (ajustado)",
+        "vs_league": "vs. la media",
+        "pax100_adj": "Puntos de más por cada 100 tiros",
         "q_map_xp": "¿Desde dónde tira y cuánto valen esos tiros?",
         "how_map_xp": "Cómo leerlo: cada hexágono es una zona de la pista. **Tamaño:** cuántos tiros hace desde ahí. **Color:** cuántos puntos da de media un tiro así a cualquier jugador de la liga. Mide si elige buenos tiros, no si los mete.",
         "q_map_dif": "¿Dónde anota más o menos de lo esperado?",
@@ -157,7 +158,7 @@ T = {
         "clear_short": "perfil claro",
         "mixed_short": "a caballo entre dos roles",
         "evo_highlight": "La temporada elegida ({s}) va en color intenso; las demás, más claras.",
-        "role_count": "{n} jugadores-temporada desde 2015-16",
+        "role_count": "{n} casos desde 2015-16 (cada jugador cuenta una vez por temporada)",
         "q_roles_zone": "¿Desde dónde tira cada rol?",
         "how_roles_zone": "Cómo leerlo: cada barra reparte los tiros de un rol entre la pintura, la media distancia y el triple; las tres partes suman 100 %.",
         "z_paint": "Pintura",
@@ -250,7 +251,7 @@ T = {
     },
     "en": {
         "title": "EuroLeague Shot Quality Lab",
-        "subtitle": "Shot quality in the EuroLeague: expected points (xP) for every shot since 2015-16",
+        "subtitle": "Who picks good shots and who makes them? EuroLeague since 2015-16",
         "lang": "Language",
         "season": "Season",
         "season_note_2019": "2019-20 was cut short by COVID: it is not used for training and has no roles.",
@@ -264,7 +265,7 @@ T = {
         "inc_buzzer": "Include buzzer shots (≤ 3 s left in the quarter)",
         "inc_heave": "Include half-court heaves",
         "inc_garbage": "Include garbage time",
-        "approx_badge": "You removed some shots: the adjusted PAx was recomputed instantly with a fast method, almost identical to the official one (see Methodology).",
+        "approx_badge": "You removed some shots: the «extra points» were recomputed instantly. The result is almost identical to the official one (details in Methodology).",
         "tab_map": "Shot map",
         "tab_rank": "Ranking",
         "tab_player": "Player profile",
@@ -278,9 +279,9 @@ T = {
         "search_player": "Search player",
         "search_team": "Search team",
         "shots": "Shots",
-        "xp_shot": "xP per shot",
+        "xp_shot": "Quality of their shots",
         "pps": "Points per shot",
-        "pax100": "PAx per 100 shots",
+        "pax100": "Extra points per 100 shots",
         "no_data": "No shots with these filters.",
         "rank_sort": "Sort by",
         "rank_sort_pax": "Who scores most above expected",
@@ -302,7 +303,7 @@ T = {
         "pct_role": "Their role",
         "pct_league": "Whole league",
         "pct_group": "Comparison group: {n} players with at least {m} shots.",
-        "pct_note": "Style variables use all shots; xP per shot and PAx respect the shots you removed.",
+        "pct_note": "Style bars use all shots; shot quality and shot making take into account the shots you removed.",
         "m_pct_triple": "% threes",
         "m_pct_pintura": "% in the paint",
         "m_pct_media": "% mid-range",
@@ -312,7 +313,7 @@ T = {
         "m_xP_por_tiro": "Shot quality (do they pick well?)",
         "m_PAx_100_bayes": "Shot making (do they score above expected?)",
         "self_soon": "In the Forecasts tab you can see, round by round in 2026-27, their normal range before each game and where they landed afterwards.",
-        "roles_intro": "Roles group players by how they shoot (where, assisted or not, free throws, transition, second chances). They do not measure defence or passing. They are computed for each player-season with at least 100 shots.",
+        "roles_intro": "Roles group players by how they shoot (where, assisted or not, free throws, transition, second chances). They do not measure defence or passing. They are computed for each player and season with at least 100 shots.",
         "roles_table": "Average profile of each role",
         "c_n": "Player-seasons",
         "c_pintura": "% paint",
@@ -323,10 +324,11 @@ T = {
         "c_ft": "FT per shot",
         "c_seg": "% second chances",
         "c_prob": "Fit with the role",
+        "method_intro": "This tab is for those who want the technical detail. You do not need it to use the app: the «Quick guide» above is enough.",
         "method_md": """
-**xP (expected points).** For each shot, the probability of making it is estimated with an additive model (GAM with P-splines) that uses court location and context rebuilt from the play-by-play (seconds into the possession, how it started, clock, score). xP = probability × shot value. Each season is scored by a model that has not seen it.
+**xP (expected points; in the app, «quality of their shots»).** For each shot, the probability of making it is estimated with an additive model (GAM with P-splines) that uses court location and context rebuilt from the play-by-play (seconds into the possession, how it started, clock, score). xP = probability × shot value. Each season is scored by a model that has not seen it.
 
-**PAx (points above expected).** Points scored minus xP. It measures *shot making*: scoring more or less than is usual from those shots. xP per shot measures *shot selection*: how good the chosen shots are.
+**PAx (points above expected; in the app, «extra points»).** Points scored minus xP. It measures *shot making*: scoring more or less than is usual from those shots. xP per shot measures *shot selection*: how good the chosen shots are.
 
 **Bayesian shrinkage.** With few shots, a high PAx can be luck. A hierarchical model shrinks each player towards the mean according to their sample. The ranking uses that value, not the p-value.
 
@@ -369,10 +371,10 @@ T = {
         "cb_more": "scores more",
         "guide_title": "Quick guide: how to read the app",
         "guide_md": """
-- **xP per shot**: what a shot like that is worth on average in the EuroLeague (based on where and when it is taken). 1.10 means better-than-average shots; 0.90, worse. It measures **shot selection**.
-- **PAx per 100 shots**: points above (+) or below (−) what those shots were expected to produce. **0 is normal**; +16 means 16 extra points every 100 shots. It measures **shot making**.
-- **Adjusted**: with few shots a high number can be luck, so the adjusted value is pulled towards 0. The **interval** shows where their true level almost surely lies: the wider it is, the fewer shots there are to judge them.
-- **Comparison (0 to 100)**: 80 = beats 80% of the players they are compared with (by default, those in the same role).
+- **Quality of their shots** (do they pick well?): what a shot like theirs is worth on average for any player in the league, given where and in what situation they shoot. A layup is worth a lot; a forced mid-range shot, little. It measures **which shots they pick**, not whether they make them.
+- **Extra points per 100 shots** (do they make them?): how much more (+) or less (−) they score than those shots were worth. **0 is normal**; +10 means 10 more points than expected every 100 shots. Missing a hard shot barely counts; missing a layup counts a lot.
+- **With few shots**, a high number can be a streak, so the app pulls it towards 0. «Show margin of doubt» shows where their true level almost surely lies: the wider, the fewer shots there are to judge them.
+- **«Better than 80%»**: beats 80% of the players they are compared with (in the profile, by default, those in the same role).
 - **Maps**: the left one shows how good the shots from each area are (yellow = worth a lot, purple = little); the right one, whether they score more (blue) or less (red) than expected there.
 - **Forecasts**: before each round, each player's **normal range** of field goal points is saved (what they score in 8 out of 10 games). Afterwards it is compared with **their typical game** in two ways: the **points** they scored and their **shooting**. Shooting only looks at whether they made their shots, given how hard they were (missing a very hard shot barely counts) and their usual shooting (more is expected from a great shooter).
 """,
@@ -387,8 +389,8 @@ T = {
         "h_pax_adj": "Points above (+) or below (−) what their shots were worth, per 100 shots. With few shots it is pulled towards 0 so a streak is not rewarded. The bar says what % of the players in the table they beat: green = among the best; red = among the worst.",
         "h_interval": "Their true level almost surely (90%) lies between these two values.",
         "h_pct": "80 = beats 80% of the players they are compared with.",
-        "vs_league": "vs league average",
-        "pax100_adj": "PAx per 100 shots (adjusted)",
+        "vs_league": "vs. average",
+        "pax100_adj": "Extra points per 100 shots",
         "q_map_xp": "Where do they shoot from, and how good are those shots?",
         "how_map_xp": "How to read it: each hexagon is an area of the court. **Size:** how many shots they take from there. **Colour:** how many points a shot like that is worth on average for any player in the league. It measures whether they pick good shots, not whether they make them.",
         "q_map_dif": "Where do they score more or less than expected?",
@@ -402,7 +404,7 @@ T = {
         "clear_short": "clear profile",
         "mixed_short": "between two roles",
         "evo_highlight": "The selected season ({s}) is in full colour; the others are lighter.",
-        "role_count": "{n} player-seasons since 2015-16",
+        "role_count": "{n} cases since 2015-16 (each player counts once per season)",
         "q_roles_zone": "Where does each role shoot from?",
         "how_roles_zone": "How to read it: each bar splits a role's shots between the paint, mid-range and threes; the three parts add up to 100%.",
         "z_paint": "Paint",

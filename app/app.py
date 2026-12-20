@@ -153,15 +153,16 @@ def kpis(sh, pax_adj=None):
     s = core.summary(sh)
     c = st.columns(4)
     c[0].metric(_("shots"), f"{s['n']:,}".replace(",", "." if lang == "es" else ","), help=_("h_shots"), border=True)
-    c[1].metric(_("xp_shot"), f"{s['xp_tiro']:.2f}", delta=f"{s['xp_tiro'] - league['xp_tiro']:+.2f}",
-                delta_description=_("vs_league"), help=_("h_xp"), border=True)
-    c[2].metric(_("pps"), f"{s['pps']:.2f}", delta=f"{s['pps'] - league['pps']:+.2f}",
+    dc = (lambda x: x.replace(".", ",")) if lang == "es" else (lambda x: x)
+    c[1].metric(_("xp_shot"), dc(f"{s['xp_tiro']:.2f}"), delta=dc(f"{s['xp_tiro'] - league['xp_tiro']:+.2f}"),
+                delta_description=_("vs_league"), help=_("h_xp_val"), border=True)
+    c[2].metric(_("pps"), dc(f"{s['pps']:.2f}"), delta=dc(f"{s['pps'] - league['pps']:+.2f}"),
                 delta_description=_("vs_league"), help=_("h_pps"), border=True)
     pax = s["pax100"] if pax_adj is None else pax_adj
     good = pax >= 0
-    c[3].metric(_("pax100") if pax_adj is None else _("pax100_adj"), f"{pax:+.1f}",
+    c[3].metric(_("pax100") if pax_adj is None else _("pax100_adj"), dc(f"{pax:+.1f}"),
                 delta=_("above") if good else _("below"), delta_arrow="up" if good else "down",
-                delta_color="normal" if good else "inverse", help=_("h_pax") if pax_adj is None else _("h_pax_adj"),
+                delta_color="normal" if good else "inverse", help=_("h_pax") if pax_adj is None else _("h_pax_val"),
                 border=True)
 
 
@@ -450,6 +451,7 @@ with tabs[3]:
 # ---------- 5. metodología ----------
 with tabs[4]:
     with st.container(border=True):
+        st.info(_("method_intro"))
         st.markdown(_("method_md"))
         st.caption(_("method_links"))
 
