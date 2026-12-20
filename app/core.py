@@ -206,6 +206,12 @@ def verdict(pct: float) -> str:
     return "fc_above" if pct > 90 else "fc_below" if pct < 10 else "fc_normal"
 
 
+def level(pct: float) -> str:
+    """Clave de texto de 5 niveles para un percentil frente a sí mismo (50 = su partido típico)."""
+    return ("lv_much_better" if pct >= 90 else "lv_better" if pct >= 65 else "lv_normal" if pct > 35
+            else "lv_worse" if pct > 10 else "lv_much_worse")
+
+
 def calibration() -> pd.DataFrame:
     """Por jornada: actuaciones, % dentro del rango del modelo y de la referencia."""
     ev = load_evaluation()

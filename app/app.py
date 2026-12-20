@@ -533,19 +533,22 @@ with tabs[5]:
                     cols.update({"media": _("fc_col_mean"), "fga_media": _("fc_col_fga_usual")})
                 d = d.assign(rango=[f"{a:.0f} – {b:.0f}" for a, b in zip(d.lo, d.hi)])
                 if played:
-                    d = d.assign(veredicto=[_(core.verdict(p)) for p in d.percentil])
-                    cols.update({"pts_real": _("fc_col_pts"), "veredicto": _("fc_col_verdict"), "percentil": _("fc_col_pct"),
-                                 "fga_real": _("fc_col_fga"), "percentil_acierto": _("fc_col_skill")})
+                    lv = lambda p: f"{_(core.level(p))} ({p:.0f})" if pd.notna(p) else ""  # noqa: E731
+                    d = d.assign(como=[lv(p) for p in d.percentil], punteria=[lv(p) for p in d.percentil_acierto])
+                    cols.update({"pts_real": _("fc_col_pts"), "como": _("fc_col_pct"), "fga_real": _("fc_col_fga"),
+                                 "punteria": _("fc_col_skill")})
                 tb = d[list(cols)].rename(columns=cols)
                 st.dataframe(tb, hide_index=True, width="stretch", height=420, column_config={
                     _("col_name"): st.column_config.TextColumn(pinned=True),
                     _("fc_col_range"): st.column_config.TextColumn(help=_("h_fc_range")),
                     _("fc_col_mean"): st.column_config.NumberColumn(format="%.1f"),
                     _("fc_col_fga_usual"): st.column_config.NumberColumn(format="%.1f"),
-                    _("fc_col_pts"): st.column_config.NumberColumn(format="%.0f"),
-                    _("fc_col_fga"): st.column_config.NumberColumn(format="%.0f"),
-                    _("fc_col_pct"): st.column_config.ProgressColumn(help=_("h_fc_pct"), min_value=0, max_value=100, format="%.0f"),
-                    _("fc_col_skill"): st.column_config.ProgressColumn(help=_("h_fc_skill"), min_value=0, max_value=100, format="%.0f")})
+                    _("fc_col_pts"): st.column_config.NumberColumn(format="%.0f", help=_("h_fc_pts")),
+                    _("fc_col_fga"): st.column_config.NumberColumn(format="%.0f", help=_("h_fc_fga")),
+                    _("fc_col_pct"): st.column_config.TextColumn(help=_("h_fc_pct")),
+                    _("fc_col_skill"): st.column_config.TextColumn(help=_("h_fc_skill"))})
+                if played:
+                    st.caption(_("fc_table_how"))
             with st.container(border=True):
                 pid = st.selectbox(_("fc_pick"), d.ID_PLAYER.tolist(), key="fc_pick",
                                    format_func=lambda p: d.set_index("ID_PLAYER").nombre[p])
