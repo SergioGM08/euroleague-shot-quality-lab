@@ -1,0 +1,283 @@
+# El proyecto explicado en sencillo
+
+Este documento acompaña a la [metodología](metodologia.md), que tiene las fórmulas. Aquí cada paso se cuenta en lenguaje llano y con la misma estructura:
+
+- **Qué hicimos.**
+- **Por qué así** (y frente a qué alternativa).
+- **Qué esperábamos.**
+- **Qué salió.**
+- **Ejemplo.**
+
+Los códigos D1, D2... remiten al registro de decisiones de la metodología (sección 7).
+
+---
+
+## 1. La pregunta del proyecto
+
+**Qué hicimos.** Medir cuánto vale cada tiro de la Euroliga antes de saber si entra. Lo llamamos **xP** (puntos esperados): la probabilidad de que entre multiplicada por lo que vale.
+
+**Por qué así.** El porcentaje de tiro clásico mezcla dos cosas: *qué tiros eliges* y *cuántos de ellos metes*. Un pívot que solo machaca tiene un 70 % y un escolta que tira triples, un 40 %, pero eso no dice quién lo hace mejor. El xP separa las dos cosas.
+
+**Ejemplo.** Un triple de esquina entra el 45 % de las veces: vale 0,45 × 3 = **1,35 puntos**. Un tiro de 4,5 m entra el 38 %: vale 0,38 × 2 = **0,77**. Aunque entre menos, el triple de esquina vale casi el doble.
+
+---
+
+## 2. Los datos
+
+**Qué hicimos.** Descargar 12 temporadas (de 2015-16 a la 2026-27 en curso) de la API pública de la Euroliga: cada tiro con sus coordenadas y cada jugada del partido (play-by-play). En total, 430.263 tiros de campo de 3.473 partidos.
+
+**Por qué así.** Descargamos partido a partido, guardando cada uno por separado, en vez de temporadas enteras de golpe. Si la conexión se corta, al relanzar solo se piden los partidos que faltan. Antes de usar una temporada, se comprueba que están todos sus partidos.
+
+**Qué esperábamos.** Algún partido perdido.
+
+**Qué salió.** Están todos menos uno (Khimki-Efes, 2018-19), que viene vacío en la propia API. Se documenta y se excluye.
+
+### La trampa escondida en los datos (fuga de información)
+
+**Qué encontramos.** Los datos traen marcas de "contraataque", "segunda oportunidad" y "tras pérdida". Parecían perfectas para el modelo, pero **solo aparecen en las canastas**: cuando la marca vale 1, el tiro entró el 99,9 % de las veces.
+
+**Por qué importa.** Si el modelo las usara, aprendería "si hay marca, entra", algo que solo se sabe *después* del tiro. Daría resultados espectaculares en el papel e inútiles en la práctica.
+
+**Qué hicimos.** No usarlas, y reconstruir ese contexto nosotros a partir de la secuencia de jugadas (sección 3). Lo mismo con las asistencias, que también solo existen en canastas.
+
+---
+
+## 3. El contexto de cada tiro
+
+**Qué hicimos.** Recorrer cada partido jugada a jugada y, para cada tiro, averiguar cómo empezó la posesión (rebote defensivo, robo, canasta rival...) y cuántos segundos han pasado.
+
+**Por qué así.** Un mismo tiro desde el mismo sitio no es igual en un contraataque que tras 20 segundos de ataque estático.
+
+**Qué esperábamos.** Que nuestra reconstrucción coincidiera con las marcas oficiales en las canastas, que es donde las oficiales sí son fiables.
+
+**Qué salió.**
+
+| Lo que reconstruimos | Coincide con la marca oficial |
+| --- | --- |
+| Segunda oportunidad | 99,7 % |
+| Tras pérdida | 97,4 % |
+| Transición (< 8 s) | 92,2 % |
+
+La transición coincide menos porque la marca oficial solo cuenta contraataques claros, y nuestra regla de 8 s (D5) también incluye ataques rápidos. No es un error, sino una definición más amplia.
+
+**Ejemplo del truco de validación.** Las marcas oficiales no sirven para predecir, por la fuga, pero sí para *comprobar*: en las canastas dicen la verdad, así que son un buen examen para nuestra reconstrucción.
+
+---
+
+## 4. El primer modelo y la forma de evaluarlo
+
+**Qué hicimos.** Entrenar con 2015-16 a 2024-25, elegir modelo con la 2025-26 y guardar la 2026-27, en curso, como examen final que nadie toca (D6).
+
+**Por qué así, y no mezclando partidos al azar.** Así se simula el uso real: predecir una temporada que el modelo no ha visto. Mezclando al azar, el modelo vería partidos de octubre y de mayo de la misma temporada y parecería mejor de lo que es.
+
+**Cómo se mide** (tres medidas, cada una para una pregunta):
+
+- **Log-loss:** ¿qué modelo es mejor? Castiga mucho el exceso de confianza. Si dice 95 % y falla, el castigo es enorme.
+- **Brier:** lo mismo, en una escala más intuitiva. Si las dos coinciden, la conclusión es sólida.
+- **Calibración:** ¿dónde falla? Si el modelo dice "62 %", ¿entra de verdad el 62 % de esos tiros?
+
+**Ejemplo de calibración.** En la 2025-26 hubo 2.286 tiros a los que la primera versión daba un 62 %, y entraron el 58,8 %. Se pasaba de optimista en tiros cerca del aro. El modelo final lo corrige.
+
+**Qué salió.**
+
+| Modelo | Log-loss | Mejora |
+| --- | --- | --- |
+| % medio de cada zona (lo más simple) | 0,6442 | referencia |
+| Logística (posición y contexto) | 0,6307 | 2,1 % |
+
+**Por qué parece poca mejora.** El baloncesto tiene mucho azar que ningún modelo puede quitar: un tiro del 50 % es una moneda al aire. Por eso se comparan mejoras relativas entre modelos.
+
+---
+
+## 5. Elegir el modelo: GAM frente a LightGBM
+
+**Qué hicimos.** Comparar tres modelos: la logística, un **GAM** (curvas suaves que se pueden dibujar) y **LightGBM** (cientos de árboles de decisión, más potente pero una caja negra).
+
+**Por qué no quedarnos con el más preciso sin más.** Para un xP que se va a explicar y publicar, entender el modelo vale mucho. Regla fijada *antes* de ver resultados (D8): si el GAM queda a menos de un 1 % del mejor, nos quedamos con el GAM.
+
+**Cómo saber si una diferencia es real** (bootstrap por partidos, D9). Se rehace la comparación 1.000 veces, sorteando cada vez qué partidos entran. Si en casi todas gana el mismo, la diferencia es real. Se sortean partidos y no tiros sueltos porque los tiros de un mismo partido se parecen entre sí (mismo rival, mismo ritmo).
+
+**Qué salió.** LightGBM es mejor de verdad, pero solo en un **0,25 %** (intervalo del 0,17 % al 0,33 %). Muy por debajo del 1 %, así que **el modelo oficial es el GAM**.
+
+**Un ajuste que decidimos (D10).** Con la máxima flexibilidad, el mapa del GAM salía con "anillos": el acierto subía y bajaba cada metro, algo que no pasa en la realidad. Elegimos un suavizado algo más rígido que solo empeora la puntuación un 0,05 %. Es como elegir una regla un poco más rígida para dibujar una curva por puntos con ruido.
+
+**Qué dice el mapa.**
+
+| Tiro | Puntos esperados |
+| --- | --- |
+| Junto al aro | 1,79 |
+| Triple de esquina | 1,35 |
+| Triple frontal | 1,21 |
+| Media distancia (4,5 m) | 0,77 |
+
+El tiro de media distancia es el peor del baloncesto: retrocediendo 3 metros, hasta el triple, el tiro vale un 60 % más.
+
+**Examen final (2026-27, que nadie había tocado).** El GAM mejora al modelo por zonas un 2,5 %, lo mismo que en la validación. El modelo generaliza.
+
+---
+
+## 6. Los jugadores: puntos sobre lo esperado (PAx)
+
+**Qué es el PAx.** Puntos que metió un jugador menos los xP de sus tiros. Si sus tiros "valían" 100 puntos y metió 110, su PAx es +10.
+
+**Con quién se compara.** Con un jugador medio de la liga **de esa misma temporada** haciendo exactamente esos tiros (D11). No consigo mismo ni con otras temporadas.
+
+**Por qué con la misma temporada.** El nivel de la liga cambia de un año a otro por cosas ajenas a los jugadores (balón, arbitraje, estilo). En la 2024-25 la liga entera anotó +2,5 puntos por cada 100 tiros sobre lo esperado, y en la 2019-20, −2,0. Sin el ajuste, dos jugadores idénticos saldrían separados 4,5 puntos solo por la temporada.
+
+**Por qué no usar el xP "de entrenamiento".** El xP de cada temporada lo calcula un modelo que **no ha visto esa temporada**. Si no, el modelo ya conocería esos tiros y el PAx saldría artificialmente cerca de cero.
+
+---
+
+## 7. El shrinkage: no creerse los datos con poca muestra
+
+**Qué hicimos.** Un modelo bayesiano jerárquico que acerca cada jugador a la media según los tiros que tenga: con pocos, mucho; con muchos, poco.
+
+**Por qué, frente a usar el dato bruto.** Con pocos tiros, la suerte domina. Ejemplo inventado: 10 tiros con +0,60 por tiro no prueban nada; 400 tiros con +0,10, sí.
+
+**Qué esperábamos.** Que el shrinkage predijera mejor el futuro que el dato bruto.
+
+**Qué salió** (al predecir el PAx de la temporada siguiente, 983 casos):
+
+| Si predices con... | Error |
+| --- | --- |
+| El PAx bruto del año anterior | 11,8 |
+| "Todos son medios" (cero) | 10,7 |
+| **El PAx con shrinkage** | **9,9** |
+
+**La lección:** creerse el dato bruto es *peor que no saber nada*. Solo el shrinkage bate a las dos opciones.
+
+**Ejemplo real.** Alec Peters hizo +23,7 por cada 100 tiros en la 2025-26. Con shrinkage se queda en +13,2. Sigue siendo el primero del ranking, pero con una cifra creíble.
+
+### Selección frente a conversión
+
+- **Dónde tira** un jugador se repite mucho de un año a otro (correlación 0,83). Es casi una huella dactilar.
+- **Cuánto mete** sobre lo esperado se repite poco (0,36). De lo que se separa de la media este año, el siguiente suele conservar algo más de un tercio. El resto era suerte.
+
+---
+
+## 8. ¿Talento o suerte? Por qué el ranking no usa el p-valor
+
+**Qué hicimos.** Para cada jugador, simular 10.000 temporadas en las que tirase como un jugador medio y ver con qué frecuencia la suerte sola igualaría su resultado real. Esa frecuencia es el **p-valor**.
+
+**El problema de comparar a muchos a la vez.** Con 200 jugadores, por puro azar unos 10 salen con p < 0,05. Es como lanzar 200 monedas: alguna sacará 8 caras de 10 sin estar trucada. Se corrige con el método de Benjamini-Hochberg, que pide más evidencia cuanto más jugadores se comparan.
+
+**Qué esperábamos.** Encontrar un grupo claro de "tiradores de élite demostrados".
+
+**Qué salió.** En la 2025-26, 28 jugadores tienen p < 0,05, cuando el azar daría unos 10: **hay talento real**. Pero tras la corrección **solo 3 lo demuestran con una sola temporada**.
+
+> **Por qué el ranking usa el shrinkage con su intervalo y no el p-valor.**
+>
+> El p-valor responde a "¿puedo descartar que sea suerte?". Con una temporada casi nunca se puede, así que el ranking quedaría casi vacío o lleno de falsos positivos. Además, un p-valor pequeño puede venir de una ventaja pequeña con muchos tiros, y no dice *cuánto* mejor es el jugador.
+>
+> El shrinkage responde a "¿cuál es mi mejor estimación de su nivel y con qué incertidumbre?". Siempre da una cifra útil para ordenar y un intervalo que dice cuánto fiarse. Además, es lo que mejor predice la temporada siguiente (sección 7).
+>
+> Ejemplo: Elijah Bryant tiene +12,1 con un intervalo del 90 % de [+4,8, +19,7]. Casi seguro es mejor que la media (más del 99 % de probabilidad posterior), aunque no pase la corrección de Benjamini-Hochberg. El ranking lo coloca bien. El p-valor solo diría "no concluyente".
+
+---
+
+## 9. Lo que el modelo no ve (limitación honesta)
+
+El modelo no sabe dónde está el defensor. Por eso el PAx mide "conversión **más** todo lo que el modelo no ve". En la práctica, quien hace tiros difíciles tiende a salir positivo y quien hace tiros fáciles, negativo. Parte es real (los buenos creadores se ganan esos tiros), y parte se debe a que un triple de un especialista suele estar menos defendido de lo que el modelo supone.
+
+---
+
+## 10. Los roles de juego: agrupar a los jugadores por cómo tiran
+
+**Qué hicimos.** Agrupamos a cada jugador-temporada con al menos 100 tiros según su **estilo**, no según si mete o falla. Usamos 13 rasgos:
+
+- Desde qué zonas tira (8 zonas, con los lados vistos por el atacante, D13).
+- Qué parte de sus canastas son asistidas.
+- Cuántos tiros libres provoca.
+- Cuánto tira en transición y en segunda oportunidad.
+- Cuánto tarda en tirar dentro de la posesión.
+
+Un modelo de mezcla busca grupos "naturales" y da a cada jugador una probabilidad de pertenecer a cada uno.
+
+**Por qué así, y no por posición.** La API no trae posiciones, y además dos "aleros" pueden jugar de formas muy distintas. El rol según cómo juega cada uno es lo que de verdad sirve para comparar (D12).
+
+**Primer intento y su problema (D14 y D15, descartados).** Primero convertimos el reparto por zonas en logaritmos y usamos un algoritmo para datos continuos (GMM). El logaritmo de 0 no existe, así que sumamos medio tiro a cada zona, y eso creaba un efecto raro. Para el modelo, un pívot con 0 triples y otro con 3 triples en 130 tiros eran muy distintos, porque log(0,5) y log(3,5) están lejos. Salía un rol artificial de "0 triples", y Lessort cambiaba de rol según la temporada.
+
+Lo corregimos con shrinkage: sumamos 17 tiros de "jugador medio de la liga", una cifra que eligen los datos por Bayes empírico. Aun así, los roles eran poco estables: al remuestrear, en el peor 10 % de los casos solo se repetían a medias (0,47).
+
+**Método final (D16): modelar los recuentos tal como son.** En vez de transformar los datos para que encajen en un algoritmo, usamos un modelo hecho para recuentos. Cada rol es una "receta" de tiros:
+
+- Cómo reparte sus tiros por zonas: Dirichlet-multinomial.
+- Qué parte de sus canastas son asistidas, y cuánto tira en transición y en segunda oportunidad: beta-binomial.
+- Cuántos tiros libres provoca: binomial negativa.
+- Cuánto tarda en tirar: normal.
+
+El algoritmo (EM) busca las 5 recetas que mejor explican a todos los jugadores, y da a cada uno la probabilidad de seguir cada receta.
+
+**Por qué así, frente al primer intento.**
+
+- Un 0 no es un problema: 0 triples es simplemente un recuento.
+- Pesa más quien tira más. Un 0 % de triples en 100 tiros puede ser mala suerte de un tirador ocasional; en 500 tiros, no.
+- Es mucho más estable: 0,85 de media y 0,80 en el peor 10 %, frente a 0,75 y 0,47 del primer intento.
+
+**Cuántos roles.** Los criterios automáticos (BIC y predicción de jugadores no vistos) siguen mejorando hasta 9 roles. Con tantos datos, cualquier matiz real "puntúa", así que por sí solos no deciden. Elegimos 5 por dos razones:
+
+- A partir de 5, cada rol extra mejora menos de la mitad que el anterior: es el codo.
+- Con 5 los roles son más estables en el peor caso. Con 6 se rompen al remuestrear (0,56).
+
+**Qué esperábamos.** Unos 3 tipos de exterior y 2 de interior.
+
+**Qué salió.** 3 exteriores y 2 interiores:
+
+| Rol | Inglés | En una frase | Ejemplos (temporadas 23-27) |
+| --- | --- | --- | --- |
+| Exterior autocreador | Self-creator | Se fabrica su tiro: solo el 33 % de sus canastas vienen de pase (la liga, 54 %), y es el que más tira de media distancia. | Mike James, Baldwin, Hifi, Okobo |
+| Especialista del triple | Three-point specialist | El 63 % de sus tiros son triples (la liga, 39 %), y provoca pocos tiros libres. | Obst, Blatt, Bertāns, Belinelli |
+| Tirador de triple y aro | 3-and-rim | Recibe y finaliza: 65 % de canastas asistidas, triples (muchos de esquina) y aro, casi sin media distancia. | Ouattara, Willis, Giedraitis, Delow |
+| Interior con tiro | Stretch big | Juega cerca del aro, pero 1 de cada 5 tiros es triple y mantiene la media distancia. | Veselý, Davies, Theis, Ibaka |
+| Pívot finalizador | Rim finisher | Casi todo en la pintura (90 %), sin triple, muchos tiros libres y segundas oportunidades. | Faye, Fall, Nebo, Lessort |
+
+**Por qué estos nombres.** Un nombre solo puede decir lo que medimos:
+
+- "3&D" (triple y defensa) no vale, porque no medimos defensa.
+- "Pívot de poste" no vale, porque no medimos juego de espaldas.
+- "Creador" sugiere que reparte asistencias, y eso tampoco lo medimos.
+
+La app tendrá los nombres en español y en inglés.
+
+**Ejemplo.** Juancho Hernangómez es ala-pívot, pero en la 2025-26 sale como "tirador de triple y aro" porque juega así: recibe fuera y tira, o finaliza en el aro. Por eso no usamos la palabra "alero". Hay 126 jugador-temporada (un 7 %) a caballo entre dos roles. La app lo enseña como un reparto de probabilidades en lugar de forzar una etiqueta.
+
+---
+
+## 11. La app: enseñar todo esto sin fórmulas
+
+**Qué hicimos.** Una app con selector de idioma (español o inglés) y seis pestañas:
+
+- Mapa de tiros de un jugador o un equipo.
+- Ranking.
+- Ficha de jugador, con su rol y sus percentiles.
+- Roles, con lo que significa cada uno.
+- Metodología.
+- Previsiones, que llegará en la minifase siguiente.
+
+La app no entrena ningún modelo, solo lee resultados ya calculados, así que va rápida.
+
+**Por qué así (frente a qué alternativa).**
+
+- **Streamlit, no una web en JavaScript.** Streamlit reutiliza el código Python del proyecto. La web habría quedado más fina, pero habría costado el doble y nos obligaba a repetir la lógica en otro lenguaje.
+- **Percentiles frente a su rol, no frente a toda la liga.** Decir que un pívot está en el percentil 5 de triples no dice nada. Lo que interesa es cómo se compara con los otros pívots. Hay un interruptor para ver toda la liga.
+- **Aproximación con los filtros cambiados.** Los interruptores de tiros de bocina, medio campo y basura cambian la muestra. Volver a lanzar el modelo bayesiano oficial tarda minutos por temporada. En su lugar, la app usa una aproximación (Laplace) que da la respuesta al momento, y lo avisa con un cartel.
+
+**Qué esperábamos.** Que la aproximación quedara muy cerca del modelo oficial, porque cada jugador tiene cientos de tiros, y con tanta muestra la incertidumbre de su talento tiene forma de campana.
+
+**Qué salió.** Con todos los tiros, la aproximación se separa del PAx oficial en **0,06 puntos por cada 100 tiros** de media, y como mucho en 0,34. El orden del ranking es prácticamente el mismo: una correlación de rangos de al menos 0,9994. Las 12 temporadas se recalculan en unos 4 segundos.
+
+**Ejemplo.** Carsen Edwards, 2025-26, con 571 tiros. Su PAx_100 bayesiano oficial es −7,36, con un intervalo del 90 % de [−14,17; −0,57], y la aproximación da −7,34 [−14,16; −0,41]. Si quitamos sus 5 tiros de bocina y de medio campo, pasa a −7,63 [−14,48; −0,67]. Esos tiros apenas le cambian el balance. En la ficha aparece como exterior autocreador al 99 %, en el percentil 6 de PAx dentro de su rol y en el 63 de xP por tiro: elige tiros algo mejores que la media de su rol, pero los convierte peor.
+
+---
+
+## 12. Estado y siguientes pasos
+
+| Fase | Estado |
+| --- | --- |
+| Datos | Hecha |
+| Modelo xP | Hecha |
+| Jugadores (PAx, shrinkage, talento o suerte) | Hecha |
+| Roles por clustering (D12-D16) | Hecha |
+| App bilingüe v1 (D17, D18) | Hecha |
+| Previsión antes y después de cada partido, asistente | Pendiente |
+| Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |

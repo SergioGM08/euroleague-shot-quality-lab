@@ -1,0 +1,20 @@
+# Configuración de Streamlit. Se lee desde la carpeta desde la que se lanza la app
+# (abrir_app.bat ya se sitúa en la raíz del proyecto; Streamlit Cloud la lee de la raíz del repositorio).
+
+# Tema (D19): definir los dos temas activa el selector nativo del menú ⋮ (Sistema / Claro / Oscuro).
+# Si solo se fija [theme] base, Streamlit esconde el selector. Por defecto sigue al sistema operativo.
+[theme.light]
+base = "light"
+# Azul como color de acento (pestañas, interruptores, barras de las tablas): el rojo queda solo para "peor de lo normal"
+primaryColor = "#2370cd"
+
+[theme.dark]
+base = "dark"
+primaryColor = "#4a96ee"
+
+[client]
+# Oculta las opciones de desarrollador, como el botón "Deploy"
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false

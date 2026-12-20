@@ -1,0 +1,13 @@
+euroleague-api>=0.1.1
+pandas
+pyarrow
+numpy
+matplotlib
+scipy
+scikit-learn
+lightgbm
+pymc
+arviz
+streamlit>=1.40
+plotly
+pytest

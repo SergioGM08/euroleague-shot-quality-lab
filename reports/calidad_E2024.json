@@ -1,0 +1,62 @@
+{
+  "filas": 51193,
+  "partidos": 330,
+  "tiros_de_campo": 41533,
+  "duplicados": 0,
+  "zona_vacia": 9,
+  "dobles_mas_alla_de_6_80m": 26,
+  "triples_dentro_de_6_50m": 20,
+  "tiros_libres_fallados_presentes": false,
+  "pct_acierto_con_FASTBREAK": 0.999,
+  "pct_acierto_con_SECOND_CHANCE": 1.0,
+  "pct_acierto_con_POINTS_OFF_TURNOVER": 0.999,
+  "pct_dobles": 0.556,
+  "pct_triples": 0.366,
+  "puntos_por_tiro": [
+    {
+      "ZONE": "A",
+      "tiros": 1855,
+      "pts_por_tiro": 1.881
+    },
+    {
+      "ZONE": "B",
+      "tiros": 8003,
+      "pts_por_tiro": 1.199
+    },
+    {
+      "ZONE": "C",
+      "tiros": 6252,
+      "pts_por_tiro": 1.171
+    },
+    {
+      "ZONE": "D",
+      "tiros": 2779,
+      "pts_por_tiro": 0.787
+    },
+    {
+      "ZONE": "E",
+      "tiros": 2658,
+      "pts_por_tiro": 0.839
+    },
+    {
+      "ZONE": "F",
+      "tiros": 1408,
+      "pts_por_tiro": 0.812
+    },
+    {
+      "ZONE": "G",
+      "tiros": 1419,
+      "pts_por_tiro": 0.796
+    },
+    {
+      "ZONE": "H",
+      "tiros": 8162,
+      "pts_por_tiro": 1.098
+    },
+    {
+      "ZONE": "I",
+      "tiros": 8743,
+      "pts_por_tiro": 1.097
+    }
+  ]
+}

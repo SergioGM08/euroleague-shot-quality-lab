@@ -1,0 +1,6 @@
+,rol_es,rol_en,aro,zona,media,triple_esq,triple,pct_asistidas,ft_por_tiro,pct_transicion,pct_segunda,seg_posesion,n,prob_media
+0,Exterior autocreador,Self-creator,0.107,0.317,0.157,0.052,0.419,0.325,0.287,0.144,0.095,15.285,550,0.91
+1,Especialista del triple,Three-point specialist,0.062,0.186,0.122,0.101,0.63,0.584,0.199,0.132,0.109,15.404,337,0.88
+2,Tirador de triple y aro,3-and-rim,0.168,0.282,0.097,0.112,0.452,0.648,0.27,0.15,0.145,14.644,437,0.89
+3,Interior con tiro,Stretch big,0.246,0.392,0.14,0.034,0.222,0.649,0.341,0.101,0.166,15.064,212,0.92
+4,Pívot finalizador,Rim finisher,0.394,0.501,0.093,0.001,0.012,0.703,0.457,0.083,0.234,14.188,229,0.99

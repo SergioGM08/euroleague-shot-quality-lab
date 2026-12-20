@@ -1,0 +1,128 @@
+{
+ "E2026_R01": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:48+00:00",
+  "sha256": "757df72b8ab85c517b122cdd82437b2e9bad4737f1d427c2d93e97bb30b27160",
+  "jugadores": 285,
+  "primer_partido_utc": null
+ },
+ "E2026_R02": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:49+00:00",
+  "sha256": "343ea432ca522d68fe7df4d6603efb8e0ba64995884dc8992920a552eb2dd1a3",
+  "jugadores": 176,
+  "primer_partido_utc": null
+ },
+ "E2026_R03": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:51+00:00",
+  "sha256": "89f3313d9f2efeba4ba608298d5db99304e95fca02e9e9abd2feac5198c7d606",
+  "jugadores": 185,
+  "primer_partido_utc": null
+ },
+ "E2026_R04": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:52+00:00",
+  "sha256": "e6d2acf8bb6e518fd0aebcd490f7bd4b2818abf2e73c630e187abfcd947da7e6",
+  "jugadores": 195,
+  "primer_partido_utc": null
+ },
+ "E2026_R05": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:53+00:00",
+  "sha256": "f3e771cf43df837383a04a444fd5b79f2dd5dd444b46d867ec870316bba27287",
+  "jugadores": 201,
+  "primer_partido_utc": null
+ },
+ "E2026_R06": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:54+00:00",
+  "sha256": "f243af52e75d72c97e2ee87610a135904c4604c444c1e5ba3855f467ae1b4b86",
+  "jugadores": 222,
+  "primer_partido_utc": null
+ },
+ "E2026_R07": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:56+00:00",
+  "sha256": "025585880591538c8c2544d5b225af75a6d3bcc0c6fbdcf6579e61693a23b007",
+  "jugadores": 234,
+  "primer_partido_utc": null
+ },
+ "E2026_R08": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:57+00:00",
+  "sha256": "19aeeae2e6f00dc21d3944d73af8e40838fdad897b282bc81227734cc2fb94d0",
+  "jugadores": 242,
+  "primer_partido_utc": null
+ },
+ "E2026_R09": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:24:58+00:00",
+  "sha256": "004ac33dd5374394df6624b309c149ea3310d9ae199fd76786f38e554464a035",
+  "jugadores": 250,
+  "primer_partido_utc": null
+ },
+ "E2026_R10": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:00+00:00",
+  "sha256": "90b9955400ab3e44c3803c1e917d57bfd79bc8e02180ea5c9d15b81bb3e14fb5",
+  "jugadores": 255,
+  "primer_partido_utc": null
+ },
+ "E2026_R11": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:02+00:00",
+  "sha256": "31c957ad84f589b0c769a7258d9ecbed5b7ed082bf21ee6796a56e786c6296b6",
+  "jugadores": 258,
+  "primer_partido_utc": null
+ },
+ "E2026_R12": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:03+00:00",
+  "sha256": "4928aa78f726d74ea53d2889dffa583c28bb128d3ebbdad05582be17b7f4c1e1",
+  "jugadores": 261,
+  "primer_partido_utc": null
+ },
+ "E2026_R13": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:05+00:00",
+  "sha256": "c470393aa73422bd7ae5098acfbfdfa6480e448efa60c9e2d31e770ff50b9c5d",
+  "jugadores": 269,
+  "primer_partido_utc": null
+ },
+ "E2026_R14": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:07+00:00",
+  "sha256": "9f45fb9e9aabff681bbf05684d61dedcbdb90a84afaf43ec08cfcc8851ab5b27",
+  "jugadores": 272,
+  "primer_partido_utc": null
+ },
+ "E2026_R15": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:08+00:00",
+  "sha256": "8f6e16b0f80946fd1bc9d2c4f23a705dbbf88a26086c34ef1226eb1b3889a48e",
+  "jugadores": 277,
+  "primer_partido_utc": null
+ },
+ "E2026_R16": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:09+00:00",
+  "sha256": "9894f678cdf3e8c36ed345eaf405728a8143cf81525d0b2527416bb4e8c9d4a6",
+  "jugadores": 279,
+  "primer_partido_utc": null
+ },
+ "E2026_R17": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:11+00:00",
+  "sha256": "17d56f0658398cb852856d8332232ec9227dfc00145ec875e4c1c6c2bdd49692",
+  "jugadores": 281,
+  "primer_partido_utc": null
+ },
+ "E2026_R18": {
+  "tipo": "reconstruida",
+  "creada_utc": "2026-12-20T18:25:13+00:00",
+  "sha256": "9efc4620dc2a277e8b3089f90637776a0b3fb81234f6261035edd799d703ce4a",
+  "jugadores": 281,
+  "primer_partido_utc": null
+ }
+}

@@ -1,0 +1,121 @@
+{
+  "fuerza_prior_a": 16.97,
+  "n_jugador_temporada": 1765,
+  "varianza_explicada": [
+    0.418,
+    0.158,
+    0.115,
+    0.073,
+    0.061,
+    0.038,
+    0.035,
+    0.031,
+    0.028,
+    0.02,
+    0.014,
+    0.01,
+    0.0
+  ],
+  "componentes_90pct": 8,
+  "cargas": {
+    "PC1": {
+      "clr_aro": 0.4,
+      "clr_zona": 0.39,
+      "clr_media": 0.24,
+      "clr_triple_esq_der": -0.23,
+      "clr_triple_45_der": -0.35,
+      "clr_triple_frontal": -0.21,
+      "clr_triple_45_izq": -0.35,
+      "clr_triple_esq_izq": -0.25,
+      "pct_asistidas": 0.14,
+      "ft_por_tiro": 0.25,
+      "pct_transicion": -0.2,
+      "pct_segunda": 0.31,
+      "seg_posesion": -0.08
+    },
+    "PC2": {
+      "clr_aro": 0.06,
+      "clr_zona": -0.13,
+      "clr_media": -0.31,
+      "clr_triple_esq_der": 0.44,
+      "clr_triple_45_der": -0.11,
+      "clr_triple_frontal": -0.44,
+      "clr_triple_45_izq": -0.1,
+      "clr_triple_esq_izq": 0.39,
+      "pct_asistidas": 0.46,
+      "ft_por_tiro": -0.07,
+      "pct_transicion": 0.08,
+      "pct_segunda": 0.25,
+      "seg_posesion": -0.18
+    },
+    "PC3": {
+      "clr_aro": -0.09,
+      "clr_zona": -0.11,
+      "clr_media": 0.21,
+      "clr_triple_esq_der": 0.18,
+      "clr_triple_45_der": -0.16,
+      "clr_triple_frontal": -0.07,
+      "clr_triple_45_izq": -0.14,
+      "clr_triple_esq_izq": 0.15,
+      "pct_asistidas": 0.1,
+      "ft_por_tiro": -0.13,
+      "pct_transicion": -0.54,
+      "pct_segunda": -0.14,
+      "seg_posesion": 0.7
+    }
+  },
+  "bic": {
+    "full_2": 38871.64005508359,
+    "full_3": 38684.30657404465,
+    "full_4": 37992.46204834326,
+    "full_5": 38119.30831611951,
+    "full_6": 38349.740913300506,
+    "full_7": 38123.298329919795,
+    "full_8": 38402.95267894361,
+    "full_9": 38588.19033474633,
+    "full_10": 38759.03776671713,
+    "full_11": 39024.82591166331,
+    "full_12": 39253.91381149824,
+    "diag_2": 39321.29562622869,
+    "diag_3": 38970.09335163972,
+    "diag_4": 38937.40930132025,
+    "diag_5": 38920.34898737366,
+    "diag_6": 38918.720383783446,
+    "diag_7": 38885.80324124313,
+    "diag_8": 39061.304853056325,
+    "diag_9": 38899.66061011104,
+    "diag_10": 38805.84095306066,
+    "diag_11": 39013.805360188315,
+    "diag_12": 39015.83869754717
+  },
+  "estabilidad_ARI": {
+    "4": {
+      "ARI_media": 0.745948663310155,
+      "ARI_p10": 0.4720774727982318
+    },
+    "5": {
+      "ARI_media": 0.5544714560590336,
+      "ARI_p10": 0.4103781729867462
+    },
+    "6": {
+      "ARI_media": 0.46738990116477047,
+      "ARI_p10": 0.39449209985555406
+    },
+    "7": {
+      "ARI_media": 0.42414048532630233,
+      "ARI_p10": 0.34035220751007655
+    },
+    "8": {
+      "ARI_media": 0.36079762956718475,
+      "ARI_p10": 0.3064427350102321
+    },
+    "9": {
+      "ARI_media": 0.3294166507351946,
+      "ARI_p10": 0.28054457469493427
+    },
+    "10": {
+      "ARI_media": 0.30254369465336217,
+      "ARI_p10": 0.257237657267447
+    }
+  }
+}

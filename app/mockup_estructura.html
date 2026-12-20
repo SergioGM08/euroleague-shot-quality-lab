@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mockup app: estructura</title>
+<style>
+body{font-family:sans-serif;margin:0;display:flex;font-size:14px}
+aside{width:210px;background:#eee;padding:10px;min-height:100vh;box-sizing:border-box}
+main{flex:1;padding:12px}
+.box{border:1px dashed #888;padding:8px;margin:6px 0}
+.row{display:flex;gap:8px}.row>.box{flex:1}
+.chart{height:220px;display:flex;align-items:center;justify-content:center;color:#666;background:#fafafa}
+.tab{display:none}.tab.on{display:block}
+nav button{margin-right:4px}
+small{color:#666}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:3px;text-align:left}
+</style></head><body>
+<aside>
+<b>Barra lateral (común)</b>
+<div class="box">Idioma: <select><option>ES</option><option>EN</option></select></div>
+<div class="box">Temporada: <select><option>2025-26</option><option>2026-27 (en curso)</option><option>…</option></select></div>
+<div class="box">Rol: <select><option>Todos</option><option>Exterior autocreador</option><option>Especialista del triple</option><option>Tirador de triple y aro</option><option>Interior con tiro</option><option>Pívot finalizador</option></select> <span title="Al pasar el ratón por un rol se ve su descripción en una línea">ⓘ</span></div>
+<div class="box">Mín. tiros: <input type="number" value="100" style="width:50px"></div>
+<div class="box"><b>Filtros de tiro (D3)</b><br>
+<label><input type="checkbox"> Incluir bocina</label><br>
+<label><input type="checkbox"> Incluir medio campo</label><br>
+<label><input type="checkbox"> Incluir basura</label><br>
+<small>Si cambias alguno, el PAx bayesiano pasa a "aproximado"</small></div>
+</aside>
+<main>
+<nav>
+<button onclick="t(0)">1. Mapa de tiros</button><button onclick="t(1)">2. Ranking</button><button onclick="t(2)">3. Ficha de jugador</button><button onclick="t(3)">4. Roles</button><button onclick="t(4)">5. Metodología</button>
+<button disabled title="Minifase posterior">6. Previsiones (más adelante)</button>
+</nav>
+
+<section class="tab on">
+<h3>1. Mapa de tiros</h3>
+<div class="box">Ver: (•) Jugador ( ) Equipo · Buscador: [Nombre completo ▾]</div>
+<div class="row">
+<div class="box chart">Media pista con hexágonos<br>color = xP medio · tamaño = nº de tiros<br><small>al pasar el ratón: zona, tiros, xP, puntos reales</small></div>
+<div class="box chart">Mismo mapa: diferencia anotado − xP por zona<br><small>(dónde rinde por encima o por debajo de lo esperado)</small></div>
+</div>
+<div class="row"><div class="box">Tiros: 512</div><div class="box">xP/tiro: 1,08</div><div class="box">Puntos/tiro: 1,15</div><div class="box">PAx_100: +6,9</div></div>
+</section>
+
+<section class="tab">
+<h3>2. Ranking</h3>
+<div class="box">Ordenar por: [PAx_100 bayesiano ▾] (también: selección de tiro = xP/tiro, tiros)</div>
+<table><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Rol</th><th>Tiros</th><th>xP/tiro</th><th>PAx_100 (media)</th><th>Intervalo 90 %</th></tr>
+<tr><td>1</td><td>Nombre Apellido</td><td>EQU</td><td>Tirador de triple y aro</td><td>430</td><td>1,10</td><td>+13,2</td><td>[5,1; 21,0] ━━●━━</td></tr>
+<tr><td>2</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></table>
+<div class="box chart">Gráfico: un punto por jugador con su barra de intervalo (forest plot)</div>
+</section>
+
+<section class="tab">
+<h3>3. Ficha de jugador</h3>
+<div class="box">Buscador: [Nombre completo ▾]</div>
+<div class="row">
+<div class="box"><b>Rol 2025-26</b><br>Tirador de triple y aro 72 %<br>Especialista del triple 25 %<br>Otros 3 %<br><small>debajo, la descripción de una línea de su rol principal, con enlace a la pantalla 4</small><br><small>barras; si el máximo es &lt; 60 % se marca "caso frontera"</small></div>
+<div class="box"><b>Percentiles</b> &nbsp;Comparar con: (•) su rol ( ) toda la liga<br>
+% triples ▓▓▓▓▓▓░░ p78<br>% asistidas ▓▓▓▓░░░░ p55<br>xP/tiro ▓▓▓▓▓▓▓░ p85<br>PAx_100 ▓▓▓▓▓░░░ p66<br>TL por tiro ▓▓░░░░░░ p20</div>
+</div>
+<div class="row">
+<div class="box chart">Evolución por temporadas: PAx_100 con su intervalo</div>
+<div class="box chart">Evolución del rol por temporadas (barras apiladas de probabilidades)</div>
+</div>
+<div class="box chart" style="height:100px">Su mapa de tiros (el de la pantalla 1, en pequeño)</div>
+<div class="box" style="color:#999">[Reservado para la minifase de previsiones] Rango previsto antes del partido y percentil en que cayó después</div>
+</section>
+
+<section class="tab">
+<h3>4. Roles</h3>
+<div class="box"><b>Qué es cada rol</b> <small>(solo describe cómo tira, no cómo defiende ni cómo pasa; entre paréntesis, la media de la liga)</small>
+<ul>
+<li><b>Exterior autocreador / Self-creator:</b> se fabrica sus tiros. Pocas canastas asistidas (32,5 % frente al 54,2 %) y más media distancia de lo normal (15,7 % frente al 12,5 %).</li>
+<li><b>Especialista del triple / Three-point specialist:</b> casi todo son triples (63 % frente al 39 %) y apenas va a la línea (0,20 TL por tiro frente a 0,29).</li>
+<li><b>Tirador de triple y aro / 3-and-rim:</b> tira de triple o cerca del aro, casi siempre tras pase (64,8 % asistidas), y mucho desde la esquina (11,2 % frente al 6,7 %).</li>
+<li><b>Interior con tiro / Stretch big:</b> juega sobre todo en la pintura (63,8 %), pero también abre el campo con triples (22,2 %) y media distancia (14 %).</li>
+<li><b>Pívot finalizador / Rim finisher:</b> casi todo en la pintura (89,5 %), casi nunca triples (1,2 %), mucho tiro libre (0,46 por tiro) y muchas segundas oportunidades (23,4 %).</li>
+</ul></div>
+<table><tr><th>Rol (ES / EN)</th><th>Jugadores</th><th>% triples</th><th>% asistidas</th><th>% pintura</th><th>TL/tiro</th></tr>
+<tr><td>Exterior autocreador / Self-creator</td><td>550</td><td>…</td><td>32,5</td><td>…</td><td>…</td></tr>
+<tr><td>Especialista del triple / Three-point specialist</td><td>337</td><td>63,0</td><td>…</td><td>…</td><td>0,20</td></tr>
+<tr><td>… (los 5)</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<div class="row">
+<div class="box chart">Mapa de tiros medio de cada rol (5 minimapas)</div>
+<div class="box chart">Lista de jugadores del rol elegido, con su probabilidad</div>
+</div>
+</section>
+
+<section class="tab">
+<h3>5. Metodología</h3>
+<div class="box">Resumen en sencillo (de explicado.md): qué es el xP, el PAx, el shrinkage y los roles</div>
+<div class="box">Cifras clave: log-loss del GAM, estabilidad (r = 0,83 selección / 0,36 conversión)</div>
+<div class="box">Enlace a metodologia.md (fórmulas) y al registro de decisiones D1–D16</div>
+</section>
+</main>
+<script>function t(i){document.querySelectorAll('.tab').forEach((s,j)=>s.classList.toggle('on',i==j))}</script>
+</body></html>

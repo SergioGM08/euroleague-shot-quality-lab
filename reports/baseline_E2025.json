@@ -1,0 +1,225 @@
+{
+  "n_train": 324485,
+  "n_test": 51752,
+  "acierto_medio_test": 0.4741072808780337,
+  "constante": {
+    "log_loss": 0.691850781470259,
+    "brier": 0.24935202424249372
+  },
+  "zonas": {
+    "log_loss": 0.6441993408111075,
+    "brier": 0.2276214139318945
+  },
+  "logistica": {
+    "log_loss": 0.6307242036872394,
+    "brier": 0.22152010854962734
+  },
+  "logistica_solo_geometria": {
+    "log_loss": 0.6338950602050772,
+    "brier": 0.2228857559793127
+  },
+  "odds_ratio_por_1_desv_tipica": {
+    "is_three": 1.071,
+    "is_transition": 0.991,
+    "is_buzzer": 0.933,
+    "is_heave": 0.965,
+    "is_garbage": 0.995,
+    "score_diff_c": 1.01,
+    "poss_start_DREB": 1.043,
+    "poss_start_FT": 1.05,
+    "poss_start_MADE": 1.143,
+    "poss_start_OREB": 0.882,
+    "poss_start_PERIOD": 1.176,
+    "poss_start_STEAL": 1.116,
+    "poss_start_TO": 1.062,
+    "Phase_final_four": 1.126,
+    "Phase_playoff": 1.177,
+    "Phase_regular": 1.161
+  },
+  "logistica_sin_bocina_ni_medio_campo": {
+    "log_loss": 0.634484250308154,
+    "brier": 0.22318441726823868
+  },
+  "zonas_sin_bocina_ni_medio_campo": {
+    "log_loss": 0.646434791925382,
+    "brier": 0.2286614780861755
+  },
+  "calibracion_Zonas": [
+    {
+      "b": "(-0.001, 0.05]",
+      "p_media": 0.024,
+      "acierto_real": 0.04,
+      "n": 75
+    },
+    {
+      "b": "(0.1, 0.15]",
+      "p_media": 0.1087,
+      "acierto_real": 0.1429,
+      "n": 7
+    },
+    {
+      "b": "(0.15, 0.2]",
+      "p_media": 0.1804,
+      "acierto_real": 0.3333,
+      "n": 3
+    },
+    {
+      "b": "(0.3, 0.35]",
+      "p_media": 0.3103,
+      "acierto_real": 0.25,
+      "n": 8
+    },
+    {
+      "b": "(0.35, 0.4]",
+      "p_media": 0.3698,
+      "acierto_real": 0.3696,
+      "n": 29369
+    },
+    {
+      "b": "(0.4, 0.45]",
+      "p_media": 0.4012,
+      "acierto_real": 0.4098,
+      "n": 1640
+    },
+    {
+      "b": "(0.45, 0.5]",
+      "p_media": 0.4791,
+      "acierto_real": 0.375,
+      "n": 16
+    },
+    {
+      "b": "(0.55, 0.6]",
+      "p_media": 0.5775,
+      "acierto_real": 0.5866,
+      "n": 18102
+    },
+    {
+      "b": "(0.9, 0.95]",
+      "p_media": 0.9471,
+      "acierto_real": 0.9388,
+      "n": 2532
+    }
+  ],
+  "calibracion_Logística": [
+    {
+      "b": "(-0.001, 0.05]",
+      "p_media": 0.0292,
+      "acierto_real": 0.0588,
+      "n": 153
+    },
+    {
+      "b": "(0.05, 0.1]",
+      "p_media": 0.0717,
+      "acierto_real": 0.0526,
+      "n": 57
+    },
+    {
+      "b": "(0.1, 0.15]",
+      "p_media": 0.1248,
+      "acierto_real": 0.1667,
+      "n": 30
+    },
+    {
+      "b": "(0.15, 0.2]",
+      "p_media": 0.1804,
+      "acierto_real": 0.1709,
+      "n": 117
+    },
+    {
+      "b": "(0.2, 0.25]",
+      "p_media": 0.2311,
+      "acierto_real": 0.2128,
+      "n": 517
+    },
+    {
+      "b": "(0.25, 0.3]",
+      "p_media": 0.2806,
+      "acierto_real": 0.2932,
+      "n": 2176
+    },
+    {
+      "b": "(0.3, 0.35]",
+      "p_media": 0.3289,
+      "acierto_real": 0.3338,
+      "n": 7274
+    },
+    {
+      "b": "(0.35, 0.4]",
+      "p_media": 0.3758,
+      "acierto_real": 0.3875,
+      "n": 13723
+    },
+    {
+      "b": "(0.4, 0.45]",
+      "p_media": 0.421,
+      "acierto_real": 0.4255,
+      "n": 9193
+    },
+    {
+      "b": "(0.45, 0.5]",
+      "p_media": 0.471,
+      "acierto_real": 0.4687,
+      "n": 3196
+    },
+    {
+      "b": "(0.5, 0.55]",
+      "p_media": 0.5251,
+      "acierto_real": 0.5471,
+      "n": 2018
+    },
+    {
+      "b": "(0.55, 0.6]",
+      "p_media": 0.5746,
+      "acierto_real": 0.5669,
+      "n": 2145
+    },
+    {
+      "b": "(0.6, 0.65]",
+      "p_media": 0.6244,
+      "acierto_real": 0.5884,
+      "n": 2286
+    },
+    {
+      "b": "(0.65, 0.7]",
+      "p_media": 0.6748,
+      "acierto_real": 0.6469,
+      "n": 2246
+    },
+    {
+      "b": "(0.7, 0.75]",
+      "p_media": 0.7239,
+      "acierto_real": 0.7101,
+      "n": 2063
+    },
+    {
+      "b": "(0.75, 0.8]",
+      "p_media": 0.773,
+      "acierto_real": 0.8011,
+      "n": 1292
+    },
+    {
+      "b": "(0.8, 0.85]",
+      "p_media": 0.8201,
+      "acierto_real": 0.7989,
+      "n": 557
+    },
+    {
+      "b": "(0.85, 0.9]",
+      "p_media": 0.877,
+      "acierto_real": 0.8243,
+      "n": 296
+    },
+    {
+      "b": "(0.9, 0.95]",
+      "p_media": 0.9304,
+      "acierto_real": 0.9496,
+      "n": 1865
+    },
+    {
+      "b": "(0.95, 1.0]",
+      "p_media": 0.9603,
+      "acierto_real": 0.9453,
+      "n": 548
+    }
+  ]
+}

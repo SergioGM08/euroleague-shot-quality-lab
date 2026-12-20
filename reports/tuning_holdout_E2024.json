@@ -1,0 +1,211 @@
+{
+  "gam": [
+    {
+      "lam_surface": 0.1,
+      "lam_curve": 1,
+      "edf": 74.6,
+      "log_loss": 0.6340001839943453,
+      "brier": 0.22294517364043537
+    },
+    {
+      "lam_surface": 0.1,
+      "lam_curve": 10,
+      "edf": 71.3,
+      "log_loss": 0.6340057307930745,
+      "brier": 0.22294772642436786
+    },
+    {
+      "lam_surface": 0.1,
+      "lam_curve": 100,
+      "edf": 67.9,
+      "log_loss": 0.6339964292069771,
+      "brier": 0.22294494076622426
+    },
+    {
+      "lam_surface": 0.1,
+      "lam_curve": 1000,
+      "edf": 64.3,
+      "log_loss": 0.6340182587233864,
+      "brier": 0.22295700588794612
+    },
+    {
+      "lam_surface": 1,
+      "lam_curve": 1,
+      "edf": 63.2,
+      "log_loss": 0.6340160877721651,
+      "brier": 0.22293365055039732
+    },
+    {
+      "lam_surface": 1,
+      "lam_curve": 10,
+      "edf": 59.8,
+      "log_loss": 0.6340214677961871,
+      "brier": 0.22293610125745805
+    },
+    {
+      "lam_surface": 1,
+      "lam_curve": 100,
+      "edf": 56.5,
+      "log_loss": 0.6340122642296386,
+      "brier": 0.2229332679613548
+    },
+    {
+      "lam_surface": 1,
+      "lam_curve": 1000,
+      "edf": 52.9,
+      "log_loss": 0.6340344987639487,
+      "brier": 0.22294529685523787
+    },
+    {
+      "lam_surface": 10,
+      "lam_curve": 1,
+      "edf": 51.9,
+      "log_loss": 0.6341897515548268,
+      "brier": 0.22300096134080435
+    },
+    {
+      "lam_surface": 10,
+      "lam_curve": 10,
+      "edf": 48.5,
+      "log_loss": 0.6341951179139973,
+      "brier": 0.2230032845798876
+    },
+    {
+      "lam_surface": 10,
+      "lam_curve": 100,
+      "edf": 45.2,
+      "log_loss": 0.6341863262988935,
+      "brier": 0.22300051109437077
+    },
+    {
+      "lam_surface": 10,
+      "lam_curve": 1000,
+      "edf": 41.5,
+      "log_loss": 0.634209054346429,
+      "brier": 0.2230126742744966
+    },
+    {
+      "lam_surface": 100,
+      "lam_curve": 1,
+      "edf": 42.8,
+      "log_loss": 0.6345598867216451,
+      "brier": 0.22308216094548783
+    },
+    {
+      "lam_surface": 100,
+      "lam_curve": 10,
+      "edf": 39.5,
+      "log_loss": 0.6345659128238684,
+      "brier": 0.22308449873123865
+    },
+    {
+      "lam_surface": 100,
+      "lam_curve": 100,
+      "edf": 36.2,
+      "log_loss": 0.634558427266534,
+      "brier": 0.22308199990977942
+    },
+    {
+      "lam_surface": 100,
+      "lam_curve": 1000,
+      "edf": 32.5,
+      "log_loss": 0.6345829692712779,
+      "brier": 0.22309429451789034
+    },
+    {
+      "lam_surface": 1000,
+      "lam_curve": 1,
+      "edf": 37.4,
+      "log_loss": 0.6372462895949889,
+      "brier": 0.22383092009738256
+    },
+    {
+      "lam_surface": 1000,
+      "lam_curve": 10,
+      "edf": 34.1,
+      "log_loss": 0.6372539624026193,
+      "brier": 0.22383349899279797
+    },
+    {
+      "lam_surface": 1000,
+      "lam_curve": 100,
+      "edf": 30.8,
+      "log_loss": 0.6372479276201578,
+      "brier": 0.22383096213092707
+    },
+    {
+      "lam_surface": 1000,
+      "lam_curve": 1000,
+      "edf": 27.1,
+      "log_loss": 0.6372717296766363,
+      "brier": 0.22384162568832705
+    }
+  ],
+  "lgb": {
+    "grid": [
+      {
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 50,
+        "n_trees": 166,
+        "log_loss": 0.6329315215325066,
+        "brier": 0.22253480976221826
+      },
+      {
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 200,
+        "n_trees": 517,
+        "log_loss": 0.6330280857313101,
+        "brier": 0.22254688810146678
+      },
+      {
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "min_child_samples": 50,
+        "n_trees": 129,
+        "log_loss": 0.6329666146535948,
+        "brier": 0.22253993940369435
+      },
+      {
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "min_child_samples": 200,
+        "n_trees": 180,
+        "log_loss": 0.6330466569018897,
+        "brier": 0.22256707616724863
+      },
+      {
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "min_child_samples": 50,
+        "n_trees": 72,
+        "log_loss": 0.6330584321837178,
+        "brier": 0.22263060392554704
+      },
+      {
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "min_child_samples": 200,
+        "n_trees": 99,
+        "log_loss": 0.6332678324553488,
+        "brier": 0.2226806106937242
+      }
+    ]
+  },
+  "best_gam": {
+    "lam_surface": 0.1,
+    "lam_curve": 100,
+    "edf": 67.9,
+    "log_loss": 0.6339964292069771,
+    "brier": 0.22294494076622426
+  },
+  "best_lgb": {
+    "num_leaves": 15,
+    "learning_rate": 0.05,
+    "min_child_samples": 50,
+    "n_trees": 166,
+    "log_loss": 0.6329315215325066,
+    "brier": 0.22253480976221826
+  }
+}
