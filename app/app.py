@@ -249,21 +249,25 @@ with tabs[1]:
                                     format_func=lambda k: {"PAx_100_bayes": _("rank_sort_pax"), "xP_por_tiro": _("rank_sort_xp"),
                                                            "tiros": _("rank_sort_n")}[k], key="rank_sort") or "PAx_100_bayes"
         r = pool.sort_values(sort, ascending=False)
-        # barras de rojo a verde: el marcador va en el puesto del jugador dentro de la tabla (centro = la mitad)
-        rk_xp, rk_pax = 100 * r.xP_por_tiro.rank(pct=True), 100 * r.PAx_100_bayes.rank(pct=True)
-        dec = "," if lang == "es" else "."
-        r = r.assign(bar_xp=[core.gauge_svg(p, f"{v:.2f}".replace(".", dec)) for p, v in zip(rk_xp, r.xP_por_tiro)],
-                     bar_pax=[core.gauge_svg(p, f"{v:+.1f}".replace(".", dec)) for p, v in zip(rk_pax, r.PAx_100_bayes)])
+        # barras de rojo a verde: el marcador es el % de jugadores de la tabla a los que supera (centro = la mitad)
+        def beats(x):
+            return 100 * (x.rank(method="min") - 1) / max(len(x) - 1, 1)
+        rk_xp, rk_pax = beats(r.xP_por_tiro), beats(r.PAx_100_bayes)
+        r = r.assign(bar_xp=[core.gauge_svg(p, _("better_than", v=round(p)), 250) for p in rk_xp],
+                     bar_pax=[core.gauge_svg(p, _("better_than", v=round(p)), 250) for p in rk_pax])
         cols = {"nombre": _("col_name"), "equipo": _("col_team"), "rol_txt": _("col_role"), "tiros": _("col_shots"),
                 "bar_xp": _("col_xp"), "bar_pax": _("col_pax")}
         if doubt:
-            cols.update({"PAx_100": _("col_pax_raw"), "PAx_100_lo90": _("col_lo"), "PAx_100_hi90": _("col_hi")})
+            cols.update({"xP_por_tiro": _("col_xp_val"), "PAx_100_bayes": _("col_pax_val"), "PAx_100": _("col_pax_raw"),
+                         "PAx_100_lo90": _("col_lo"), "PAx_100_hi90": _("col_hi")})
         table = r[list(cols)].rename(columns=cols)
         st.dataframe(table, hide_index=True, width="stretch", height=420, column_config={
             _("col_name"): st.column_config.TextColumn(pinned=True),
             _("col_shots"): st.column_config.NumberColumn(help=_("h_shots")),
-            _("col_xp"): st.column_config.ImageColumn(help=_("h_xp"), width=235),
-            _("col_pax"): st.column_config.ImageColumn(help=_("h_pax_adj"), width=235),
+            _("col_xp"): st.column_config.ImageColumn(help=_("h_xp"), width=265),
+            _("col_pax"): st.column_config.ImageColumn(help=_("h_pax_adj"), width=265),
+            _("col_xp_val"): st.column_config.NumberColumn(help=_("h_xp_val"), format="%.2f"),
+            _("col_pax_val"): st.column_config.NumberColumn(help=_("h_pax_val"), format="%+.1f"),
             _("col_pax_raw"): st.column_config.NumberColumn(help=_("h_pax"), format="%+.1f"),
             _("col_lo"): st.column_config.NumberColumn(help=_("h_interval"), format="%+.1f"),
             _("col_hi"): st.column_config.NumberColumn(help=_("h_interval"), format="%+.1f")})

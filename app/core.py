@@ -212,7 +212,7 @@ def level(pct: float) -> str:
             else "lv_worse" if pct > 10 else "lv_much_worse")
 
 
-def gauge_svg(pct: float, label: str = "") -> str:
+def gauge_svg(pct: float, label: str = "", w: int = 220) -> str:
     """Imagen pequeña (data URI SVG) para una celda de tabla: barra de rojo a gris a verde con un marcador
     en el percentil (0 = peor partido posible, 50 = su partido típico, 100 = el mejor) y la palabra al lado."""
     import base64
@@ -220,7 +220,7 @@ def gauge_svg(pct: float, label: str = "") -> str:
     if pd.isna(pct):
         return ""
     x = 12 + float(pct)                                 # barra de 100 px, de x = 12 a x = 112
-    svg = f"""<svg xmlns='http://www.w3.org/2000/svg' width='220' height='28' viewBox='0 0 220 28'>
+    svg = f"""<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='28' viewBox='0 0 {w} 28'>
 <defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='#d6453d'/>
 <stop offset='0.5' stop-color='#b4b4b4'/><stop offset='1' stop-color='#1a9e4b'/></linearGradient></defs>
 <rect x='12' y='10' width='100' height='8' rx='4' fill='url(#g)'/>
