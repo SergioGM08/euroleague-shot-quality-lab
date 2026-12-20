@@ -516,7 +516,7 @@ La correlación de Spearman entre los dos rankings es de al menos 0,9994 en toda
 
 **Requisito de producto (18 dic 2026): previsión antes del partido y comparación después.** Antes de cada jornada de la 2026-27 se simula, para cada jugador, su acierto en el partido: se muestrean tiros de su distribución habitual (posición y contexto), se les asigna la probabilidad del GAM corregida con su talento estimado $\alpha_j$, y se repite 10.000 veces. Se guarda la previsión, con su media e intervalo del 80 %, *antes* del partido. Después del partido se compara con lo ocurrido. La previsión guardada no se puede recalcular a posteriori, para que la comparación sea honesta.
 
-El asistente de scouting con LLM (propuesta 1) se documentará al llegar.
+El asistente de scouting con LLM está en la sección 6.5 (D25).
 
 ### 6.4 Previsiones por jornada (D23)
 
@@ -562,9 +562,40 @@ Diferencia de CRPS: $-0{,}057$ (error típico 0,008), un 2,2 % mejor. PIT del mo
 
 **Barras de la tabla del ranking (D24).** Mismo dibujo, con el marcador en $q_j = 100\,(\mathrm{rango}_{\min}(x_j) - 1)/(n - 1)$, el porcentaje de los otros $n - 1$ jugadores de la tabla a los que supera, y la etiqueta «mejor que el $q_j$ %». El valor exacto solo aparece con «Mostrar margen de duda».
 
+### 6.5 Asistente de scouting con LLM (D25)
+
+**Arquitectura.** Pestaña 7 de la app (`app/scout.py`, sin Streamlit). Un modelo de lenguaje (Claude Opus 5.5, esfuerzo `low`) recibe la pregunta y **6 herramientas** con esquema JSON: `buscar_jugadores` (temporada, rol, zona, equipo, mínimos, orden), `ficha_jugador`, `cambios_entre_temporadas`, `trayectoria`, `equipos` y `previsiones_temporada`. El modelo solo elige herramienta y parámetros; Python las ejecuta sobre `app/data/` y `forecasts/` y le devuelve como mucho 15 filas. El modelo redacta la respuesta con esas filas y la app enseña debajo las tablas exactas consultadas. Tope: 6 rondas de herramientas por pregunta y `max_tokens` = 4.000. Se activa la *fallback* del servidor ante un rechazo (`fallbacks: "default"`). El historial que se reenvía son las últimas 4 preguntas y respuestas, solo texto.
+
+**Zonas.** Las mismas fronteras que los roles (`src/elsq/style.py`): aro ($d < 125$ cm), pintura (aro y $|x| < 245$, $y < 422{,}5$), media (resto de dobles), y triples por ángulo $\theta = \operatorname{atan2}(x, y)$: esquina $|\theta| \ge 67{,}5°$, 45° entre $22{,}5°$ y $67{,}5°$ y frontal por debajo. Las dos esquinas se juntan.
+
+**Diferencia en una zona y ajuste por la muestra.** Para el jugador $i$ con $n_i$ tiros en la zona, canastas $m_i$ y probabilidades $p_{ik}$ del GAM (ya ajustadas a su temporada, D11):
+
+$$r_i = \frac{m_i - \sum_k p_{ik}}{n_i}, \qquad s_i^2 = \frac{\sum_k p_{ik}(1-p_{ik})}{n_i^2}, \qquad \hat\tau^2 = \max\Big(\widehat{\operatorname{Var}}(r_i) - \overline{s_i^2},\ 0\Big)$$
+
+con $\hat\tau^2$ estimado por momentos entre los jugadores con $n_i \ge 20$ de esa zona y temporada. El valor que se ordena es el bayes empírico normal-normal $\tilde r_i = r_i\,\hat\tau^2/(\hat\tau^2 + s_i^2)$, en puntos por cada 100 tiros ($100 \cdot v \cdot \tilde r_i$, con $v$ el valor del tiro). Es la misma idea que D7, pero cerrada y al momento: no hace falta PyMC para cualquier combinación de zona y temporada.
+
+| Zona (2025-26) | Jugadores | $\hat\tau$ (puntos de acierto) | Factor $\hat\tau^2/(\hat\tau^2+s^2)$ con unos 50 tiros |
+|---|---|---|---|
+| Aro | 304 | 2,95 % | 0,22 |
+| Media | 289 | 4,86 % | 0,33 |
+| Triple (todos) | 289 | 1,79 % | 0,06 |
+| Esquina | 257 | 6,25 % | 0,45 |
+
+Ejemplo: Sterling Brown (PAR, 2025-26) metió 28 de 51 triples de esquina, cuando lo normal eran 21,6. Eso son +37,6 puntos por cada 100 tiros sin ajustar y +16,9 ajustados.
+
+**Limitaciones.**
+- $\hat\tau$ de la esquina sale mayor que el de todos los triples. Lo más probable es ruido del estimador de momentos con muestras de 20-60 tiros, no que la esquina discrimine más. Por eso el ajuste en la esquina es más suave de lo que debería, y la app avisa por debajo de 50 tiros.
+- La "calidad de sus tiros" del asistente usa todos los tiros: no le afectan los filtros D3 de la barra lateral.
+- Las respuestas de ejemplo son fotos fijas, con su fecha. Las de la 2026-27 envejecen.
+- El modelo de lenguaje puede elegir mal la búsqueda. Por eso se enseña siempre la tabla consultada, para poder comprobarlo.
+
+**Coste y clave.** Cada visitante pega su propia clave de Anthropic, que solo vive en `st.session_state` de su sesión: no se escribe en disco ni en el repositorio. Las 10 preguntas de ejemplo se generan una vez con `scripts/build_examples.py` y se guardan en `app/data/asistente_ejemplos.json`. El coste estimado por pregunta, a 4 $ y 20 $ por millón de tokens de entrada y de salida, se enseña debajo de cada respuesta.
+
+**Tests** (`tests/test_scout.py`, 15). Bucle con cliente simulado, errores de herramienta devueltos al modelo, tope de rondas, rechazo, historial, todas las herramientas con solo sus argumentos obligatorios, esquemas iguales a las firmas, zonas que suman el total, el ajuste nunca cambia el signo ni agranda la diferencia, columnas traducidas, sin siglas en los textos y la pestaña de punta a punta con AppTest.
+
 ## 7. Registro de decisiones
 
-Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D24 (20 dic 2026).
+Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D25 (20 dic 2026).
 
 | Id | Decisión | Criterio |
 | --- | --- | --- |
@@ -592,3 +623,4 @@ Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D24
 | D22 | **Rediseño visual v2.** Cada gráfico en una tarjeta con su pregunta y su "cómo leerlo"; un estilo común para todos (fondo transparente, válido en claro y en oscuro); acento azul en el tema para que el rojo signifique solo "peor"; 4 tarjetas de cifras con la diferencia frente a la media de la liga. Cambios de tipo de gráfico: el margen de duda del ranking pasa a ser una franja; los percentiles, un punto sobre un carril de 0 a 100, separados en "cómo tira" (estilo, en gris: ni bueno ni malo) y "qué tal le sale" (verde o rojo); la evolución, barras verdes o rojas por temporada; el rol por temporada, una línea de tiempo con una fila por rol; los roles, barras apiladas de pintura, media distancia y triple. El centro de la escala del mapa de diferencias pasa a gris para que no se confunda con la pista blanca. | Sergio pidió más orden y estética, y que se cambiara el tipo de gráfico donde hiciera falta. Separar estilo y resultado evita pintar de verde algo que no es mejor ni peor, como tirar más triples. Hecho con un agente de diseño a petición de Sergio. |
 | D23 | **Previsiones por jornada (C1-C6).** Puntos en tiros de campo (sin libres); nivel del jugador con las temporadas previas y la actual hasta la jornada anterior, con previa jerárquica; nº de tiros de uno de sus últimos 15 partidos y tiros de sus últimos 300; jugadores con ≥ 5 partidos y ≥ 30 tiros, condicionado a que juegue; rango del 80 % con 10.000 simulaciones; congelado por una tarea diaria en GitHub Actions dentro del repositorio privado; jornadas 1-18 reconstruidas y marcadas. | Solo usa lo sabido antes del partido; el GAM no se reentrena con el test. Los libres fallados no están en los datos. Remuestrear partidos reales recoge la variación de minutos que una Poisson subestima. El 80 % deja fuera 1 de cada 5 y así se aprende algo de cada jornada. La fecha del commit prueba el congelado sin depender del PC de Sergio ni de su uso de Claude. Decidido por Sergio. |
 | D24 | **Pestaña de previsiones y lenguaje común en toda la app.** Tres vistas (una jornada, un jugador, ¿nos podemos fiar?); cada actuación con dos barras de rojo a verde con marcador (puntos y puntería) y una palabra frente a «su partido típico»; en la tabla del ranking, barras iguales con «mejor que el X %» de la tabla; en toda la interfaz, «calidad de sus tiros» y «puntos de más por cada 100 tiros» en lugar de xP y PAx (las siglas solo en Metodología, que lo avisa); el detalle de los colores de los mapas en un desplegable de Ayuda. | El usuario final sabe de baloncesto, no de estadística. Una barra con marcador se lee sin leyenda, y un porcentaje lo entiende cualquiera; el número en bruto (1,02 puntos por tiro) no dice nada sin referencia. Descartado: barras de un solo color e iconos sueltos. Pedido y aprobado por Sergio, frase a frase. |
+| D25 | **Asistente de scouting con LLM.** Pestaña nueva en la que Claude Opus 5.5 (esfuerzo bajo) traduce la pregunta a 6 búsquedas fijas sobre los datos de la app. Python las ejecuta y el modelo redacta la respuesta solo con esos resultados; debajo se enseñan las tablas consultadas. Para el público hay 10 preguntas de ejemplo con la respuesta guardada (gratis) y preguntas libres con la clave del propio visitante, que solo vive en su sesión. En una zona, la diferencia se ajusta por la muestra con bayes empírico normal-normal. Sin siglas en las respuestas (D24). | El modelo no ve ni calcula los datos, así que no puede inventarse una cifra, y cada cifra se puede comprobar en la tabla. Sergio no quiere pagar las consultas de los visitantes, y se descartó una versión de pago (cobros, cuentas y datos de la Euroliga que no son suyos). El ajuste cerrado sigue la idea de D7 sin necesitar PyMC para cada combinación de zona y temporada. Modelo, clave y alcance: decididos por Sergio. Ajuste por zona: propuesto por Claude, pendiente de su visto bueno. |

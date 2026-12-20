@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mockup: pestaña Asistente</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0e1117;color:#e6e6e6;margin:0;padding:24px;max-width:980px}
+h2{margin:.2em 0}.sub{color:#9aa4b2;margin-bottom:18px}
+.card{background:#161b24;border:1px solid #2a3140;border-radius:12px;padding:16px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#1f2632;border:1px solid #33405a;border-radius:18px;padding:7px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.tag{font-size:12px;color:#9aa4b2}.q{font-weight:600;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}th,td{padding:6px 8px;border-bottom:1px solid #2a3140;text-align:left}th{color:#9aa4b2;font-weight:500}
+.bar{position:relative;height:10px;width:120px;border-radius:5px;background:linear-gradient(90deg,#c0392b,#7f8c8d,#27ae60)}.mk{position:absolute;top:-3px;width:3px;height:16px;background:#fff}
+input{background:#0e1117;border:1px solid #33405a;color:#e6e6e6;border-radius:8px;padding:8px;width:340px}
+.btn{background:#2f6fed;color:#fff;border:none;border-radius:8px;padding:8px 14px}
+.note{font-size:13px;color:#9aa4b2}.disabled{opacity:.45}
+.ann{border:2px dashed #f0b429;color:#f0b429;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
+</style></head><body>
+<div class="ann">MOCKUP (no funciona): así se vería la pestaña 7 "Asistente". Las cifras del ejemplo son reales (2025-26), la redacción es orientativa.</div>
+<h2>¿Qué jugador buscas? Pregúntalo con tus palabras</h2>
+<div class="sub">El asistente busca en los datos de la app y te responde con jugadores y cifras. No se inventa números: cada cifra sale de las mismas tablas que ves en las otras pestañas.</div>
+
+<div class="card">
+<div class="q">Preguntas de ejemplo (gratis, respuesta guardada)</div>
+<div class="chips">
+<span class="chip on">Búscame un tirador de esquina que meta más de lo esperado</span>
+<span class="chip">¿Quién es el mejor finalizador cerca del aro esta temporada?</span>
+<span class="chip">Pívots que abren el campo con el triple y aciertan más de lo normal</span>
+<span class="chip">¿Quién mete tiros difíciles y aun así anota más de lo esperado?</span>
+<span class="chip">¿Qué especialistas del triple han mejorado más respecto al año pasado?</span>
+<span class="chip">¿Quién ha estado por encima de lo esperado en las últimas cinco temporadas?</span>
+<span class="chip">¿Qué equipo consigue los tiros de más calidad?</span>
+<span class="chip">¿Quién supera su rango previsto más a menudo esta temporada?</span>
+<span class="chip">Un exterior que se crea su tiro y no dependa de asistencias</span>
+<span class="chip">Compárame a los dos mejores anotadores de media distancia de la 2025-26</span>
+</div></div>
+
+<div class="card">
+<div class="tag">Respuesta guardada · temporada 2025-26 · mínimo 100 tiros y 25 triples desde la esquina</div>
+<p><b>Sterling Brown (PAR)</b> es el que más se sale desde la esquina: metió 23 de 38 triples, cuando con esos tiros lo normal habría sido unos 16. Ojo: en el total de sus tiros está en la media, así que su punto fuerte es solo ese. Si buscas a alguien que además rinda en todo lo demás, <b>Tarik Biberovic (ULK)</b> y <b>Sasha Vezenkov (OLY)</b> aciertan más de lo esperado en la esquina y en el conjunto.</p>
+<table><tr><th>Jugador</th><th>Triples de esquina</th><th>Metidos / lo normal</th><th>Puntos de más por cada 100 tiros (todos)</th></tr>
+<tr><td>Sterling Brown (PAR)</td><td>38</td><td>23 / 16,3</td><td><div class="bar"><span class="mk" style="left:45%"></span></div> mejor que el 45 %</td></tr>
+<tr><td>Tarik Biberovic (ULK)</td><td>27</td><td>15 / 11,3</td><td><div class="bar"><span class="mk" style="left:89%"></span></div> mejor que el 89 %</td></tr>
+<tr><td>Bonzie Colson (ULK)</td><td>29</td><td>16 / 12,9</td><td><div class="bar"><span class="mk" style="left:83%"></span></div> mejor que el 83 %</td></tr>
+<tr><td>Sasha Vezenkov (OLY)</td><td>28</td><td>14 / 12,2</td><td><div class="bar"><span class="mk" style="left:93%"></span></div> mejor que el 93 %</td></tr>
+</table>
+<p class="note">Con menos de 40 tiros desde la esquina la diferencia puede ser suerte: tómalo como pista, no como veredicto. Pulsa un nombre para abrir su ficha.</p>
+</div>
+
+<div class="card">
+<div class="q">Pregunta lo que quieras (con tu propia clave)</div>
+<input type="password" placeholder="Pega tu clave de Anthropic (sk-ant-...)"> <a class="note" href="#">¿Cómo consigo una?</a>
+<p class="note">Tu clave solo vive en esta pestaña del navegador mientras la usas. No se guarda en ningún sitio y desaparece al cerrarla. Cada pregunta te cuesta unos céntimos en tu cuenta de Anthropic.</p>
+<div class="disabled"><input placeholder="Escribe tu pregunta…" style="width:600px"> <button class="btn">Preguntar</button></div>
+<p class="note">Solo responde sobre estos datos (2015-16 a 2026-27, sin la 2019-20). Si preguntas otra cosa, te lo dirá en vez de inventar.</p>
+</div>
+<details class="card"><summary>Cómo funciona por dentro</summary><p class="note">El modelo de lenguaje no ve los datos enteros ni calcula nada: convierte tu pregunta en una búsqueda (temporada, rol, zona, mínimo de tiros), Python la ejecuta y el modelo redacta la respuesta con esos resultados.</p></details>
+</body></html>
