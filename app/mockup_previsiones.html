@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mockup: pestaña Previsiones</title>
+<style>
+body{font-family:sans-serif;margin:0;display:flex;font-size:14px}
+aside{width:210px;background:#eee;padding:10px;min-height:100vh;box-sizing:border-box}
+main{flex:1;padding:12px;max-width:1000px}
+.box{border:1px dashed #888;padding:8px;margin:6px 0}
+.row{display:flex;gap:8px}.row>.box{flex:1}
+.chart{height:200px;display:flex;align-items:center;justify-content:center;color:#666;background:#fafafa;text-align:center}
+.sub{display:none}.sub.on{display:block}
+small{color:#666}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:3px 5px;text-align:left}
+.g{color:#1a7f37;font-weight:bold}.r{color:#c0392b;font-weight:bold}.n{color:#555}
+.bar{position:relative;height:12px;background:#f0f0f0;width:220px}
+.bar span{position:absolute;top:0;height:12px;background:#9ab}
+.bar i{position:absolute;top:-3px;width:3px;height:18px;background:#000}
+.tag{border:1px solid #888;border-radius:8px;padding:0 6px;font-size:12px}
+</style></head><body>
+<aside>
+<b>Barra lateral (común)</b>
+<div class="box">Idioma: <select><option>ES</option><option>EN</option></select></div>
+<div class="box"><small>En esta pestaña la temporada es siempre la 2026-27 y no se usan los filtros de rol ni de tiros especiales (se ocultan o se avisa).</small></div>
+<div class="box"><small>Datos actualizados: 21 dic 2026, 11:20 (descargados del repositorio al abrir la app)</small></div>
+</aside>
+<main>
+<h3>6. Previsiones</h3>
+<div class="box">Ver: (•) Una jornada &nbsp; ( ) Un jugador &nbsp; ( ) ¿Acierta el modelo?</div>
+<div class="box"><b>Cómo leerlo:</b> antes de cada jornada guardamos el rango normal de puntos en tiros de campo de cada jugador (lo que hace 8 de cada 10 partidos). Después del partido miramos dónde cayó: <span class="g">verde</span> = mejor de lo que suele, <span class="r">rojo</span> = peor. Siempre frente a sí mismo, no frente a la liga.</div>
+
+<section class="sub on">
+<div class="box">Jornada: <select><option>19 · congelada el 21 dic, 11:17 · por jugar</option><option selected>18 · reconstruida · jugada</option><option>…</option></select>
+ &nbsp; Equipo: <select><option>Todos</option><option selected>Panathinaikos</option><option>Real Madrid</option></select>
+ &nbsp; <span class="tag">reconstruida</span> <small>(calculada después, con solo los datos anteriores a la jornada; las congeladas llevan fecha y huella)</small></div>
+
+<h4>¿Cuántos puntos se esperaban y cuántos hizo?</h4>
+<table>
+<tr><th>Jugador</th><th>Antes: rango normal</th><th>Rango (barra) · ▮ = lo que hizo</th><th>Hizo</th><th>¿Cómo le fue? (percentil)</th><th>Tiros (suele)</th><th>Con los tiros que hizo</th></tr>
+<tr><td>Kendrick Nunn</td><td>7 a 21 (media 13,7)</td><td><div class="bar"><span style="left:23%;width:47%"></span><i style="left:40%"></i></div></td><td>12</td><td class="n">39 · normal</td><td>9 (11,6)</td><td class="g">83 · los metió bien</td></tr>
+<tr><td>Sylvain Francisco</td><td>5 a 18 (11,4)</td><td><div class="bar"><span style="left:17%;width:43%"></span><i style="left:47%"></i></div></td><td>14</td><td class="n">71 · normal</td><td>12</td><td class="n">64</td></tr>
+<tr><td>Mathias Lessort</td><td>4 a 12 (7,6)</td><td><div class="bar"><span style="left:13%;width:27%"></span><i style="left:33%"></i></div></td><td>10</td><td class="n">75 · normal</td><td>9</td><td class="r">19 · falló más de lo normal</td></tr>
+<tr><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<small>Orden: por percentil (los que más se salieron de lo suyo, arriba) o por media prevista. "Percentil 90" = solo 1 de cada 10 partidos suyos sale mejor. La última columna separa el acierto del volumen: con los tiros que hizo de verdad, ¿metió más o menos de lo esperable?</small>
+
+<div class="row">
+<div class="box chart">Al elegir un jugador de la tabla:<br>barras de su previsión (probabilidad de cada nº de puntos, 0-30)<br>zona del rango sombreada y línea vertical en lo que hizo</div>
+<div class="box chart">Resumen de la jornada (4 tarjetas):<br>dentro del rango 82 % · por encima 12 % · por debajo 5 % · jugadores 211</div>
+</div>
+<div class="box"><small>Si la jornada aún no se ha jugado: solo las columnas de "antes", ordenadas por partido (local – visitante, con hora), y el aviso "congelada el 21 dic a las 11:17 · huella a1b2… (ejemplo)".</small></div>
+</section>
+
+<hr><b>Vista "Un jugador"</b>
+<div class="box">Jugador: [Kendrick Nunn (PAN, 2026-27) ▾]</div>
+<div class="row">
+<div class="box chart">¿Rinde dentro de lo suyo jornada a jornada?<br>eje x = jornada 8-18 · banda gris = su rango · punto = lo que hizo<br>(verde si cae por encima, rojo si por debajo)<br><small>J10: 25 puntos, por encima de su rango 7-23 (percentil 94)</small></div>
+<div class="box chart">Sus percentiles en la temporada (11 partidos)<br>tira de puntos de 0 a 100<br><small>si fuera "puro azar alrededor de su nivel", estarían repartidos por igual</small></div>
+</div>
+
+<hr><b>Vista "¿Acierta el modelo?"</b>
+<div class="row">
+<div class="box chart">¿Cae lo real dentro del rango 8 de cada 10 veces?<br>barras por jornada 1-18 (77 %-90 %), línea en el 80 %<br>reconstruidas en gris claro, congeladas en color</div>
+<div class="box chart">¿Ganamos a la regla sencilla?<br>modelo 83,6 % dentro del rango · regla "su media ± su variación" 77,0 %<br>mismo ancho de rango (10,7 puntos)</div>
+</div>
+<div class="box chart" style="height:120px">Reparto de los percentiles (10 barras de 0 a 100): si el modelo es honesto, todas a la misma altura<br><small>hoy: algo más alta la primera (noches muy malas: pocos minutos, faltas)</small></div>
+</main></body></html>
