@@ -26,7 +26,7 @@ no dice quién lo hace mejor. El xP separa las dos cosas: un triple de esquina e
 el 45 % de las veces y vale 0,45 × 3 = **1,35 puntos**; un tiro de 4,5 m vale
 **0,77**.
 
-**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones en curso: motor, jornadas 1-18 reconstruidas y evaluadas, y tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23). Falta la pestaña de previsiones de la app.
+**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Siguiente: asistente de scouting con LLM.
 
 ---
 
@@ -123,11 +123,12 @@ pero no de estadística: cada gráfico tiene una pregunta por título y una lín
 | **Ranking** | Quién convierte por encima de lo que dicen sus tiros, con su margen de duda |
 | **Ficha de jugador** | Su rol, sus percentiles frente a su rol, su evolución por temporada y su mapa |
 | **Roles** | En qué consiste cada uno de los 5 roles y quién juega así |
-| **Previsiones** | Rango antes de la jornada y percentil después (en construcción) |
+| **Previsiones** | El rango normal de puntos de cada jugador antes de la jornada, cómo le fue después frente a su partido típico (puntos y puntería) y si el modelo es fiable |
 
 ![Mapa de tiros](reports/figures/app_v2_mapa.png)
 ![Ranking](reports/figures/app_v2_ranking.png)
 ![Roles](reports/figures/app_v2_roles.png)
+![Previsiones](reports/figures/app_previsiones_jornada.png)
 
 ---
 
@@ -337,7 +338,7 @@ green is better than usual and red, worse.
 | **Ranking** | Who converts above what their shots suggest, with their margin of doubt |
 | **Player profile** | Their role, their percentiles against their role, their evolution by season and their map |
 | **Roles** | What each of the 5 roles means and who plays that way |
-| **Forecasts** | Range before the round and percentile after it (in progress) |
+| **Forecasts** | Each player's normal points range before the round, how it went afterwards against their typical game (points and shooting) and whether the model can be trusted |
 
 ---
 

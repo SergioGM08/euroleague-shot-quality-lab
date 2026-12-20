@@ -19,3 +19,4 @@ Todo lo demás vive en estos cierres.
 | [03-jugadores.md](03-jugadores.md) | PAx, shrinkage y test de suerte | 18 dic 2026 |
 | [04-roles.md](04-roles.md) | Roles de juego por clustering | 18 dic 2026 |
 | [05-app.md](05-app.md) | App bilingüe v1 | 20 dic 2026 |
+| [06-previsiones.md](06-previsiones.md) | Previsiones por jornada y textos de la app | 21 dic 2026 |

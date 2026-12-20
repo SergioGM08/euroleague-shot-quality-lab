@@ -297,6 +297,18 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 
 **Ejemplo.** Kendrick Nunn (Panathinaikos), jornada 18. Antes del partido: entre **7 y 21 puntos** en tiros de campo, con 13,7 de media; suele hacer 11,6 tiros. Hizo **12 puntos**: percentil 39, un partido normal. Pero solo lanzó 9 tiros, y con esos 9 lo esperable eran 8,7 puntos: con lo que tiró, acertó en el percentil 83. Es decir, tiró poco, pero lo que tiró lo metió bien.
 
+### La pestaña de previsiones y el lenguaje de la app (D24)
+
+**Qué hicimos.** En la app, la pestaña Previsiones tiene tres vistas: una jornada entera, un jugador a lo largo de la temporada y "¿nos podemos fiar?", que enseña jornada a jornada cuántos cayeron dentro de su rango. Cada actuación se resume con dos barras que van del rojo (peor) al verde (mejor), con una bolita donde cayó: una para los **puntos** y otra para la **puntería**, siempre frente a **su partido típico**. Aprovechamos para quitar las siglas de toda la app: donde ponía xP ahora pone "calidad de sus tiros", y donde ponía PAx, "puntos de más por cada 100 tiros".
+
+**Por qué así (frente a qué alternativa).** Un número suelto (un percentil 83, un 1,02 por tiro) obliga a saber qué es lo normal. Una barra con colores y una bolita se entiende sin leer nada. En el ranking, la bolita dice "mejor que el 16 %" de la tabla, porque un porcentaje lo entiende cualquiera. Probamos barras de un solo color e iconos, y se leían peor.
+
+**Qué esperábamos.** Que alguien que sabe de baloncesto, pero no de estadística, pudiera leer la app sin ayuda.
+
+**Qué salió.** Sergio la revisó pestaña por pestaña y pidió aclarar cada frase que no se entendía. El detalle de los colores de los mapas pasó a un desplegable de Ayuda para no cargar las tarjetas.
+
+**Ejemplo.** Gabriel Deck en la 2025-26: calidad de sus tiros "mejor que el 16 %" (elige tiros difíciles) y puntos de más "mejor que el 99 %" (+11,2 cada 100 tiros). Es decir, se complica la vida, pero los mete como casi nadie.
+
 ---
 
 ## 13. Estado y siguientes pasos
@@ -308,6 +320,6 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 | Jugadores (PAx, shrinkage, talento o suerte) | Hecha |
 | Roles por clustering (D12-D16) | Hecha |
 | App bilingüe v1 (D17, D18) | Hecha |
-| Previsiones por jornada (D23): motor, jornadas 1-18 y congelado diario | Hecha; falta la pestaña de la app |
+| Previsiones por jornada (D23, D24): motor, jornadas 1-18, congelado diario y pestaña de la app | Hecha |
 | Asistente de scouting con LLM | Pendiente |
 | Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |
