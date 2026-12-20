@@ -203,7 +203,7 @@ T = {
         "fc_kpi_below": "Por debajo",
         "h_fc_kpi_in": "Si el modelo es honesto, ronda el 80 %.",
         "fc_q_dist": "¿Qué se esperaba de {name}?",
-        "fc_how_dist": "Cada barra: probabilidad de hacer esos puntos. Zona oscura: su rango normal. Línea: lo que hizo.",
+        "fc_how_dist": "Cada barra: probabilidad de hacer esos puntos. Barras azules: lo normal en él (8 de cada 10 partidos). Barras grises: posible, pero poco habitual. Línea vertical: lo que hizo.",
         "fc_pick": "Jugador",
         "fc_q_player": "¿Rinde dentro de lo suyo jornada a jornada?",
         "fc_how_player": "Banda gris: su rango en cada jornada. Punto: lo que hizo (verde por encima, rojo por debajo, gris dentro).",
@@ -221,6 +221,9 @@ T = {
         "ax_round": "Jornada",
         "ax_pct_in": "% dentro del rango",
         "ax_n": "Partidos",
+        "fc_tip": "Hizo {pts} puntos. Lo normal en él: entre {lo} y {hi}.<br>Resultado: {v}.",
+        "fc_tip_bar_in": "dentro de lo normal en él",
+        "fc_tip_bar_out": "posible, pero poco habitual",
     },
     "en": {
         "title": "EuroLeague Shot Quality Lab",
@@ -422,7 +425,7 @@ T = {
         "fc_kpi_below": "Below",
         "h_fc_kpi_in": "If the model is honest, it is around 80 %.",
         "fc_q_dist": "What was expected from {name}?",
-        "fc_how_dist": "Each bar: probability of scoring those points. Dark area: their normal range. Line: what they scored.",
+        "fc_how_dist": "Each bar: probability of scoring those points. Blue bars: normal for them (8 out of 10 games). Grey bars: possible, but unusual. Vertical line: what they scored.",
         "fc_pick": "Player",
         "fc_q_player": "Do they perform within their usual range, round by round?",
         "fc_how_player": "Grey band: their range each round. Dot: what they scored (green above, red below, grey inside).",
@@ -440,6 +443,9 @@ T = {
         "ax_round": "Round",
         "ax_pct_in": "% inside the range",
         "ax_n": "Games",
+        "fc_tip": "Scored {pts} points. Normal for them: between {lo} and {hi}.<br>Result: {v}.",
+        "fc_tip_bar_in": "within their normal range",
+        "fc_tip_bar_out": "possible, but unusual",
     },
 }
 

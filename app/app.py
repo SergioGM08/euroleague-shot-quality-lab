@@ -449,11 +449,11 @@ def range_chart(d, played):
     if played:
         j = d[d.pts_real.notna()]
         col = np.where(j.percentil > 90, GREEN, np.where(j.percentil < 10, RED, NEUTRAL))
+        tips = [_("fc_tip", pts=f"{p:.0f}", lo=f"{a:.0f}", hi=f"{b:.0f}", v=_(core.verdict(q)).lower())
+                for p, a, b, q in zip(j.pts_real, j.lo, j.hi, j.percentil)]
         fig.add_trace(go.Scatter(x=j.pts_real, y=[f"{n} · {e}" for n, e in zip(j.nombre, j.TEAM)], mode="markers",
                                  marker=dict(size=13, color=col, line=dict(width=1, color="white")),
-                                 customdata=np.c_[j.percentil],
-                                 hovertemplate=f"%{{y}}<br>{_('fc_col_pts')}: %{{x:.0f}}<br>{_('fc_col_pct')}: "
-                                               f"%{{customdata[0]:.0f}}<extra></extra>"))
+                                 customdata=tips, hovertemplate="<b>%{y}</b><br>%{customdata}<extra></extra>"))
     else:
         fig.add_trace(go.Scatter(x=d.media, y=labels, mode="markers", marker=dict(symbol="diamond", size=10, color=NEUTRAL),
                                  hovertemplate=f"%{{y}}<br>{_('fc_col_mean')}: %{{x:.1f}}<extra></extra>"))
@@ -467,8 +467,10 @@ def dist_chart(pmf, lo, hi, real):
     last = int(min(max(np.nonzero(pmf > 1e-4)[0].max() + 2, (real or 0) + 2), len(pmf)))
     x, pmf = x[:last], pmf[:last]
     inside = (x >= lo) & (x <= hi)
-    fig = go.Figure(go.Bar(x=x, y=100 * pmf, marker_color=np.where(inside, "#2370cd", "rgba(35,112,205,0.3)"),
-                           hovertemplate="%{x} pts: %{y:.1f} %<extra></extra>"))
+    # azul = su rango normal; gris = posible pero poco habitual (se lee igual en claro y en oscuro)
+    fig = go.Figure(go.Bar(x=x, y=100 * pmf, marker_color=np.where(inside, "#2370cd", "rgba(150,150,150,0.55)"),
+                           customdata=[_("fc_tip_bar_in" if i else "fc_tip_bar_out") for i in inside],
+                           hovertemplate="%{x} pts: %{y:.1f} % · %{customdata}<extra></extra>"))
     if real is not None and not np.isnan(real):
         fig.add_vline(x=real, line_color=MIDLINE, line_width=3)
     style(fig, 300, bargap=0.15, xaxis=dict(title=_("ax_points")), yaxis=dict(ticksuffix=" %"))
@@ -569,11 +571,13 @@ with tabs[5]:
                 if "pts_real" in f:
                     j = f[f.pts_real.notna()]
                     col = np.where(j.pts_real > j.hi, GREEN, np.where(j.pts_real < j.lo, RED, NEUTRAL))
+                    tips = [_("fc_tip", pts=f"{p:.0f}", lo=f"{a:.0f}", hi=f"{b:.0f}", v=_(core.verdict(q)).lower())
+                            for p, a, b, q in zip(j.pts_real, j.lo, j.hi, j.percentil)]
                     fig.add_trace(go.Scatter(x=j.Round, y=j.pts_real, mode="markers+lines",
                                              line=dict(color="rgba(128,128,128,0.4)", width=1),
                                              marker=dict(size=12, color=col, line=dict(width=1, color="white")),
-                                             customdata=np.c_[j.percentil],
-                                             hovertemplate=f"{_('ax_round')} %{{x}}: %{{y:.0f}} pts · {_('fc_col_pct')} %{{customdata[0]:.0f}}<extra></extra>"))
+                                             customdata=tips,
+                                             hovertemplate=f"<b>{_('ax_round')} %{{x}}</b><br>%{{customdata}}<extra></extra>"))
                 style(fig, 380, xaxis=dict(title=_("ax_round"), dtick=1), yaxis=dict(title=_("ax_points"), rangemode="tozero"))
                 show(fig)
             if "percentil" in f and f.percentil.notna().any():
