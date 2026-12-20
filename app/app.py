@@ -533,7 +533,7 @@ with tabs[5]:
                     cols.update({"media": _("fc_col_mean"), "fga_media": _("fc_col_fga_usual")})
                 d = d.assign(rango=[f"{a:.0f} – {b:.0f}" for a, b in zip(d.lo, d.hi)])
                 if played:
-                    lv = lambda p: f"{_(core.level(p))} ({p:.0f})" if pd.notna(p) else ""  # noqa: E731
+                    lv = lambda p: core.gauge_svg(p, f"{_(core.level(p))[2:]} · {p:.0f}") if pd.notna(p) else None  # noqa: E731
                     d = d.assign(como=[lv(p) for p in d.percentil], punteria=[lv(p) for p in d.percentil_acierto])
                     cols.update({"pts_real": _("fc_col_pts"), "como": _("fc_col_pct"), "fga_real": _("fc_col_fga"),
                                  "punteria": _("fc_col_skill")})
@@ -545,8 +545,8 @@ with tabs[5]:
                     _("fc_col_fga_usual"): st.column_config.NumberColumn(format="%.1f"),
                     _("fc_col_pts"): st.column_config.NumberColumn(format="%.0f", help=_("h_fc_pts")),
                     _("fc_col_fga"): st.column_config.NumberColumn(format="%.0f", help=_("h_fc_fga")),
-                    _("fc_col_pct"): st.column_config.TextColumn(help=_("h_fc_pct")),
-                    _("fc_col_skill"): st.column_config.TextColumn(help=_("h_fc_skill"))})
+                    _("fc_col_pct"): st.column_config.ImageColumn(help=_("h_fc_pct"), width=235),
+                    _("fc_col_skill"): st.column_config.ImageColumn(help=_("h_fc_skill"), width=235)})
                 if played:
                     st.caption(_("fc_table_how"))
             with st.container(border=True):

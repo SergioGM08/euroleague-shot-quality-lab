@@ -129,6 +129,7 @@ T = {
 - **Ajustado**: con pocos tiros, un número alto puede ser suerte, así que el valor ajustado se acerca a 0. El **intervalo** dice entre qué valores está casi seguro su nivel real: cuanto más ancho, menos tiros hay para juzgarle.
 - **Comparación (0 a 100)**: 80 = supera al 80 % de los jugadores con los que se compara (por defecto, los de su mismo rol).
 - **Mapas**: el de la izquierda muestra lo buenos que son los tiros de cada zona (amarillo = valen mucho, morado = poco); el de la derecha, si anota más (azul) o menos (rojo) de lo esperado allí.
+- **Previsiones**: antes de cada jornada se guarda el **rango normal** de puntos en tiros de campo de cada jugador (lo que hace en 8 de cada 10 partidos). Después se compara con **su partido típico**, en dos cosas: los **puntos** que anotó y su **puntería**. La puntería mira solo si acertó, teniendo en cuenta lo difíciles que eran sus tiros (fallar un tiro muy difícil apenas cuenta) y su acierto habitual (a un gran tirador se le exige más).
 """,
         "h_shots": "Tiros de campo lanzados (dobles y triples).",
         "h_xp": "Lo que vale de media un tiro como ese. Más alto = elige mejores tiros.",
@@ -191,8 +192,8 @@ T = {
         "fc_col_skill": "Puntería frente a su partido típico",
         "fc_col_verdict": "Resumen",
         "h_fc_range": "Los puntos que hace en 8 de cada 10 partidos.",
-        "h_fc_pct": "Compara sus puntos con su partido típico. El número va de 0 a 100: 50 es un partido normal en él y 90, que solo 1 de cada 10 partidos suyos sale mejor.",
-        "h_fc_skill": "Solo la puntería, sin contar cuántos tiros hizo. Cada tiro cuenta según su dificultad (desde dónde y en qué situación): fallar una bandeja pesa más que fallar un triple lejano. ¿Sacó de sus tiros más o menos puntos de los que suele sacar con tiros así? Mismo número de 0 a 100.",
+        "h_fc_pct": "Sus puntos comparados con su partido típico. El círculo en el centro de la barra es un partido normal en él; hacia el verde, mejor; hacia el rojo, peor. El número va de 0 a 100: 90 significa que solo 1 de cada 10 partidos suyos sale mejor.",
+        "h_fc_skill": "Solo la puntería, sin contar cuántos tiros hizo. Cada tiro cuenta según su dificultad (desde dónde y en qué situación): fallar un tiro muy difícil apenas penaliza; fallar una bandeja, mucho. Y se compara con su propio acierto habitual: a un gran tirador se le exige más. Misma barra: centro = normal en él.",
         "fc_above": "Por encima de su partido típico",
         "fc_below": "Por debajo de su partido típico",
         "fc_normal": "Normal",
@@ -226,7 +227,7 @@ T = {
         "fc_tip_bar_out": "posible, pero poco habitual",
         "h_fc_pts": "Puntos en tiros de campo (sin tiros libres).",
         "h_fc_fga": "Tiros de campo que hizo en el partido.",
-        "fc_table_how": "🟢 mucho mejor que su partido típico · 🟩 algo mejor · ⚪ normal · 🟧 algo peor · 🔴 mucho peor. Ejemplo: alguien puede hacer pocos puntos (🔴 en puntos) porque jugó poco, pero meter casi todo lo que tiró (🟢 en puntería).",
+        "fc_table_how": "Cómo leer las barras: el círculo en el centro es su partido típico; hacia el verde, mejor de lo normal en él; hacia el rojo, peor. **Puntos** mira lo que anotó. **Puntería** mira solo si acertó, teniendo en cuenta lo difíciles que eran sus tiros y su acierto habitual. Ejemplo: alguien puede hacer pocos puntos (rojo) porque jugó poco, pero meter casi todo lo que tiró (verde).",
         "lv_much_better": "🟢 Mucho mejor",
         "lv_better": "🟩 Algo mejor",
         "lv_normal": "⚪ Normal",
@@ -359,6 +360,7 @@ T = {
 - **Adjusted**: with few shots a high number can be luck, so the adjusted value is pulled towards 0. The **interval** shows where their true level almost surely lies: the wider it is, the fewer shots there are to judge them.
 - **Comparison (0 to 100)**: 80 = beats 80% of the players they are compared with (by default, those in the same role).
 - **Maps**: the left one shows how good the shots from each area are (yellow = worth a lot, purple = little); the right one, whether they score more (blue) or less (red) than expected there.
+- **Forecasts**: before each round, each player's **normal range** of field goal points is saved (what they score in 8 out of 10 games). Afterwards it is compared with **their typical game** in two ways: the **points** they scored and their **shooting**. Shooting only looks at whether they made their shots, given how hard they were (missing a very hard shot barely counts) and their usual shooting (more is expected from a great shooter).
 """,
         "h_shots": "Field-goal attempts (twos and threes).",
         "h_xp": "What a shot like that is worth on average. Higher = better shot selection.",
@@ -421,8 +423,8 @@ T = {
         "fc_col_skill": "Shooting vs their typical game",
         "fc_col_verdict": "Summary",
         "h_fc_range": "The points they score in 8 out of 10 games.",
-        "h_fc_pct": "Compares their points with their typical game. The number goes from 0 to 100: 50 is a normal game for them and 90 means only 1 in 10 of their games goes better.",
-        "h_fc_skill": "Shooting only, regardless of how many shots they took. Each shot counts by its difficulty (where and in what situation): missing a layup weighs more than missing a deep three. Did they get more or fewer points from their shots than they usually get from shots like those? Same 0 to 100 number.",
+        "h_fc_pct": "Their points compared with their typical game. A dot in the middle of the bar is a normal game for them; towards green, better; towards red, worse. The number goes from 0 to 100: 90 means only 1 in 10 of their games goes better.",
+        "h_fc_skill": "Shooting only, regardless of how many shots they took. Each shot counts by its difficulty (where and in what situation): missing a very hard shot barely counts against them; missing a layup counts a lot. It is also compared with their own usual shooting: more is expected from a great shooter. Same bar: middle = normal for them.",
         "fc_above": "Above their typical game",
         "fc_below": "Below their typical game",
         "fc_normal": "Normal",
@@ -456,7 +458,7 @@ T = {
         "fc_tip_bar_out": "possible, but unusual",
         "h_fc_pts": "Field goal points (no free throws).",
         "h_fc_fga": "Field goal attempts in the game.",
-        "fc_table_how": "🟢 much better than their typical game · 🟩 a bit better · ⚪ normal · 🟧 a bit worse · 🔴 much worse. Example: someone can score few points (🔴 in points) because they played little, yet make almost everything they shot (🟢 in shooting).",
+        "fc_table_how": "How to read the bars: a dot in the middle is their typical game; towards green, better than normal for them; towards red, worse. **Points** looks at what they scored. **Shooting** only looks at whether they made their shots, given how hard they were and their usual shooting. Example: someone can score few points (red) because they played little, yet make almost everything they shot (green).",
         "lv_much_better": "🟢 Much better",
         "lv_better": "🟩 A bit better",
         "lv_normal": "⚪ Normal",
