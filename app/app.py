@@ -180,6 +180,13 @@ def map_pair(sel, size):
         card_title(_("q_map_dif"), _("how_map_dif"))
         show(shot_map(sel, "dif", size))
     st.caption(_("how_map_sides"))
+    help_maps()
+
+
+def help_maps():
+    """Detalle de los colores de los mapas, plegado para no cargar las tarjetas."""
+    with st.expander(_("help_maps")):
+        st.markdown(_("help_maps_md"))
 
 
 tabs = st.tabs([_("tab_map"), _("tab_rank"), _("tab_player"), _("tab_roles"), _("tab_method"), _("tab_forecast")])
@@ -346,6 +353,7 @@ with tabs[2]:
     with c2.container(border=True, height="stretch"):
         card_title(_("q_map_xp"), _("how_map_xp"))
         show(shot_map(sel, "xp", 75.0, 470))
+        help_maps()
 
     c1, c2 = st.columns([5, 6])
     with c1.container(border=True, height="stretch"):
