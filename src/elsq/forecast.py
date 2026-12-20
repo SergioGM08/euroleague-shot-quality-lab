@@ -106,7 +106,7 @@ def pmf_summary(pmf: np.ndarray, level: float = LEVEL) -> dict:
 def percentile_mid(pmf: np.ndarray, x: int) -> float:
     """Percentil de rango medio de x en la pmf (0-100)."""
     x = int(min(max(x, 0), len(pmf) - 1))
-    return float(100 * (pmf[:x].sum() + 0.5 * pmf[x]))
+    return float(min(100.0, 100 * (pmf[:x].sum() + 0.5 * pmf[x])))
 
 
 def crps_pmf(pmf: np.ndarray, x: int) -> float:

@@ -124,3 +124,94 @@ def summary(sh: pd.DataFrame) -> dict:
     pts = float((sh.made * sh.value).sum())
     return {"n": n, "xp_tiro": xp / n if n else np.nan, "pps": pts / n if n else np.nan,
             "pax100": 100 * (pts - xp) / n if n else np.nan}
+
+
+# ---------- previsiones por jornada (D23) ----------
+FORECASTS = APP.parent / "forecasts"
+FC_SEASON = 2026
+
+
+def nice_name(s: str) -> str:
+    """'NUNN, KENDRICK' -> 'Kendrick Nunn'."""
+    s = str(s)
+    if "," in s:
+        ap, no = s.split(",", 1)
+        s = f"{no.strip()} {ap.strip()}"
+    return s.title()
+
+
+@lru_cache(maxsize=1)
+def load_manifest() -> dict:
+    import json
+    f = FORECASTS / "manifest.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+@lru_cache(maxsize=1)
+def load_forecasts() -> pd.DataFrame:
+    """Todas las previsiones de la temporada (una fila por jugador y jornada), con su pmf."""
+    files = sorted((FORECASTS / f"E{FC_SEASON}").glob("R??.parquet"))
+    if not files:
+        return pd.DataFrame()
+    fc = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    fc["nombre"] = fc["PLAYER"].map(nice_name)
+    return fc
+
+
+@lru_cache(maxsize=1)
+def load_evaluation() -> pd.DataFrame:
+    f = FORECASTS / f"E{FC_SEASON}" / "evaluacion.parquet"
+    if not f.exists():
+        return pd.DataFrame()
+    ev = pd.read_parquet(f)
+    ev["nombre"] = ev["PLAYER"].map(nice_name)
+    return ev
+
+
+def forecast_rounds() -> pd.DataFrame:
+    """Jornadas con previsión: tipo (congelada / reconstruida), fecha de creación y si ya se ha jugado."""
+    man, ev = load_manifest(), load_evaluation()
+    played = set(ev["Round"].unique()) if len(ev) else set()
+    rows = []
+    for k, v in man.items():
+        if not k.startswith(f"E{FC_SEASON}_R"):
+            continue
+        r = int(k.split("_R")[1])
+        rows.append({"Round": r, "tipo": v["tipo"], "creada_utc": v["creada_utc"], "sha256": v["sha256"],
+                     "jugadores": v["jugadores"], "jugada": r in played})
+    return pd.DataFrame(rows).sort_values("Round", ascending=False).reset_index(drop=True) if rows else pd.DataFrame()
+
+
+def round_table(rnd: int) -> pd.DataFrame:
+    """Previsión de una jornada con el resultado si ya se ha jugado (solo los que jugaron tienen resultado)."""
+    fc = load_forecasts()
+    fc = fc[fc.Round == rnd].drop(columns="pmf")
+    ev = load_evaluation()
+    if len(ev):
+        cols = ["ID_PLAYER", "pts_real", "fga_real", "percentil", "dentro", "xP_tiros_reales", "percentil_acierto"]
+        fc = fc.merge(ev.loc[ev.Round == rnd, cols], on="ID_PLAYER", how="left")
+    return fc.reset_index(drop=True)
+
+
+def pmf_of(rnd: int, pid: str) -> np.ndarray:
+    fc = load_forecasts()
+    r = fc[(fc.Round == rnd) & (fc.ID_PLAYER == pid)]
+    return np.asarray(r.pmf.iloc[0], float) if len(r) else np.array([])
+
+
+def verdict(pct: float) -> str:
+    """Clave de texto para un percentil: por encima del rango (>90), por debajo (<10) o normal."""
+    if pd.isna(pct):
+        return "fc_dnp"
+    return "fc_above" if pct > 90 else "fc_below" if pct < 10 else "fc_normal"
+
+
+def calibration() -> pd.DataFrame:
+    """Por jornada: actuaciones, % dentro del rango del modelo y de la referencia."""
+    ev = load_evaluation()
+    if not len(ev):
+        return pd.DataFrame()
+    return ev.groupby(["Round", "tipo"], as_index=False).agg(
+        n=("dentro", "size"), dentro=("dentro", "mean"), ref_dentro=("ref_dentro", "mean"),
+        encima=("pts_real", lambda x: (x > ev.loc[x.index, "hi"]).mean()),
+        debajo=("pts_real", lambda x: (x < ev.loc[x.index, "lo"]).mean()))

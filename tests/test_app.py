@@ -112,3 +112,41 @@ def test_controles_de_la_v2_no_rompen():
     assert not at.exception
     {b.key: b for b in at.get("button_group")}["pct_vs"].set_value("league").run()
     assert not at.exception
+
+
+def test_previsiones_coherentes():
+    # D23: cada pmf suma 1, el rango contiene la mediana y el percentil está entre 0 y 100
+    fc, ev = core.load_forecasts(), core.load_evaluation()
+    assert len(fc) and len(ev)
+    assert not fc.duplicated(["Round", "ID_PLAYER"]).any()
+    s = fc.pmf.map(lambda a: float(np.sum(a)))
+    assert np.allclose(s, 1, atol=1e-4)
+    assert ((fc.lo <= fc.mediana) & (fc.mediana <= fc.hi)).all()
+    assert ev.percentil.between(0, 100).all()
+    assert set(core.forecast_rounds().tipo) <= {"congelada", "reconstruida"}
+    # un jugador que no jugó no se evalúa
+    assert ev.merge(fc[["Round", "ID_PLAYER"]], on=["Round", "ID_PLAYER"]).shape[0] == len(ev)
+
+
+def test_manifiesto_huellas():
+    # la huella guardada coincide con el fichero de cada jornada (nadie lo ha cambiado después)
+    import hashlib
+    for k, v in core.load_manifest().items():
+        f = core.FORECASTS / f"E{core.FC_SEASON}" / f"R{k.split('_R')[1]}.parquet"
+        assert hashlib.sha256(f.read_bytes()).hexdigest() == v["sha256"], k
+
+
+def test_pestana_previsiones_no_rompe():
+    from streamlit.testing.v1 import AppTest
+    for lang in ("es", "en"):
+        at = AppTest.from_file(str(APP / "app.py"), default_timeout=120)
+        at.query_params["lang"] = lang
+        at.run()
+        assert not at.exception
+        bg = {b.key: b for b in at.get("button_group")}
+        assert "fc_view" in bg
+        for v in ("player", "check", "round"):
+            {b.key: b for b in at.get("button_group")}["fc_view"].set_value(v).run()
+            assert not at.exception, (lang, v)
+        at.selectbox(key="fc_round").set_value(int(core.forecast_rounds().Round.iloc[-1])).run()
+        assert not at.exception

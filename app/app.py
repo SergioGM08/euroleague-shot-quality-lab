@@ -432,6 +432,195 @@ with tabs[4]:
         st.markdown(_("method_md"))
         st.caption(_("method_links"))
 
-# ---------- 6. previsiones (minifase posterior) ----------
+# ---------- 6. previsiones por jornada ----------
+def madrid(ts: str) -> str:
+    return pd.Timestamp(ts).tz_convert("Europe/Madrid").strftime("%d/%m/%Y %H:%M")
+
+
+def range_chart(d, played):
+    """Una fila por jugador: barra gris con su rango y punto con lo que hizo (o rombo con su media)."""
+    d = d.iloc[::-1]
+    labels = [f"{n} · {e}" for n, e in zip(d.nombre, d.TEAM)]
+    fig = go.Figure(go.Bar(x=d.hi - d.lo + 0.001, base=d.lo, y=labels, orientation="h", width=0.5,
+                           marker=dict(color="rgba(128,128,128,0.35)", cornerradius=4),
+                           customdata=np.c_[d.lo, d.hi, d.media],
+                           hovertemplate=f"%{{y}}<br>{_('fc_col_range')}: %{{customdata[0]:.0f}}-%{{customdata[1]:.0f}}"
+                                         f"<br>{_('fc_col_mean')}: %{{customdata[2]:.1f}}<extra></extra>"))
+    if played:
+        j = d[d.pts_real.notna()]
+        col = np.where(j.percentil > 90, GREEN, np.where(j.percentil < 10, RED, NEUTRAL))
+        fig.add_trace(go.Scatter(x=j.pts_real, y=[f"{n} · {e}" for n, e in zip(j.nombre, j.TEAM)], mode="markers",
+                                 marker=dict(size=13, color=col, line=dict(width=1, color="white")),
+                                 customdata=np.c_[j.percentil],
+                                 hovertemplate=f"%{{y}}<br>{_('fc_col_pts')}: %{{x:.0f}}<br>{_('fc_col_pct')}: "
+                                               f"%{{customdata[0]:.0f}}<extra></extra>"))
+    else:
+        fig.add_trace(go.Scatter(x=d.media, y=labels, mode="markers", marker=dict(symbol="diamond", size=10, color=NEUTRAL),
+                                 hovertemplate=f"%{{y}}<br>{_('fc_col_mean')}: %{{x:.1f}}<extra></extra>"))
+    style(fig, max(260, 24 * len(d) + 60), xaxis=dict(title=_("ax_points"), range=[-1.5, max(d.hi.max(), d.get("pts_real", d.hi).max()) + 2]),
+          yaxis=dict(showgrid=False))
+    return fig
+
+
+def dist_chart(pmf, lo, hi, real):
+    x = np.arange(len(pmf))
+    last = int(min(max(np.nonzero(pmf > 1e-4)[0].max() + 2, (real or 0) + 2), len(pmf)))
+    x, pmf = x[:last], pmf[:last]
+    inside = (x >= lo) & (x <= hi)
+    fig = go.Figure(go.Bar(x=x, y=100 * pmf, marker_color=np.where(inside, "#2370cd", "rgba(35,112,205,0.3)"),
+                           hovertemplate="%{x} pts: %{y:.1f} %<extra></extra>"))
+    if real is not None and not np.isnan(real):
+        fig.add_vline(x=real, line_color=MIDLINE, line_width=3)
+    style(fig, 300, bargap=0.15, xaxis=dict(title=_("ax_points")), yaxis=dict(ticksuffix=" %"))
+    return fig
+
+
 with tabs[5]:
-    st.info(_("forecast_soon"))
+    rounds = core.forecast_rounds()
+    if not len(rounds):
+        st.info(_("forecast_soon"))
+    else:
+        st.markdown(_("fc_intro"))
+        view = st.segmented_control(_("fc_view"), ["round", "player", "check"], default="round", key="fc_view",
+                                    format_func=lambda k: _(f"fc_view_{k}")) or "round"
+        fc_all, ev_all = core.load_forecasts(), core.load_evaluation()
+
+        if view == "round":
+            c1, c2 = st.columns([2, 1])
+            lbl = lambda r: _("fc_round_lbl", r=r, **{  # noqa: E731
+                "tipo": _("fc_frozen" if rounds.set_index("Round").tipo[r] == "congelada" else "fc_rebuilt"),
+                "estado": _("fc_played" if rounds.set_index("Round").jugada[r] else "fc_pending")})
+            rnd = c1.selectbox(_("fc_round"), rounds.Round.tolist(), format_func=lbl, key="fc_round")
+            info = rounds.set_index("Round").loc[rnd]
+            d = core.round_table(rnd)
+            tnames = core.load_teams().query("Season == @core.FC_SEASON").set_index("code")["name"].to_dict()
+            team = c2.selectbox(_("fc_team"), ["all"] + sorted(d.TEAM.unique()), key="fc_team",
+                                format_func=lambda c: _("fc_all_teams") if c == "all" else tnames.get(c, c))
+            if team != "all":
+                d = d[d.TEAM == team]
+            if info.tipo == "congelada":
+                st.success(_("fc_badge_frozen", d=madrid(info.creada_utc), h=info.sha256[:12]))
+            else:
+                st.caption(_("fc_badge_rebuilt"))
+            played = bool(info.jugada) and "pts_real" in d
+            if played:                                    # quien no jugó no cuenta (la previsión se anula)
+                d = d[d.pts_real.notna()]
+                j = d[d.pts_real.notna()]
+                k = st.columns(4)
+                k[0].metric(_("fc_kpi_n"), len(j))
+                k[1].metric(_("fc_kpi_in"), f"{100 * j.dentro.mean():.0f} %", help=_("h_fc_kpi_in"))
+                k[2].metric(_("fc_kpi_above"), f"{100 * (j.pts_real > j.hi).mean():.0f} %")
+                k[3].metric(_("fc_kpi_below"), f"{100 * (j.pts_real < j.lo).mean():.0f} %")
+            with st.container(border=True):
+                card_title(_("fc_q_round" if played else "fc_q_round_pending"),
+                           _("fc_how_round" if played else "fc_how_round_pending"))
+                sort = "mean"
+                if played:
+                    sort = st.segmented_control(_("fc_sort"), ["mean", "surprise"], default="mean", key="fc_sort",
+                                                format_func=lambda k: _(f"fc_sort_{k}")) or "mean"
+                if played and sort == "surprise":
+                    d = d.assign(_s=(d.percentil - 50).abs().fillna(-1)).sort_values("_s", ascending=False)
+                else:
+                    d = d.sort_values("media", ascending=False)
+                top = d.head(30) if team == "all" else d
+                show(range_chart(top, played))
+            with st.container(border=True):
+                card_title(_("fc_table"))
+                cols = {"nombre": _("col_name"), "TEAM": _("col_team"), "rango": _("fc_col_range")}
+                if not played:
+                    cols.update({"media": _("fc_col_mean"), "fga_media": _("fc_col_fga_usual")})
+                d = d.assign(rango=[f"{a:.0f} – {b:.0f}" for a, b in zip(d.lo, d.hi)])
+                if played:
+                    d = d.assign(veredicto=[_(core.verdict(p)) for p in d.percentil])
+                    cols.update({"pts_real": _("fc_col_pts"), "veredicto": _("fc_col_verdict"), "percentil": _("fc_col_pct"),
+                                 "fga_real": _("fc_col_fga"), "percentil_acierto": _("fc_col_skill")})
+                tb = d[list(cols)].rename(columns=cols)
+                st.dataframe(tb, hide_index=True, width="stretch", height=420, column_config={
+                    _("col_name"): st.column_config.TextColumn(pinned=True),
+                    _("fc_col_range"): st.column_config.TextColumn(help=_("h_fc_range")),
+                    _("fc_col_mean"): st.column_config.NumberColumn(format="%.1f"),
+                    _("fc_col_fga_usual"): st.column_config.NumberColumn(format="%.1f"),
+                    _("fc_col_pts"): st.column_config.NumberColumn(format="%.0f"),
+                    _("fc_col_fga"): st.column_config.NumberColumn(format="%.0f"),
+                    _("fc_col_pct"): st.column_config.ProgressColumn(help=_("h_fc_pct"), min_value=0, max_value=100, format="%.0f"),
+                    _("fc_col_skill"): st.column_config.ProgressColumn(help=_("h_fc_skill"), min_value=0, max_value=100, format="%.0f")})
+            with st.container(border=True):
+                pid = st.selectbox(_("fc_pick"), d.ID_PLAYER.tolist(), key="fc_pick",
+                                   format_func=lambda p: d.set_index("ID_PLAYER").nombre[p])
+                r = d.set_index("ID_PLAYER").loc[pid]
+                card_title(_("fc_q_dist", name=r.nombre), _("fc_how_dist"))
+                real = float(r.pts_real) if played and pd.notna(r.get("pts_real")) else None
+                show(dist_chart(core.pmf_of(rnd, pid), r.lo, r.hi, real))
+
+        elif view == "player":
+            ids = (fc_all.groupby("ID_PLAYER").media.mean().sort_values(ascending=False)).index.tolist()
+            names = fc_all.drop_duplicates("ID_PLAYER", keep="last").set_index("ID_PLAYER")
+            pid = st.selectbox(_("fc_pick"), ids, key="fc_player",
+                               format_func=lambda p: f"{names.nombre[p]} ({names.TEAM[p]}, {core.season_label(core.FC_SEASON)})")
+            f = fc_all[fc_all.ID_PLAYER == pid].drop(columns="pmf").sort_values("Round")
+            e = ev_all[ev_all.ID_PLAYER == pid] if len(ev_all) else pd.DataFrame(columns=["Round"])
+            f = f.merge(e[["Round", "pts_real", "percentil"]] if len(e) else e, on="Round", how="left") if len(e) else f
+            with st.container(border=True):
+                card_title(_("fc_q_player"), _("fc_how_player"))
+                fig = go.Figure(go.Bar(x=f.Round, y=f.hi - f.lo + 0.001, base=f.lo, width=0.6,
+                                       marker=dict(color="rgba(128,128,128,0.3)", cornerradius=4), customdata=np.c_[f.lo, f.hi],
+                                       hovertemplate=f"{_('ax_round')} %{{x}}<br>{_('fc_col_range')}: "
+                                                     f"%{{customdata[0]:.0f}}-%{{customdata[1]:.0f}}<extra></extra>"))
+                if "pts_real" in f:
+                    j = f[f.pts_real.notna()]
+                    col = np.where(j.pts_real > j.hi, GREEN, np.where(j.pts_real < j.lo, RED, NEUTRAL))
+                    fig.add_trace(go.Scatter(x=j.Round, y=j.pts_real, mode="markers+lines",
+                                             line=dict(color="rgba(128,128,128,0.4)", width=1),
+                                             marker=dict(size=12, color=col, line=dict(width=1, color="white")),
+                                             customdata=np.c_[j.percentil],
+                                             hovertemplate=f"{_('ax_round')} %{{x}}: %{{y:.0f}} pts · {_('fc_col_pct')} %{{customdata[0]:.0f}}<extra></extra>"))
+                style(fig, 380, xaxis=dict(title=_("ax_round"), dtick=1), yaxis=dict(title=_("ax_points"), rangemode="tozero"))
+                show(fig)
+            if "percentil" in f and f.percentil.notna().any():
+                with st.container(border=True):
+                    card_title(_("fc_q_player_pct"), _("fc_how_player_pct"))
+                    j = f[f.percentil.notna()]
+                    col = np.where(j.percentil > 90, GREEN, np.where(j.percentil < 10, RED, NEUTRAL))
+                    fig = go.Figure(go.Bar(x=[100], y=[""], orientation="h", marker_color=TRACK, width=0.25, hoverinfo="skip"))
+                    fig.add_trace(go.Scatter(x=j.percentil, y=[""] * len(j), mode="markers",
+                                             marker=dict(size=16, color=col, opacity=0.85), customdata=np.c_[j.Round],
+                                             hovertemplate=f"{_('ax_round')} %{{customdata[0]}}: %{{x:.0f}}<extra></extra>"))
+                    fig.add_vline(x=50, line_dash="dot", line_color=MIDLINE)
+                    style(fig, 140, xaxis=dict(range=[-3, 103], tickvals=[0, 10, 50, 90, 100]))
+                    show(fig)
+
+        else:
+            cal = core.calibration()
+            if not len(cal):
+                st.info(_("forecast_soon"))
+            else:
+                with st.container(border=True):
+                    card_title(_("fc_q_cover"), _("fc_how_cover"))
+                    fig = go.Figure(go.Bar(x=cal.Round, y=100 * cal.dentro, width=0.6,
+                                           marker=dict(color=np.where(cal.tipo == "congelada", "#2370cd", "rgba(128,128,128,0.45)"),
+                                                       cornerradius=4),
+                                           customdata=np.c_[cal.n],
+                                           hovertemplate=f"{_('ax_round')} %{{x}}: %{{y:.0f}} % (%{{customdata[0]}})<extra></extra>"))
+                    fig.add_hline(y=80, line_dash="dot", line_color=MIDLINE)
+                    style(fig, 320, xaxis=dict(title=_("ax_round"), dtick=1), yaxis=dict(title=_("ax_pct_in"), range=[50, 100]))
+                    show(fig)
+                c1, c2 = st.columns(2)
+                with c1, st.container(border=True):
+                    card_title(_("fc_q_ref"), _("fc_how_ref"))
+                    v = [100 * ev_all.dentro.mean(), 100 * ev_all.ref_dentro.mean()]
+                    fig = go.Figure(go.Bar(x=[_("fc_model"), _("fc_rule")], y=v, width=0.5, marker=dict(color=["#2370cd", NEUTRAL], cornerradius=4),
+                                           text=[f"{x:.1f} %" for x in v], textposition="outside", cliponaxis=False,
+                                           hovertemplate="%{x}: %{y:.1f} %<extra></extra>"))
+                    fig.add_hline(y=80, line_dash="dot", line_color=MIDLINE)
+                    style(fig, 300, yaxis=dict(range=[0, 100], ticksuffix=" %"))
+                    show(fig)
+                with c2, st.container(border=True):
+                    card_title(_("fc_q_hist"), _("fc_how_hist"))
+                    # PIT aleatorizado: el percentil correcto para comprobar el reparto con puntos enteros
+                    h, _e = np.histogram(100 * ev_all.pit, bins=10, range=(0, 100))
+                    fig = go.Figure(go.Bar(x=[f"{10 * i}-{10 * i + 10}" for i in range(10)], y=h,
+                                           marker=dict(color=NEUTRAL, cornerradius=3),
+                                           hovertemplate="%{x}: %{y}<extra></extra>"))
+                    fig.add_hline(y=len(ev_all) / 10, line_dash="dot", line_color=MIDLINE)
+                    style(fig, 300, bargap=0.1, yaxis=dict(title=_("ax_n")))
+                    show(fig)
