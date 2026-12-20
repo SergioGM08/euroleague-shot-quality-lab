@@ -518,9 +518,49 @@ La correlación de Spearman entre los dos rankings es de al menos 0,9994 en toda
 
 El asistente de scouting con LLM (propuesta 1) se documentará al llegar.
 
+### 6.4 Previsiones por jornada (D23)
+
+**Objetivo.** Antes de cada jornada $R$ de la 2026-27, dar a cada jugador su rango normal de **puntos en tiros de campo** $X_j$ en el partido; después, decir en qué percentil de su propia distribución cayó lo ocurrido. Criterios C1-C6 aprobados por Sergio el 20 dic 2026.
+
+**Historia disponible.** Solo $\mathcal H_R$ = todos los tiros y partidos anteriores a la jornada $R$ (temporadas previas, sin la 2019-20 por D1, y la 2026-27 hasta $R-1$). El GAM no se reentrena: es el entrenado con las temporadas de entrenamiento (`models/gam_full.pkl`, idéntico al de `compute_xp.py`; diferencia máxima de $p$ en los 22.918 tiros ya calculados: 0).
+
+**Modelo generativo** (por jugador $j$, una simulación $b = 1, \dots, B$, con $B = 10.000$):
+
+1. Volumen (C3): $N_b \sim \mathrm{Unif}\{n_{j,1}, \dots, n_{j,15}\}$, los tiros de campo de sus últimos 15 partidos jugados. "Jugado" = aparece en el play-by-play, así que entran los partidos con 0 tiros.
+2. Tiros: $i_{b,1}, \dots, i_{b,N_b}$ con reemplazo de sus últimos 300 tiros; cada uno conserva su $z_i = \operatorname{logit} p_i$ del GAM.
+3. Nivel de la liga: $c_R$ tal que $\sum \operatorname{expit}(z_i + c_R) = \sum Y_i$ en los últimos 20.000 tiros de $\mathcal H_R$ (como D11, pero solo con el pasado).
+4. Talento (C2): $\alpha_b \sim N(m_j, s_j^2)$, la aproximación de Laplace (como D17) de la posterior de $\alpha_j$ con previa $N(0, \tau^2)$, $\tau$ = media posterior de PyMC en la 2025-26, usando sus tiros de la 2025-26 y de la 2026-27 hasta $R-1$.
+5. $X_b = \sum_{k=1}^{N_b} v_{i_{b,k}} \, \mathbb 1\{U_{b,k} < \operatorname{expit}(z_{i_{b,k}} + c_R + \alpha_b)\}$.
+
+Se guarda la función de probabilidad $\hat f_j(x)$, $x = 0, \dots, 90$. Rango del 80 % (C6): $[\ell_j, h_j]$ con $\ell_j = \min\{x : \hat F_j(x) \ge 0{,}1\}$ y $h_j = \min\{x : \hat F_j(x) \ge 0{,}9\}$.
+
+**A quién (C4).** Jugadores con al menos 5 partidos y 30 tiros en la ventana, cuyo último equipo juega la jornada. La previsión supone que juega: si no aparece en el partido, se anula. No hay datos públicos estructurados de lesiones (la Euroliga publica un parte por jornada como noticia).
+
+**Después del partido.**
+
+- Percentil de rango medio: $\mathrm{pct}_j = 100\,[\hat F_j(x^{\mathrm{obs}} - 1) + \tfrac12 \hat f_j(x^{\mathrm{obs}})]$.
+- Acierto con sus tiros reales: con los tiros que hizo de verdad, $\mathrm{xP}^{\mathrm{real}}_j = \sum_i v_i \, \mathbb E_\alpha[\operatorname{expit}(z_i + c_R + \alpha)]$ y el percentil de sus puntos en esa distribución (4.000 simulaciones). Separa el acierto del volumen.
+
+**Evaluación.** PIT aleatorizado (para una variable discreta) $u = \hat F(x-1) + V \hat f(x)$, $V \sim \mathrm{Unif}(0,1)$, que debe ser uniforme; cobertura del rango; y CRPS discreto $\sum_k (\hat F(k) - \mathbb 1\{k \ge x\})^2$. Referencia sencilla: normal con la media y la desviación de sus puntos en esos mismos 15 partidos, rango $\bar x \pm 1{,}2816\,s$ truncado en 0 y CRPS normal en forma cerrada.
+
+**Congelado.** `scripts/forecast.py freeze` se niega si la jornada ya ha empezado o faltan datos de la anterior, y nunca sobrescribe una previsión congelada. Cada fichero queda en `forecasts/E2026/R<nn>.parquet` con su fecha y SHA-256 en `forecasts/manifest.json`. Una tarea programada en la nube ejecuta cada día `scripts/daily_update.py` (descarga, congela si la jornada empieza en menos de 36 h y evalúa) y lo sube al repositorio privado de GitHub: la fecha del commit es la prueba externa del congelado. Las jornadas 1-18 se **reconstruyen** con la misma regla de información y se marcan como tales.
+
+**Resultados, jornadas 1-18 reconstruidas** (3.459 actuaciones de jugadores que jugaron; 146 de ellas con 0 tiros):
+
+| | Modelo | Referencia |
+| --- | --- | --- |
+| Cobertura del rango del 80 % | 0,836 | 0,770 |
+| Por debajo / por encima | 0,072 / 0,092 | 0,104 / 0,126 |
+| Anchura media (puntos) | 10,70 | 10,73 |
+| CRPS medio | 2,553 | 2,610 |
+
+Diferencia de CRPS: $-0{,}057$ (error típico 0,008), un 2,2 % mejor. PIT del modelo por deciles: 478, 357, 306, 326, 307, 294, 329, 343, 336, 377 (lo uniforme serían 346): sobra masa en el decil más bajo, por actuaciones muy por debajo de lo normal (pocos minutos, faltas, partidos ya decididos). La referencia tiene forma de U más marcada (359 ... 436) y además se sale más del rango por arriba. La cobertura algo mayor que el 80 % nominal es en parte por ser una variable entera (el rango incluye sus extremos).
+
+**Limitaciones.** Sin lesiones, minutos ni rival; el volumen no depende del contexto del partido; los tiros de las 15 últimas jornadas pueden incluir un cambio de equipo.
+
 ## 7. Registro de decisiones
 
-Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D22 (20 dic 2026).
+Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D23 (20 dic 2026).
 
 | Id | Decisión | Criterio |
 | --- | --- | --- |
@@ -532,7 +572,7 @@ Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D22
 | D6 | Validación temporal en tres bloques: **entrenamiento** 2015-16 a 2024-25 (sin 2019-20); **validación** 2025-26, que se usa para elegir el modelo (D8); **test** 2026-27, en curso, que ningún paso toca hasta el final y se actualiza con cada jornada. | Simula el uso real: el modelo predice una temporada que no ha visto. Como la 2025-26 sirve para elegir modelo, ya no es del todo "virgen"; la 2026-27 es la única estimación honesta del rendimiento final. |
 | D7 | Ranking con shrinkage bayesiano. Se muestran por defecto los jugadores con al menos 100 tiros de campo en la temporada, y el mínimo se puede ajustar en la app. El cálculo usa a todos los jugadores. | La Euroliga no publica un mínimo oficial. Como referencia, Basketball-Reference exige 5 canastas por partido y el 50 % de los partidos para el ranking de % de tiro de campo, unos 170 intentos en 34 jornadas ([requisitos](https://www.basketball-reference.com/international/leaders/requirements.html)). Ese umbral sirve para porcentajes brutos; con shrinkage, el ruido de las muestras pequeñas ya está corregido, así que el mínimo solo decide qué se enseña. |
 | D8 | Se comparan tres modelos en el test 2025-26: logística con splines, GAM logístico y LightGBM, con log-loss, Brier y calibración. Si el GAM queda a menos de un 1 % de log-loss del mejor, el modelo oficial es el GAM. | El GAM, $\operatorname{logit}(p) = \beta_0 + f_1(d) + f_2(\theta) + f_3(d,\theta) + \boldsymbol\beta^\top \mathbf{z}$, es interpretable (cada $f$ se dibuja) y está bien calibrado por construcción. El boosting solo se prefiere si mejora de forma clara. |
-| D9 | Se usan tres métodos de Monte Carlo: simulación de la nula para separar talento de suerte, bootstrap por partidos para comparar modelos y MCMC para el modelo jerárquico. La simulación de partidos queda para una fase posterior. | Convierten afirmaciones como "tira mejor de lo esperado" o "el GAM es casi igual de bueno" en afirmaciones con una probabilidad o un intervalo detrás. Ver sección 5. |
+| D9 | Se usan tres métodos de Monte Carlo: simulación de la nula para separar talento de suerte, bootstrap por partidos para comparar modelos y MCMC para el modelo jerárquico. La simulación de partidos se hizo después, en las previsiones por jornada (D23). | Convierten afirmaciones como "tira mejor de lo esperado" o "el GAM es casi igual de bueno" en afirmaciones con una probabilidad o un intervalo detrás. Ver sección 5. |
 | D10 | El suavizado del GAM se elige con la regla "el $\lambda$ más grande cuya log-loss en la prueba interna esté a menos de un 0,05 % de la mejor". | Diferencias de log-loss de ese tamaño no tienen importancia práctica, y en cambio el exceso de flexibilidad produce mapas con artefactos que no tienen sentido físico. Es la misma idea que la regla de "un error estándar" de la validación cruzada: ante un empate práctico, el modelo más simple. |
 | D11 | El PAx se mide frente a la media de **la misma temporada**: a la probabilidad del GAM se le suma en escala logit una constante $c_s$ por temporada tal que $\sum_{i \in s} \operatorname{expit}(\operatorname{logit} p_i + c_s) = \sum_{i \in s} Y_i$. | El nivel de acierto de la liga cambia entre temporadas por factores ajenos a los jugadores (balón, arbitraje, estilo, anotación). En la 2024-25 la liga anotó +2,5 puntos por cada 100 tiros sobre lo esperado, y en la 2019-20 −2,0. Sin el ajuste, dos jugadores idénticos y medios saldrían separados por 4,5 puntos por cada 100 tiros, y los rankings históricos se llenarían de jugadores de las temporadas "buenas". |
 | D12 | Los rankings se filtran por **rol de juego** obtenido con clustering de perfiles de tiro (fase siguiente), no por posición nominal. El PAx se calcula siempre frente a toda la liga. | La API no trae posiciones, y el rol según cómo juega cada uno describe mejor el estilo y la selección de tiro que una etiqueta fija. El cálculo frente a toda la liga es robusto porque el xP ya compara cada tiro con su mismo tipo de tiro. Decidido por Sergio. |
@@ -546,3 +586,4 @@ Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D22
 | D20 | **Textos para un usuario que sabe de baloncesto, no de estadística.** Guía rápida plegable arriba (cómo leer xP, PAx, ajustado, intervalo, percentil y los colores de los mapas), un icono "?" con una frase en cada cifra y columna, y fuera de la interfaz los códigos D-n, "Laplace" y "bayesiano" (pasa a llamarse "ajustado"), que quedan solo en la pestaña Metodología. Un test lo comprueba. | Se explica cómo leer cada número, no cómo se calcula. La jerga interna no le sirve a ese usuario y asusta en la primera pantalla. Se descartó un LEEME.txt de instalación: solo serviría para repartir la carpeta. Decidido por Sergio. |
 | D21 | **Gráficos para leer sin saber estadística.** Cada gráfico lleva como título una pregunta de baloncesto y debajo una línea de "cómo leerlo"; verde es mejor de lo normal y rojo, peor. En el ranking, barras con la cifra (el margen de duda queda oculto tras un interruptor) y la tabla debajo. En la ficha, el rol en una frase con "perfil claro" o "a caballo entre dos roles"; percentiles de 0 a 100 con la media marcada y el texto "mejor que el X %"; evolución con zona verde y zona roja; el rol de cada temporada escrito en la barra. En los mapas, la escala de color dice "poco valioso / muy valioso" y "anota menos / anota más". | Sergio no entendía los gráficos de intervalos ni los de probabilidades. Se enseña lo que significa cada gráfico, no cómo se calcula, y la incertidumbre sigue disponible para quien la busque. Pedido por Sergio. |
 | D22 | **Rediseño visual v2.** Cada gráfico en una tarjeta con su pregunta y su "cómo leerlo"; un estilo común para todos (fondo transparente, válido en claro y en oscuro); acento azul en el tema para que el rojo signifique solo "peor"; 4 tarjetas de cifras con la diferencia frente a la media de la liga. Cambios de tipo de gráfico: el margen de duda del ranking pasa a ser una franja; los percentiles, un punto sobre un carril de 0 a 100, separados en "cómo tira" (estilo, en gris: ni bueno ni malo) y "qué tal le sale" (verde o rojo); la evolución, barras verdes o rojas por temporada; el rol por temporada, una línea de tiempo con una fila por rol; los roles, barras apiladas de pintura, media distancia y triple. El centro de la escala del mapa de diferencias pasa a gris para que no se confunda con la pista blanca. | Sergio pidió más orden y estética, y que se cambiara el tipo de gráfico donde hiciera falta. Separar estilo y resultado evita pintar de verde algo que no es mejor ni peor, como tirar más triples. Hecho con un agente de diseño a petición de Sergio. |
+| D23 | **Previsiones por jornada (C1-C6).** Puntos en tiros de campo (sin libres); nivel del jugador con las temporadas previas y la actual hasta la jornada anterior, con previa jerárquica; nº de tiros de uno de sus últimos 15 partidos y tiros de sus últimos 300; jugadores con ≥ 5 partidos y ≥ 30 tiros, condicionado a que juegue; rango del 80 % con 10.000 simulaciones; congelado por una tarea diaria en la nube en un repositorio privado de GitHub; jornadas 1-18 reconstruidas y marcadas. | Solo usa lo sabido antes del partido; el GAM no se reentrena con el test. Los libres fallados no están en los datos. Remuestrear partidos reales recoge la variación de minutos que una Poisson subestima. El 80 % deja fuera 1 de cada 5 y así se aprende algo de cada jornada. La fecha del commit prueba el congelado sin depender del PC de Sergio. Decidido por Sergio. |

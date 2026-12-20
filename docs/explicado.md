@@ -270,7 +270,36 @@ La app no entrena ningún modelo, solo lee resultados ya calculados, así que va
 
 ---
 
-## 12. Estado y siguientes pasos
+## 12. Las previsiones por jornada
+
+**Qué hicimos.** Antes de cada jornada, para cada jugador, simulamos su próximo partido 10.000 veces. En cada simulación elegimos cuántos tiros hace (copiando uno de sus últimos 15 partidos), de dónde y en qué situación (copiando tiros de sus últimos 300) y si entra cada uno (con la probabilidad del modelo, corregida con su acierto propio). Así sale su **rango normal de puntos en tiros de campo**: el 80 % central de las simulaciones. La previsión se guarda con fecha y huella antes del partido. Después, miramos en qué percentil de su propio rango cayó lo que hizo.
+
+**Por qué así (frente a qué alternativa).**
+
+- **Puntos en tiros de campo, no puntos totales.** Los datos solo traen los tiros libres anotados, no los fallados, así que no se pueden modelar con honestidad.
+- **Copiar partidos reales, no una fórmula.** Una distribución de Poisson para el número de tiros se queda corta: los minutos cambian mucho de un partido a otro (faltas, rotaciones, partidos decididos). Copiar sus partidos recientes recoge esa variación tal cual.
+- **Su nivel con lo sabido hasta ese día.** Usamos la temporada anterior y lo jugado esta temporada hasta la jornada anterior, con el mismo freno de siempre a quien tira poco. El modelo de tiro no se vuelve a entrenar.
+- **Frente a sí mismo.** El rango es el de ese jugador, no el de la liga: un percentil 90 de un suplente y uno de una estrella significan lo mismo, "mucho mejor de lo que suele hacer".
+- **Congelado en GitHub.** Una tarea en la nube descarga los partidos cada día, congela la jornada siguiente cuando faltan menos de 36 horas y lo sube al repositorio. La fecha del commit demuestra que la previsión es anterior al partido, y no hace falta tener el PC encendido.
+
+**Qué esperábamos.** Que el 80 % de las actuaciones cayeran dentro del rango, y que ganáramos a una referencia sencilla (su media de los últimos 15 partidos, más o menos su variación habitual), aunque por poco: en un solo partido manda el azar.
+
+**Qué salió** (jornadas 1-18, reconstruidas con solo los datos anteriores a cada una; 3.459 actuaciones):
+
+| | Nuestro modelo | Referencia |
+| --- | --- | --- |
+| Dentro del rango | 83,6 % | 77,0 % |
+| Por debajo / por encima | 7,2 % / 9,2 % | 10,4 % / 12,6 % |
+| Anchura del rango | 10,7 puntos | 10,7 puntos |
+| Error de la distribución (CRPS) | 2,55 | 2,61 |
+
+Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba y por abajo; la referencia se queda corta sobre todo por arriba. Lo que más se le escapa al modelo son las noches muy malas (pocos minutos, problemas de faltas). Al ser puntos enteros, el rango cubre algo más del 80 %.
+
+**Ejemplo.** Kendrick Nunn (Panathinaikos), jornada 18. Antes del partido: entre **7 y 21 puntos** en tiros de campo, con 13,7 de media; suele hacer 11,6 tiros. Hizo **12 puntos**: percentil 39, un partido normal. Pero solo lanzó 9 tiros, y con esos 9 lo esperable eran 8,7 puntos: con lo que tiró, acertó en el percentil 83. Es decir, tiró poco, pero lo que tiró lo metió bien.
+
+---
+
+## 13. Estado y siguientes pasos
 
 | Fase | Estado |
 | --- | --- |
@@ -279,5 +308,6 @@ La app no entrena ningún modelo, solo lee resultados ya calculados, así que va
 | Jugadores (PAx, shrinkage, talento o suerte) | Hecha |
 | Roles por clustering (D12-D16) | Hecha |
 | App bilingüe v1 (D17, D18) | Hecha |
-| Previsión antes y después de cada partido, asistente | Pendiente |
+| Previsiones por jornada (D23): motor, jornadas 1-18 y congelado diario | Hecha; falta la pestaña de la app |
+| Asistente de scouting con LLM | Pendiente |
 | Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |
