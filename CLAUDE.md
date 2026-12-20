@@ -62,12 +62,13 @@ Al terminar cada fase independiente, o cada minifase con varios pasos:
 | Jugadores | `src/elsq/players.py` (PyMC); `scripts/player_metrics.py`, `scripts/player_report.py` | `reports/players/` |
 | App (D17-D22, D24) | `app/app.py` (Streamlit), `app/core.py` (lógica sin Streamlit), `app/i18n.py` (textos ES/EN), `src/elsq/approx.py` (Laplace con filtros D3); `scripts/build_app_data.py`, `scripts/validate_approx.py`; tests en `tests/test_app.py` | `app/data/`, `reports/app/validacion_aproximacion.json` |
 | Previsiones (D23) | `src/elsq/forecast.py` (simulación, percentil, CRPS); `scripts/update_season.py` (partidos nuevos y su xP con `models/gam_full.pkl`), `scripts/forecast.py` (reconstruct / freeze / evaluate), `scripts/daily_update.py` (lo ejecuta cada día `.github/workflows/previsiones.yml`, 10:17 UTC, y sube los cambios a main) | `forecasts/E2026/R<nn>.parquet`, `forecasts/manifest.json`, `forecasts/E2026/evaluacion.parquet` |
+| Asistente (D25) | `app/scout.py` (6 herramientas sobre los datos y bucle con Claude), pestaña 7 de `app/app.py`; `scripts/build_examples.py` (respuestas de ejemplo, con la clave de Sergio); tests en `tests/test_scout.py` | `app/data/asistente_ejemplos.json` |
 | Roles (D16) | `src/elsq/style.py` (tabla de estilo), `src/elsq/dmm.py` (mezcla de recuentos); `scripts/build_style.py`, `scripts/roles_dmm.py` (selección de k), `scripts/roles_final.py` (oficial). El GMM descartado está en `scripts/roles.py` y `roles_profile.py` | `reports/roles/roles_oficial.parquet`, `perfil_roles_oficial.csv`; descartado en `reports/roles/gmm/` |
 
 ## Pendiente
 
 - Minifase de previsiones (D23, D24): cerrada (`docs/cierres/06-previsiones.md`). La tarea diaria sigue sola.
-- Asistente de scouting con LLM.
+- Asistente de scouting con LLM (D25): construido; faltan las 10 respuestas de ejemplo (`scripts/build_examples.py`, con la clave de Sergio) y el visto bueno al ajuste por zona.
 - Estudios aparte: 2019-20, bocina y "mano caliente".
 - Repositorio privado: github.com/SergioGM08/euroleague-shot-quality-lab (rama main). El workflow diario sube ahí `data/` y `forecasts/`: haz `git pull` antes de trabajar. Hacerlo público solo cuando Sergio lo pida.
 - Una previsión congelada no se toca nunca a mano.

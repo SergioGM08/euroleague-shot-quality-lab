@@ -311,7 +311,26 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 
 ---
 
-## 13. Estado y siguientes pasos
+## 13. El asistente de scouting
+
+**Qué hicimos.** Una pestaña nueva, "Asistente", en la que se pregunta con palabras normales, por ejemplo *"búscame un tirador de esquina que meta más de lo esperado"*. Un modelo de lenguaje (Claude Opus 5.5) convierte la pregunta en una búsqueda sobre nuestros datos: temporada, rol, zona y mínimo de tiros. La app hace la búsqueda y el modelo explica el resultado en 3 a 6 frases. Debajo se ve la tabla exacta que ha consultado.
+
+**Por qué así (frente a qué alternativa).**
+- **Frente a darle los datos al modelo y que conteste.** Así podría inventarse una cifra o equivocarse al calcular. Con el diseño elegido, el modelo solo decide *qué* buscar: los números los calcula Python y se pueden comprobar en la tabla.
+- **Frente a pagar yo las consultas o hacer una versión de pago.** Sergio no quiere gastos por cada visitante, y cobrar exigiría cuentas, pagos y vender datos de la Euroliga que no son nuestros. Por eso hay 10 preguntas de ejemplo con la respuesta guardada, que se ven gratis, y quien quiera preguntar lo que sea pega su propia clave. La clave solo vive en su pestaña del navegador mientras la usa.
+- **En una zona concreta, la diferencia se ajusta por la muestra.** Con 30 o 50 tiros desde la esquina, meter 5 de más puede ser pura racha. El ajuste acerca a 0 la diferencia de quien tira poco, igual que hace el ranking general (sección 7). La diferencia es que aquí la cuenta es una fórmula directa, que se calcula al momento para cualquier zona y temporada.
+
+**Qué esperábamos.** Que bastaran una o dos búsquedas por pregunta y que el ajuste cambiara bastante el orden de las zonas con pocos tiros.
+
+**Qué salió.**
+- Las 6 búsquedas tardan menos de 1 segundo en total, y los 15 tests pasan con un modelo simulado.
+- El ajuste encoge mucho en los triples en general: con unos 50 tiros conserva solo el 6 % de la diferencia, porque entre tiradores de la Euroliga el acierto real varía poco frente al azar de 50 tiros.
+- En la esquina conserva el 45 % y en el aro el 22 %. Que la esquina conserve más que los triples en general seguramente es ruido de la estimación, así que la app avisa cuando hay menos de 50 tiros.
+- El coste por pregunta todavía está por medir con la clave de Sergio. La estimación previa era de 3-4 céntimos.
+
+**Ejemplo.** Sterling Brown (PAR, 2025-26) metió 28 de 51 triples de esquina, cuando lo normal con esos tiros eran unos 22. Sin ajustar son 37,6 puntos de más por cada 100 tiros de esquina. Ajustado, 16,9: sigue siendo el primero, pero con una cifra más creíble. En el conjunto de sus tiros está en la media (mejor que el 45 %). En cambio, Tarik Biberovic (ULK) acierta más de lo esperado en la esquina y también en el total (mejor que el 89 %).
+
+## 14. Estado y siguientes pasos
 
 | Fase | Estado |
 | --- | --- |
@@ -321,5 +340,5 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 | Roles por clustering (D12-D16) | Hecha |
 | App bilingüe v1 (D17, D18) | Hecha |
 | Previsiones por jornada (D23, D24): motor, jornadas 1-18, congelado diario y pestaña de la app | Hecha |
-| Asistente de scouting con LLM | Pendiente |
+| Asistente de scouting con LLM (D25) | Construido; faltan las respuestas de ejemplo |
 | Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |

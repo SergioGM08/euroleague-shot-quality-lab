@@ -10,6 +10,7 @@ from plotly.subplots import make_subplots
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core  # noqa: E402
+import scout  # noqa: E402
 from i18n import LANGS, ROLE_DESC, ROLES, t  # noqa: E402
 
 st.set_page_config(page_title="EuroLeague Shot Quality Lab", layout="wide")
@@ -190,7 +191,8 @@ def help_maps():
         st.markdown(_("help_maps_md"))
 
 
-tabs = st.tabs([_("tab_map"), _("tab_rank"), _("tab_player"), _("tab_roles"), _("tab_method"), _("tab_forecast")])
+tabs = st.tabs([_("tab_map"), _("tab_rank"), _("tab_player"), _("tab_roles"), _("tab_method"), _("tab_forecast"),
+                _("tab_scout")])
 pool = tab[tab.tiros >= min_shots]
 if role_sel != "all":
     pool = pool[pool.rol == role_sel]
@@ -642,3 +644,113 @@ with tabs[5]:
                     fig.add_hline(y=len(ev_all) / 10, line_dash="dot", line_color=MIDLINE)
                     style(fig, 260, bargap=0.1, yaxis=dict(title=_("ax_n")))
                     show(fig)
+
+
+# ---------- 7. asistente de scouting (D25) ----------
+def scout_table(df: pd.DataFrame):
+    """Tabla de una búsqueda del asistente, con los nombres de columna de la app y las barras de rojo a verde."""
+    df = df.copy()
+    cfg = {}
+    for c in df.columns:
+        if c.endswith("mejor_que_el_pct") or c == "mejor_que_el_pct_de_la_liga":
+            df[c] = [core.gauge_svg(v, _("better_than", v=round(v)), 250) if pd.notna(v) else None for v in df[c]]
+            cfg[_(f"ac_{c}")] = st.column_config.ImageColumn(width=265)
+        elif c == "zona":
+            df[c] = df[c].map(lambda z: _(f"zn_{z}"))
+        elif "puntos_de_mas" in c or c in ("cambio", "ajustado", "minimo_probable", "maximo_probable", "peor_temporada"):
+            cfg[_(f"ac_{c}")] = st.column_config.NumberColumn(format="%+.1f")
+        elif c.startswith("calidad") or c == "puntos_por_tiro":
+            cfg[_(f"ac_{c}")] = st.column_config.NumberColumn(format="%.2f")
+        elif df[c].dtype.kind == "f":
+            cfg[_(f"ac_{c}")] = st.column_config.NumberColumn(format="%.1f")
+    df.columns = [_(f"ac_{c}") if f"ac_{c}" in TXT_KEYS else c for c in df.columns]
+    st.dataframe(df, hide_index=True, width="stretch", column_config=cfg)
+
+
+def scout_answer(ans):
+    """Texto de la respuesta, la tabla de la última búsqueda y, plegadas, las búsquedas anteriores."""
+    st.markdown(ans.text)
+    tbs = scout.tables(ans)
+    if not tbs:
+        return
+    # a la vista: las tablas de las últimas búsquedas seguidas con la misma herramienta (p. ej. dos fichas al comparar)
+    names = [c[0] for c in ans.calls]
+    first = len(names) - 1
+    while first > 0 and names[first - 1] == names[-1]:
+        first -= 1
+    for i, _n, df in tbs:
+        if i >= first:
+            scout_table(df)
+    if any(i < first for i, _n, _d in tbs):
+        with st.expander(_("as_data_used")):
+            for i, name, df in tbs:
+                if i < first:
+                    st.caption(f"**{_(f'at_{name}')}**")
+                    scout_table(df)
+
+
+def scout_error(e) -> str:
+    import anthropic
+    if isinstance(e, anthropic.AuthenticationError):
+        return _("as_err_auth")
+    if isinstance(e, anthropic.RateLimitError):
+        return _("as_err_rate")
+    if isinstance(e, anthropic.APIConnectionError):
+        return _("as_err_conn")
+    return _("as_err_other", e=str(e)[:300])
+
+
+from i18n import T as _T  # noqa: E402
+TXT_KEYS = set(_T[lang])
+
+with tabs[6]:
+    card_title(_("as_q"), _("as_how"))
+    examples = scout.load_examples()
+    with st.container(border=True):
+        st.markdown(f"**{_('as_examples')}**")
+        ex_q = {k: (q_es if lang == "es" else q_en) for k, q_es, q_en in scout.EXAMPLES}
+        pick = st.pills(_("as_examples"), list(ex_q), format_func=ex_q.get, key="as_ex", label_visibility="collapsed")
+        if pick:
+            saved = examples.get(pick, {}).get(lang)
+            if saved:
+                with st.chat_message("user"):
+                    st.markdown(ex_q[pick])
+                with st.chat_message("assistant"):
+                    scout_answer(scout.answer_from_dict(saved))
+                    st.caption(_("as_saved", d=saved.get("fecha", "")))
+            else:
+                st.info(_("as_no_examples"))
+
+    with st.container(border=True):
+        st.markdown(f"**{_('as_free')}**")
+        key = st.text_input(_("as_key"), type="password", key="as_key")
+        st.caption(_("as_key_note"))
+        st.caption(_("as_scope"))
+        hist = st.session_state.setdefault("as_hist", [])
+        for h in hist:
+            with st.chat_message("user"):
+                st.markdown(h["q"])
+            with st.chat_message("assistant"):
+                if h.get("error"):
+                    st.error(h["error"])
+                else:
+                    scout_answer(h["ans"])
+                    st.caption(_("as_cost", c=f"{100 * h['ans'].cost_usd:.1f}".replace(".", "," if lang == "es" else ".")))
+        q = st.chat_input(_("as_placeholder") if key else _("as_need_key"), disabled=not key, key="as_input")
+        if q and key:
+            with st.spinner(_("as_thinking")):
+                try:
+                    past = [(h["q"], h["ans"].text) for h in hist if not h.get("error")]
+                    ans = scout.ask(scout.make_client(key.strip()), q, lang, past)
+                    if ans.text in ("refusal", "too_many_rounds"):
+                        hist.append({"q": q, "error": _("as_refusal" if ans.text == "refusal" else "as_too_many")})
+                    else:
+                        hist.append({"q": q, "ans": ans})
+                except Exception as e:  # noqa: BLE001 (se enseña al usuario en lenguaje sencillo)
+                    hist.append({"q": q, "error": scout_error(e)})
+            st.rerun()
+        if hist and st.button(_("as_clear"), key="as_clear"):
+            st.session_state["as_hist"] = []
+            st.rerun()
+    with st.expander(_("as_inside")):
+        st.markdown(_("as_inside_md"))

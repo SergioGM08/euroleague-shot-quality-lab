@@ -11,3 +11,4 @@ arviz
 streamlit>=1.40
 plotly
 pytest
+anthropic>=2.23
