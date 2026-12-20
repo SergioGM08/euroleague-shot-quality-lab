@@ -242,20 +242,27 @@ with tabs[1]:
                                     format_func=lambda k: {"PAx_100_bayes": _("rank_sort_pax"), "xP_por_tiro": _("rank_sort_xp"),
                                                            "tiros": _("rank_sort_n")}[k], key="rank_sort") or "PAx_100_bayes"
         r = pool.sort_values(sort, ascending=False)
-        table = r[["nombre", "equipo", "rol_txt", "tiros", "xP_por_tiro", "PAx_100", "PAx_100_bayes",
-                   "PAx_100_lo90", "PAx_100_hi90"]].rename(columns={
-            "nombre": _("col_name"), "equipo": _("col_team"), "rol_txt": _("col_role"), "tiros": _("col_shots"),
-            "xP_por_tiro": _("col_xp"), "PAx_100": _("col_pax_raw"), "PAx_100_bayes": _("col_pax"),
-            "PAx_100_lo90": _("col_lo"), "PAx_100_hi90": _("col_hi")})
+        # barras de rojo a verde: el marcador va en el puesto del jugador dentro de la tabla (centro = la mitad)
+        rk_xp, rk_pax = 100 * r.xP_por_tiro.rank(pct=True), 100 * r.PAx_100_bayes.rank(pct=True)
+        dec = "," if lang == "es" else "."
+        r = r.assign(bar_xp=[core.gauge_svg(p, f"{v:.2f}".replace(".", dec)) for p, v in zip(rk_xp, r.xP_por_tiro)],
+                     bar_pax=[core.gauge_svg(p, f"{v:+.1f}".replace(".", dec)) for p, v in zip(rk_pax, r.PAx_100_bayes)])
+        cols = {"nombre": _("col_name"), "equipo": _("col_team"), "rol_txt": _("col_role"), "tiros": _("col_shots"),
+                "bar_xp": _("col_xp"), "bar_pax": _("col_pax")}
+        if doubt:
+            cols.update({"PAx_100": _("col_pax_raw"), "PAx_100_lo90": _("col_lo"), "PAx_100_hi90": _("col_hi")})
+        table = r[list(cols)].rename(columns=cols)
         st.dataframe(table, hide_index=True, width="stretch", height=420, column_config={
             _("col_name"): st.column_config.TextColumn(pinned=True),
             _("col_shots"): st.column_config.NumberColumn(help=_("h_shots")),
-            _("col_xp"): st.column_config.NumberColumn(help=_("h_xp"), format="%.2f"),
+            _("col_xp"): st.column_config.ImageColumn(help=_("h_xp"), width=235),
+            _("col_pax"): st.column_config.ImageColumn(help=_("h_pax_adj"), width=235),
             _("col_pax_raw"): st.column_config.NumberColumn(help=_("h_pax"), format="%+.1f"),
-            _("col_pax"): st.column_config.NumberColumn(help=_("h_pax_adj"), format="%+.1f"),
             _("col_lo"): st.column_config.NumberColumn(help=_("h_interval"), format="%+.1f"),
             _("col_hi"): st.column_config.NumberColumn(help=_("h_interval"), format="%+.1f")})
-        st.caption(_("rank_help"))
+        if len(r):
+            t0 = r.sort_values("PAx_100_bayes", ascending=False).iloc[0]
+            st.caption(_("rank_help", name=t0.nombre, v=f"{t0.PAx_100_bayes:.0f}"))
 
 
 # ---------- 3. ficha de jugador ----------
@@ -353,6 +360,8 @@ with tabs[2]:
         st.caption(_("how_pct"))
         pc, ng = core.percentiles(tab, pid, max(min_shots, 1), by_role=(vs == "role"))
         show(percentile_chart(pc))
+        if {"xP_por_tiro", "PAx_100_bayes"} <= set(pc.index):
+            st.caption(_("pct_result_how", xp=f"{pc['xP_por_tiro']:.0f}", pax=f"{pc['PAx_100_bayes']:.0f}"))
         st.caption(_("pct_group", n=ng, m=max(min_shots, 1)))
     with c2.container(border=True, height="stretch"):
         card_title(_("q_evo"), _("how_evo"))
