@@ -583,24 +583,22 @@ with tabs[5]:
                                              hovertemplate=f"<b>{_('ax_round')} %{{x}}</b><br>%{{customdata}}<extra></extra>"))
                 style(fig, 380, xaxis=dict(title=_("ax_round"), dtick=1), yaxis=dict(title=_("ax_points"), rangemode="tozero"))
                 show(fig)
-            if "percentil" in f and f.percentil.notna().any():
-                with st.container(border=True):
-                    card_title(_("fc_q_player_pct"), _("fc_how_player_pct"))
-                    j = f[f.percentil.notna()]
-                    col = np.where(j.percentil > 90, GREEN, np.where(j.percentil < 10, RED, NEUTRAL))
-                    fig = go.Figure(go.Bar(x=[100], y=[""], orientation="h", marker_color=TRACK, width=0.25, hoverinfo="skip"))
-                    fig.add_trace(go.Scatter(x=j.percentil, y=[""] * len(j), mode="markers",
-                                             marker=dict(size=16, color=col, opacity=0.85), customdata=np.c_[j.Round],
-                                             hovertemplate=f"{_('ax_round')} %{{customdata[0]}}: %{{x:.0f}}<extra></extra>"))
-                    fig.add_vline(x=50, line_dash="dot", line_color=MIDLINE)
-                    style(fig, 140, xaxis=dict(range=[-3, 103], tickvals=[0, 10, 50, 90, 100]))
-                    show(fig)
+            if "pts_real" in f and f.pts_real.notna().any():
+                j = f[f.pts_real.notna()]
+                k = st.columns(3)
+                k[0].metric(_("fc_p_above"), int((j.pts_real > j.hi).sum()))
+                k[1].metric(_("fc_p_inside"), int(((j.pts_real >= j.lo) & (j.pts_real <= j.hi)).sum()))
+                k[2].metric(_("fc_p_below"), int((j.pts_real < j.lo).sum()))
+                st.caption(_("fc_p_how", n=len(j)))
 
         else:
             cal = core.calibration()
             if not len(cal):
                 st.info(_("forecast_soon"))
             else:
+                n, inside = len(ev_all), 100 * ev_all.dentro.mean()
+                st.markdown(_("fc_trust_md", n=f"{n:,}".replace(",", "." if lang == "es" else ","), v=f"{inside:.0f}",
+                              ref=f"{100 * ev_all.ref_dentro.mean():.0f}"))
                 with st.container(border=True):
                     card_title(_("fc_q_cover"), _("fc_how_cover"))
                     fig = go.Figure(go.Bar(x=cal.Round, y=100 * cal.dentro, width=0.6,
@@ -611,23 +609,13 @@ with tabs[5]:
                     fig.add_hline(y=80, line_dash="dot", line_color=MIDLINE)
                     style(fig, 320, xaxis=dict(title=_("ax_round"), dtick=1), yaxis=dict(title=_("ax_pct_in"), range=[50, 100]))
                     show(fig)
-                c1, c2 = st.columns(2)
-                with c1, st.container(border=True):
-                    card_title(_("fc_q_ref"), _("fc_how_ref"))
-                    v = [100 * ev_all.dentro.mean(), 100 * ev_all.ref_dentro.mean()]
-                    fig = go.Figure(go.Bar(x=[_("fc_model"), _("fc_rule")], y=v, width=0.5, marker=dict(color=["#2370cd", NEUTRAL], cornerradius=4),
-                                           text=[f"{x:.1f} %" for x in v], textposition="outside", cliponaxis=False,
-                                           hovertemplate="%{x}: %{y:.1f} %<extra></extra>"))
-                    fig.add_hline(y=80, line_dash="dot", line_color=MIDLINE)
-                    style(fig, 300, yaxis=dict(range=[0, 100], ticksuffix=" %"))
-                    show(fig)
-                with c2, st.container(border=True):
-                    card_title(_("fc_q_hist"), _("fc_how_hist"))
-                    # PIT aleatorizado: el percentil correcto para comprobar el reparto con puntos enteros
+                with st.expander(_("fc_tech")):
+                    st.markdown(_("fc_tech_md", ref=f"{100 * ev_all.ref_dentro.mean():.1f}", v=f"{inside:.1f}",
+                                  crps=f"{ev_all.crps.mean():.2f}", rcrps=f"{ev_all.ref_crps.mean():.2f}"))
                     h, _e = np.histogram(100 * ev_all.pit, bins=10, range=(0, 100))
                     fig = go.Figure(go.Bar(x=[f"{10 * i}-{10 * i + 10}" for i in range(10)], y=h,
                                            marker=dict(color=NEUTRAL, cornerradius=3),
                                            hovertemplate="%{x}: %{y}<extra></extra>"))
                     fig.add_hline(y=len(ev_all) / 10, line_dash="dot", line_color=MIDLINE)
-                    style(fig, 300, bargap=0.1, yaxis=dict(title=_("ax_n")))
+                    style(fig, 260, bargap=0.1, yaxis=dict(title=_("ax_n")))
                     show(fig)
