@@ -331,7 +331,21 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 
 **Ejemplo.** Sterling Brown (PAR, 2025-26) metió 28 de 51 triples de esquina, cuando lo normal con esos tiros eran unos 22. Sin ajustar son 37,6 puntos de más por cada 100 tiros de esquina. Ajustado, 16,9: sigue siendo el primero, pero con una cifra más creíble. En el conjunto de sus tiros está en la media (mejor que el 45 %). En cambio, Tarik Biberovic (ULK) acierta más de lo esperado en la esquina y también en el total (mejor que el 89 %).
 
-## 14. Estado y siguientes pasos
+## 14. El lanzamiento: hacer público el repositorio
+
+**Qué hicimos.** El repositorio pasa a ser público, con el código, los resultados, las previsiones y también los datos de la Euroliga. El README lleva un aviso: los datos son de la Euroliga, el proyecto no tiene ánimo de lucro, y se retiran si lo pide su dueño. El código lleva licencia MIT, que deja reutilizarlo citando al autor; los datos no entran en esa licencia.
+
+**Por qué así (frente a qué alternativa).**
+- **Frente a publicar sin los datos en bruto.** Que algo se pueda ver gratis en internet no quiere decir que se pueda copiar entero y repartirlo: en la UE, una base de datos tiene protección propia aunque cada número suelto sea público. Pero la app ya lleva cada tiro con su posición, así que quitar solo los ficheros en bruto apenas cambiaba nada, y costaba unas 3 horas (un repositorio nuevo y otra forma de guardar la tarea diaria).
+- **Lo que sí cambia de verdad** es el aviso: deja claro de quién son los datos y que se quitan si lo piden.
+
+**Qué esperábamos.** Que hiciera falta el repositorio público para poder publicar la app.
+
+**Qué salió.** No hacía falta: Streamlit Community Cloud también publica apps desde un repositorio privado. Lo habíamos dicho mal en los cierres anteriores y queda corregido. Hacerlo público sirve para que quien vea el post pueda leer el código.
+
+**Ejemplo.** Si mañana la Euroliga pidiera retirar los datos, se borrarían `data/` y `app/data/` del repositorio y de su historial, y la app pasaría a leer sus datos de un sitio privado. El código y la metodología seguirían públicos.
+
+## 15. Estado y siguientes pasos
 
 | Fase | Estado |
 | --- | --- |
@@ -342,4 +356,6 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 | App bilingüe v1 (D17, D18) | Hecha |
 | Previsiones por jornada (D23, D24): motor, jornadas 1-18, congelado diario y pestaña de la app | Hecha |
 | Asistente de scouting con LLM (D25) | Hecha |
+| Lanzamiento: repositorio público con aviso de datos (D26) | Hecho |
+| Lanzamiento: app en Streamlit Community Cloud y post de LinkedIn | En preparación |
 | Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |
