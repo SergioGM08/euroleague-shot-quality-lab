@@ -14,6 +14,7 @@ import scout  # noqa: E402
 from i18n import LANGS, ROLE_DESC, ROLES, t  # noqa: E402
 
 st.set_page_config(page_title="EuroLeague Shot Quality Lab", layout="wide")
+core.refresh_if_changed(scout.shots_zoned)   # datos nuevos de la tarea diaria sin reiniciar la app (D27)
 
 # Solo espaciado y tamaños: menos aire arriba y un ancho máximo cómodo. Ningún color fijo (sirve en claro y oscuro).
 st.markdown("""<style>

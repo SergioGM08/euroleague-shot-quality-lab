@@ -603,9 +603,30 @@ Ejemplo: Sterling Brown (PAR, 2025-26) metió 28 de 51 triples de esquina, cuand
 
 **Revisión antes de publicar.** Los 25 commits de todas las ramas: sin claves (`sk-ant`, `ghp_`, `github_pat_`), contraseñas ni ficheros de secretos, autores solo con direcciones *noreply* y sin rutas personales.
 
+### 6.7 Refresco diario de los datos de la app y despliegue (D27)
+
+**Problema.** La tarea diaria (D23) añadía los partidos nuevos a `data/` y a las previsiones, pero `app/data` se quedaba como el 20 dic (174 partidos de la 2026-27). Los mapas, el ranking, las fichas y el asistente de la temporada en curso se iban quedando atrás.
+
+**Qué hace ahora** (`scripts/refresh_app_data.py`, paso propio del workflow después de `scripts/daily_update.py`, con `continue-on-error` para que un fallo nunca impida subir una previsión congelada). Solo si `app/data` tiene menos partidos de la temporada que `shots_xp.parquet`:
+
+1. Tabla de estilo de la temporada (sección 6.1), solo sus filas.
+2. Roles de la temporada con el **modelo de roles congelado** `models/roles_dmm.pkl`: con los parámetros $\hat\theta$ de la mezcla ya ajustada, $r_{jk} = \pi_k f_k(x_j;\hat\theta_k) / \sum_l \pi_l f_l(x_j;\hat\theta_l)$, sin volver a ajustar por EM.
+3. PAx bayesiano de la temporada con PyMC (sección 4), el mismo método que en el resto de temporadas: unos 70 s.
+4. `app/data` con `scripts/build_app_data.py`.
+
+El modelo congelado se obtuvo reajustando exactamente como `roles_final.py` (k = 5, 8 arranques, semilla 0) sobre la tabla de estilo con la que se calcularon los roles oficiales. Reproduce la asignación al 100 % y las probabilidades con diferencia máxima 0.
+
+**Por qué congelar la mezcla** (frente a reajustarla cada día). Reajustar con cada jornada movería un poco las probabilidades de rol de las 11 temporadas cerradas y los perfiles de los roles, y en el peor caso podría intercambiar dos roles. Con el modelo fijo, la jornada nueva solo cambia la temporada en curso. El coste es que la 2026-27 deja de influir en la definición de los roles, que ya se apoyaba en 1.676 jugador-temporada de las temporadas cerradas.
+
+**Primer refresco (21 dic 2026).** De 174 a 180 partidos: 431.044 tiros (407.345 de temporadas cerradas, sin cambios), 307 jugadores con PAx en la 2026-27 (antes 304) y 93 con rol (antes 89). De los 89 que ya tenían rol, el 96,6 % lo mantiene: cambian 3, todos casos frontera (probabilidad de su rol entre 0,47 y 0,68). Entran 4 al pasar de 100 tiros (por ejemplo, Rokas Jokubaitis, exterior autocreador, 0,99). Las temporadas cerradas quedan idénticas en roles, estilo y jugadores.
+
+**Caché de la app.** En Streamlit Community Cloud, un push actualiza los ficheros sin reiniciar el proceso, así que las cachés en memoria (`lru_cache`) servirían datos viejos. `core.refresh_if_changed()` compara en cada ejecución la última modificación de `app/data` y `forecasts/` y vacía las cachés si ha cambiado. Hay un test.
+
+**Despliegue.** `app/requirements.txt` con solo las dependencias de la app (Streamlit Cloud lo busca junto a `app/app.py` antes que en la raíz). La app ocupa unos 340 MB de memoria con todos los datos cargados, dentro del límite gratuito (2,7 GB). Pasos en `docs/despliegue_streamlit.md`.
+
 ## 7. Registro de decisiones
 
-Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D25 (20 dic 2026) y D26 (21 dic 2026).
+Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D25 (20 dic 2026) y D26-D27 (21 dic 2026).
 
 | Id | Decisión | Criterio |
 | --- | --- | --- |
@@ -635,3 +656,4 @@ Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D25
 | D24 | **Pestaña de previsiones y lenguaje común en toda la app.** Tres vistas (una jornada, un jugador, ¿nos podemos fiar?); cada actuación con dos barras de rojo a verde con marcador (puntos y puntería) y una palabra frente a «su partido típico»; en la tabla del ranking, barras iguales con «mejor que el X %» de la tabla; en toda la interfaz, «calidad de sus tiros» y «puntos de más por cada 100 tiros» en lugar de xP y PAx (las siglas solo en Metodología, que lo avisa); el detalle de los colores de los mapas en un desplegable de Ayuda. | El usuario final sabe de baloncesto, no de estadística. Una barra con marcador se lee sin leyenda, y un porcentaje lo entiende cualquiera; el número en bruto (1,02 puntos por tiro) no dice nada sin referencia. Descartado: barras de un solo color e iconos sueltos. Pedido y aprobado por Sergio, frase a frase. |
 | D25 | **Asistente de scouting con LLM.** Pestaña nueva en la que Claude Opus 5.5 (esfuerzo bajo) traduce la pregunta a 6 búsquedas fijas sobre los datos de la app. Python las ejecuta y el modelo redacta la respuesta solo con esos resultados; debajo se enseñan las tablas consultadas. Para el público hay 10 preguntas de ejemplo con la respuesta guardada (gratis) y preguntas libres con la clave del propio visitante, que solo vive en su sesión. En una zona, la diferencia se ajusta por la muestra con bayes empírico normal-normal. Sin siglas en las respuestas (D24). | El modelo no ve ni calcula los datos, así que no puede inventarse una cifra, y cada cifra se puede comprobar en la tabla. Sergio no quiere pagar las consultas de los visitantes, y se descartó una versión de pago (cobros, cuentas y datos de la Euroliga que no son suyos). El ajuste cerrado sigue la idea de D7 sin necesitar PyMC para cada combinación de zona y temporada. Las 10 respuestas de ejemplo las redactó Claude con las mismas búsquedas. Decidido por Sergio (modelo, clave, alcance y ajuste por zona, este último tras verlo explicado con el ejemplo de Sterling Brown). |
 | D26 | **Repositorio público con los datos dentro.** Se publica el repositorio entero, con su historial y los datos, más un aviso en el README (los datos son de Euroleague Basketball, uso sin ánimo de lucro, se retiran si lo piden) y licencia MIT solo para el código. | Quitar solo `data/raw` no protege casi nada, porque la app ya lleva cada tiro con sus coordenadas, y obligaba a un repositorio nuevo y a rehacer la tarea diaria. El riesgo es una petición de retirada, poco probable en un proyecto sin ánimo de lucro, y tiene arreglo. Decidido por Sergio el 21 dic 2026, con la recomendación de Claude. |
+| D27 | **Datos de la app al día cada jornada.** La tarea diaria refresca la temporada en curso en `app/data`: estilo, roles con el modelo de roles congelado (`models/roles_dmm.pkl`), PAx bayesiano con PyMC y datos de la app. La app vacía sus cachés cuando cambian los ficheros. | Congelar la mezcla deja intactas las temporadas cerradas y los perfiles de los roles; reajustarla cada día los movería. El PAx sigue siendo el oficial (PyMC), no una aproximación. El modelo congelado reproduce exactamente los roles oficiales. Propuesto y hecho por Claude el 21 dic 2026, mientras Sergio dormía y con su encargo de seguir; pendiente de su visto bueno. |
