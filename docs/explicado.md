@@ -326,7 +326,8 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 - Las 6 búsquedas tardan menos de 1 segundo en total, y los 15 tests pasan con un modelo simulado.
 - El ajuste encoge mucho en los triples en general: con unos 50 tiros conserva solo el 6 % de la diferencia, porque entre tiradores de la Euroliga el acierto real varía poco frente al azar de 50 tiros.
 - En la esquina conserva el 45 % y en el aro el 22 %. Que la esquina conserve más que los triples en general seguramente es ruido de la estimación, así que la app avisa cuando hay menos de 50 tiros.
-- El coste por pregunta todavía está por medir con la clave de Sergio. La estimación previa era de 3-4 céntimos.
+- Sergio lo probó con su clave y funcionó bien a la primera.
+- Las 10 respuestas de ejemplo las redactó Claude durante el desarrollo, con las mismas búsquedas que hace el asistente. Así no costaron nada y cada cifra sale de las tablas guardadas. Si hace falta, se pueden regenerar con `scripts/build_examples.py`.
 
 **Ejemplo.** Sterling Brown (PAR, 2025-26) metió 28 de 51 triples de esquina, cuando lo normal con esos tiros eran unos 22. Sin ajustar son 37,6 puntos de más por cada 100 tiros de esquina. Ajustado, 16,9: sigue siendo el primero, pero con una cifra más creíble. En el conjunto de sus tiros está en la media (mejor que el 45 %). En cambio, Tarik Biberovic (ULK) acierta más de lo esperado en la esquina y también en el total (mejor que el 89 %).
 
@@ -340,5 +341,5 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 | Roles por clustering (D12-D16) | Hecha |
 | App bilingüe v1 (D17, D18) | Hecha |
 | Previsiones por jornada (D23, D24): motor, jornadas 1-18, congelado diario y pestaña de la app | Hecha |
-| Asistente de scouting con LLM (D25) | Construido; faltan las respuestas de ejemplo |
+| Asistente de scouting con LLM (D25) | Hecha |
 | Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |

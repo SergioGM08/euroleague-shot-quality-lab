@@ -136,3 +136,16 @@ def test_pestana_asistente_con_cliente_simulado(monkeypatch):
     assert not at.exception
     assert any("Sterling Brown" in m.value for m in at.markdown)
     assert at.session_state["as_hist"][0]["ans"].calls[0][0] == "buscar_jugadores"
+
+
+def test_respuestas_de_ejemplo():
+    """Las 10 preguntas tienen su respuesta guardada en ES y EN, con las búsquedas que se enseñan debajo."""
+    ex = scout.load_examples()
+    for k, _q_es, _q_en in scout.EXAMPLES:
+        for lang in ("es", "en"):
+            a = scout.answer_from_dict(ex[k][lang])
+            assert a.text and scout.tables(a), (k, lang)
+            assert "xP" not in a.text and "PAx" not in a.text
+            for name, args, res in a.calls:        # lo guardado coincide con lo que dan hoy las búsquedas
+                if name != "previsiones_temporada" and "2026" not in str(args.get("temporada", "")):
+                    assert scout.run_tool(name, args) == res, (k, name)

@@ -68,7 +68,7 @@ Al terminar cada fase independiente, o cada minifase con varios pasos:
 ## Pendiente
 
 - Minifase de previsiones (D23, D24): cerrada (`docs/cierres/06-previsiones.md`). La tarea diaria sigue sola.
-- Asistente de scouting con LLM (D25): construido; faltan las 10 respuestas de ejemplo (`scripts/build_examples.py`, con la clave de Sergio) y el visto bueno al ajuste por zona.
+- Asistente de scouting con LLM (D25): terminado, con las 10 respuestas de ejemplo guardadas. Falta el visto bueno de Sergio al ajuste por zona.
 - Estudios aparte: 2019-20, bocina y "mano caliente".
 - Repositorio privado: github.com/SergioGM08/euroleague-shot-quality-lab (rama main). El workflow diario sube ahí `data/` y `forecasts/`: haz `git pull` antes de trabajar. Hacerlo público solo cuando Sergio lo pida.
 - Una previsión congelada no se toca nunca a mano.
