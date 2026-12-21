@@ -1,0 +1,2611 @@
+{
+ "modelo": "claude-opus-5-5 (redactadas en la sesión de desarrollo con las mismas búsquedas)",
+ "respuestas": {
+  "esquina": {
+   "es": {
+    "text": "**Sterling Brown (PAR)** es el que más se sale desde la esquina en la 2025-26: metió 28 de 51 triples, cuando con esos tiros lo normal habrían sido unos 22 (+16,9 puntos por cada 100 tiros, ya ajustado por la muestra). Eso sí, en el conjunto de sus tiros está en la media (mejor que el 45 %), así que su punto fuerte es solo ese. Si buscas a alguien que además rinda en todo lo demás, **Tarik Biberovic (ULK)** y **Armoni Brooks (MIL)** meten de más en la esquina y también en el total (mejor que el 89 % y el 85 %). Con 35-50 tiros de esquina por cabeza, tómalo como una pista y no como un veredicto.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "zona": "esquina",
+       "orden": "mas_de_lo_esperado",
+       "max_resultados": 8
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "esquina",
+       "rol": null,
+       "jugadores_que_cumplen": 21,
+       "filas": [
+        {
+         "jugador": "Sterling Brown",
+         "equipo": "PAR",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 51,
+         "metidos_zona": 28,
+         "lo_normal_zona": 21.62,
+         "puntos_de_mas_100_tiros_zona_ajustado": 16.93,
+         "puntos_de_mas_100_tiros_zona": 37.55,
+         "peso_zona_pct": 12.47,
+         "tiros": 409,
+         "puntos_de_mas_100_tiros": -0.66,
+         "mejor_que_el_pct": 44.9
+        },
+        {
+         "jugador": "Tarik Biberovic",
+         "equipo": "ULK",
+         "rol": "Especialista del triple",
+         "tiros_zona": 36,
+         "metidos_zona": 20,
+         "lo_normal_zona": 14.83,
+         "puntos_de_mas_100_tiros_zona_ajustado": 15.91,
+         "puntos_de_mas_100_tiros_zona": 43.08,
+         "peso_zona_pct": 10.0,
+         "tiros": 360,
+         "puntos_de_mas_100_tiros": 7.43,
+         "mejor_que_el_pct": 89.29
+        },
+        {
+         "jugador": "Armoni Brooks",
+         "equipo": "MIL",
+         "rol": "Especialista del triple",
+         "tiros_zona": 38,
+         "metidos_zona": 21,
+         "lo_normal_zona": 15.81,
+         "puntos_de_mas_100_tiros_zona_ajustado": 15.61,
+         "puntos_de_mas_100_tiros_zona": 40.94,
+         "peso_zona_pct": 9.79,
+         "tiros": 388,
+         "puntos_de_mas_100_tiros": 6.04,
+         "mejor_que_el_pct": 85.2
+        },
+        {
+         "jugador": "Bonzie Colson",
+         "equipo": "ULK",
+         "rol": "Tirador de triple y aro",
+         "tiros_zona": 40,
+         "metidos_zona": 22,
+         "lo_normal_zona": 17.55,
+         "puntos_de_mas_100_tiros_zona_ajustado": 13.0,
+         "puntos_de_mas_100_tiros_zona": 33.39,
+         "peso_zona_pct": 20.62,
+         "tiros": 194,
+         "puntos_de_mas_100_tiros": 5.14,
+         "mejor_que_el_pct": 83.16
+        },
+        {
+         "jugador": "Justin Anderson",
+         "equipo": "DUB",
+         "rol": "Tirador de triple y aro",
+         "tiros_zona": 38,
+         "metidos_zona": 19,
+         "lo_normal_zona": 16.0,
+         "puntos_de_mas_100_tiros_zona_ajustado": 8.98,
+         "puntos_de_mas_100_tiros_zona": 23.67,
+         "peso_zona_pct": 25.5,
+         "tiros": 149,
+         "puntos_de_mas_100_tiros": -1.77,
+         "mejor_que_el_pct": 35.2
+        },
+        {
+         "jugador": "Sasha Vezenkov",
+         "equipo": "OLY",
+         "rol": "Tirador de triple y aro",
+         "tiros_zona": 37,
+         "metidos_zona": 19,
+         "lo_normal_zona": 16.12,
+         "puntos_de_mas_100_tiros_zona_ajustado": 8.67,
+         "puntos_de_mas_100_tiros_zona": 23.36,
+         "peso_zona_pct": 7.74,
+         "tiros": 478,
+         "puntos_de_mas_100_tiros": 8.21,
+         "mejor_que_el_pct": 92.86
+        },
+        {
+         "jugador": "Justinian Jessup",
+         "equipo": "MUN",
+         "rol": "Especialista del triple",
+         "tiros_zona": 40,
+         "metidos_zona": 18,
+         "lo_normal_zona": 16.89,
+         "puntos_de_mas_100_tiros_zona_ajustado": 3.26,
+         "puntos_de_mas_100_tiros_zona": 8.33,
+         "peso_zona_pct": 17.32,
+         "tiros": 231,
+         "puntos_de_mas_100_tiros": 7.93,
+         "mejor_que_el_pct": 92.35
+        },
+        {
+         "jugador": "Azuolas Tubelis",
+         "equipo": "ZAL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 37,
+         "metidos_zona": 16,
+         "lo_normal_zona": 15.24,
+         "puntos_de_mas_100_tiros_zona_ajustado": 2.32,
+         "puntos_de_mas_100_tiros_zona": 6.17,
+         "peso_zona_pct": 10.51,
+         "tiros": 352,
+         "puntos_de_mas_100_tiros": 1.5,
+         "mejor_que_el_pct": 59.69
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "**Sterling Brown (PAR)** stands out the most from the corner in 2025-26: he made 28 of 51 corner threes, when about 22 would have been normal for those shots (+16.9 points per 100 shots, already adjusted for sample size). On all his shots, though, he is around average (better than 45%), so the corner is his one strength. If you want someone who also delivers everywhere else, **Tarik Biberovic (ULK)** and **Armoni Brooks (MIL)** beat expectations in the corner and overall (better than 89% and 85%). With 35-50 corner shots each, treat this as a lead, not a verdict.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "zona": "esquina",
+       "orden": "mas_de_lo_esperado",
+       "max_resultados": 8
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "esquina",
+       "rol": null,
+       "jugadores_que_cumplen": 21,
+       "filas": [
+        {
+         "jugador": "Sterling Brown",
+         "equipo": "PAR",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 51,
+         "metidos_zona": 28,
+         "lo_normal_zona": 21.62,
+         "puntos_de_mas_100_tiros_zona_ajustado": 16.93,
+         "puntos_de_mas_100_tiros_zona": 37.55,
+         "peso_zona_pct": 12.47,
+         "tiros": 409,
+         "puntos_de_mas_100_tiros": -0.66,
+         "mejor_que_el_pct": 44.9
+        },
+        {
+         "jugador": "Tarik Biberovic",
+         "equipo": "ULK",
+         "rol": "Especialista del triple",
+         "tiros_zona": 36,
+         "metidos_zona": 20,
+         "lo_normal_zona": 14.83,
+         "puntos_de_mas_100_tiros_zona_ajustado": 15.91,
+         "puntos_de_mas_100_tiros_zona": 43.08,
+         "peso_zona_pct": 10.0,
+         "tiros": 360,
+         "puntos_de_mas_100_tiros": 7.43,
+         "mejor_que_el_pct": 89.29
+        },
+        {
+         "jugador": "Armoni Brooks",
+         "equipo": "MIL",
+         "rol": "Especialista del triple",
+         "tiros_zona": 38,
+         "metidos_zona": 21,
+         "lo_normal_zona": 15.81,
+         "puntos_de_mas_100_tiros_zona_ajustado": 15.61,
+         "puntos_de_mas_100_tiros_zona": 40.94,
+         "peso_zona_pct": 9.79,
+         "tiros": 388,
+         "puntos_de_mas_100_tiros": 6.04,
+         "mejor_que_el_pct": 85.2
+        },
+        {
+         "jugador": "Bonzie Colson",
+         "equipo": "ULK",
+         "rol": "Tirador de triple y aro",
+         "tiros_zona": 40,
+         "metidos_zona": 22,
+         "lo_normal_zona": 17.55,
+         "puntos_de_mas_100_tiros_zona_ajustado": 13.0,
+         "puntos_de_mas_100_tiros_zona": 33.39,
+         "peso_zona_pct": 20.62,
+         "tiros": 194,
+         "puntos_de_mas_100_tiros": 5.14,
+         "mejor_que_el_pct": 83.16
+        },
+        {
+         "jugador": "Justin Anderson",
+         "equipo": "DUB",
+         "rol": "Tirador de triple y aro",
+         "tiros_zona": 38,
+         "metidos_zona": 19,
+         "lo_normal_zona": 16.0,
+         "puntos_de_mas_100_tiros_zona_ajustado": 8.98,
+         "puntos_de_mas_100_tiros_zona": 23.67,
+         "peso_zona_pct": 25.5,
+         "tiros": 149,
+         "puntos_de_mas_100_tiros": -1.77,
+         "mejor_que_el_pct": 35.2
+        },
+        {
+         "jugador": "Sasha Vezenkov",
+         "equipo": "OLY",
+         "rol": "Tirador de triple y aro",
+         "tiros_zona": 37,
+         "metidos_zona": 19,
+         "lo_normal_zona": 16.12,
+         "puntos_de_mas_100_tiros_zona_ajustado": 8.67,
+         "puntos_de_mas_100_tiros_zona": 23.36,
+         "peso_zona_pct": 7.74,
+         "tiros": 478,
+         "puntos_de_mas_100_tiros": 8.21,
+         "mejor_que_el_pct": 92.86
+        },
+        {
+         "jugador": "Justinian Jessup",
+         "equipo": "MUN",
+         "rol": "Especialista del triple",
+         "tiros_zona": 40,
+         "metidos_zona": 18,
+         "lo_normal_zona": 16.89,
+         "puntos_de_mas_100_tiros_zona_ajustado": 3.26,
+         "puntos_de_mas_100_tiros_zona": 8.33,
+         "peso_zona_pct": 17.32,
+         "tiros": 231,
+         "puntos_de_mas_100_tiros": 7.93,
+         "mejor_que_el_pct": 92.35
+        },
+        {
+         "jugador": "Azuolas Tubelis",
+         "equipo": "ZAL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 37,
+         "metidos_zona": 16,
+         "lo_normal_zona": 15.24,
+         "puntos_de_mas_100_tiros_zona_ajustado": 2.32,
+         "puntos_de_mas_100_tiros_zona": 6.17,
+         "peso_zona_pct": 10.51,
+         "tiros": 352,
+         "puntos_de_mas_100_tiros": 1.5,
+         "mejor_que_el_pct": 59.69
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "aro": {
+   "es": {
+    "text": "En la 2026-27, que va por la mitad, el que mejor termina cerca del aro es **Dan Oturu (HTA)**: 65 de 72, cuando lo normal con esos tiros serían unos 59 (+5,2 puntos por cada 100 tiros, ajustado por la muestra). Le siguen **Moses Wright (MIL)**, con 67 de 75, y **Aliou Diarra (VIR)**, con 50 de 55. Cerca del aro casi todos meten mucho, así que las diferencias son pequeñas y con 50-75 tiros todavía pesa la suerte. Solo entran 9 jugadores con al menos 40 tiros ahí y 100 en total.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2026,
+       "zona": "aro",
+       "orden": "mas_de_lo_esperado",
+       "min_tiros": 100,
+       "min_tiros_zona": 40,
+       "max_resultados": 8
+      },
+      {
+       "temporada": "2026-27",
+       "zona": "aro",
+       "rol": null,
+       "jugadores_que_cumplen": 9,
+       "filas": [
+        {
+         "jugador": "Dan Oturu",
+         "equipo": "HTA",
+         "rol": "Pívot finalizador",
+         "tiros_zona": 72,
+         "metidos_zona": 65,
+         "lo_normal_zona": 59.25,
+         "puntos_de_mas_100_tiros_zona_ajustado": 5.18,
+         "puntos_de_mas_100_tiros_zona": 15.98,
+         "peso_zona_pct": 54.14,
+         "tiros": 133,
+         "puntos_de_mas_100_tiros": 1.72,
+         "mejor_que_el_pct": 59.09
+        },
+        {
+         "jugador": "Moses Wright",
+         "equipo": "MIL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 75,
+         "metidos_zona": 67,
+         "lo_normal_zona": 64.13,
+         "puntos_de_mas_100_tiros_zona_ajustado": 2.84,
+         "puntos_de_mas_100_tiros_zona": 7.65,
+         "peso_zona_pct": 48.08,
+         "tiros": 156,
+         "puntos_de_mas_100_tiros": -0.74,
+         "mejor_que_el_pct": 35.23
+        },
+        {
+         "jugador": "Aliou Diarra",
+         "equipo": "VIR",
+         "rol": "Pívot finalizador",
+         "tiros_zona": 55,
+         "metidos_zona": 50,
+         "lo_normal_zona": 48.4,
+         "puntos_de_mas_100_tiros_zona_ajustado": 2.0,
+         "puntos_de_mas_100_tiros_zona": 5.83,
+         "peso_zona_pct": 50.93,
+         "tiros": 108,
+         "puntos_de_mas_100_tiros": 1.27,
+         "mejor_que_el_pct": 53.41
+        },
+        {
+         "jugador": "Tj Shorts",
+         "equipo": "PAM",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 51,
+         "metidos_zona": 40,
+         "lo_normal_zona": 38.52,
+         "puntos_de_mas_100_tiros_zona_ajustado": 1.16,
+         "puntos_de_mas_100_tiros_zona": 5.81,
+         "peso_zona_pct": 22.87,
+         "tiros": 223,
+         "puntos_de_mas_100_tiros": 1.48,
+         "mejor_que_el_pct": 56.82
+        },
+        {
+         "jugador": "Jonas Valanciunas",
+         "equipo": "ZAL",
+         "rol": "Pívot finalizador",
+         "tiros_zona": 48,
+         "metidos_zona": 38,
+         "lo_normal_zona": 37.86,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.12,
+         "puntos_de_mas_100_tiros_zona": 0.58,
+         "peso_zona_pct": 34.04,
+         "tiros": 141,
+         "puntos_de_mas_100_tiros": -1.01,
+         "mejor_que_el_pct": 34.09
+        },
+        {
+         "jugador": "Azuolas Tubelis",
+         "equipo": "ZAL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 61,
+         "metidos_zona": 46,
+         "lo_normal_zona": 47.39,
+         "puntos_de_mas_100_tiros_zona_ajustado": -1.11,
+         "puntos_de_mas_100_tiros_zona": -4.57,
+         "peso_zona_pct": 35.88,
+         "tiros": 170,
+         "puntos_de_mas_100_tiros": -0.6,
+         "mejor_que_el_pct": 38.64
+        },
+        {
+         "jugador": "Talen Horton Tucker",
+         "equipo": "ULK",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 45,
+         "metidos_zona": 34,
+         "lo_normal_zona": 35.62,
+         "puntos_de_mas_100_tiros_zona_ajustado": -1.46,
+         "puntos_de_mas_100_tiros_zona": -7.19,
+         "peso_zona_pct": 23.68,
+         "tiros": 190,
+         "puntos_de_mas_100_tiros": -6.76,
+         "mejor_que_el_pct": 4.55
+        },
+        {
+         "jugador": "Mfiondu Kabengele",
+         "equipo": "DUB",
+         "rol": "Interior con tiro",
+         "tiros_zona": 44,
+         "metidos_zona": 38,
+         "lo_normal_zona": 39.24,
+         "puntos_de_mas_100_tiros_zona_ajustado": -1.72,
+         "puntos_de_mas_100_tiros_zona": -5.63,
+         "peso_zona_pct": 26.67,
+         "tiros": 165,
+         "puntos_de_mas_100_tiros": -2.91,
+         "mejor_que_el_pct": 21.59
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "In 2026-27, which is only halfway through, the best finisher at the rim is **Dan Oturu (HTA)**: 65 of 72, when about 59 would be normal for those shots (+5.2 points per 100 shots, adjusted for sample size). Next come **Moses Wright (MIL)**, 67 of 75, and **Aliou Diarra (VIR)**, 50 of 55. Almost everyone makes a lot at the rim, so the gaps are small, and with 50-75 shots luck still matters. Only 9 players have at least 40 shots there and 100 in total.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2026,
+       "zona": "aro",
+       "orden": "mas_de_lo_esperado",
+       "min_tiros": 100,
+       "min_tiros_zona": 40,
+       "max_resultados": 8
+      },
+      {
+       "temporada": "2026-27",
+       "zona": "aro",
+       "rol": null,
+       "jugadores_que_cumplen": 9,
+       "filas": [
+        {
+         "jugador": "Dan Oturu",
+         "equipo": "HTA",
+         "rol": "Pívot finalizador",
+         "tiros_zona": 72,
+         "metidos_zona": 65,
+         "lo_normal_zona": 59.25,
+         "puntos_de_mas_100_tiros_zona_ajustado": 5.18,
+         "puntos_de_mas_100_tiros_zona": 15.98,
+         "peso_zona_pct": 54.14,
+         "tiros": 133,
+         "puntos_de_mas_100_tiros": 1.72,
+         "mejor_que_el_pct": 59.09
+        },
+        {
+         "jugador": "Moses Wright",
+         "equipo": "MIL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 75,
+         "metidos_zona": 67,
+         "lo_normal_zona": 64.13,
+         "puntos_de_mas_100_tiros_zona_ajustado": 2.84,
+         "puntos_de_mas_100_tiros_zona": 7.65,
+         "peso_zona_pct": 48.08,
+         "tiros": 156,
+         "puntos_de_mas_100_tiros": -0.74,
+         "mejor_que_el_pct": 35.23
+        },
+        {
+         "jugador": "Aliou Diarra",
+         "equipo": "VIR",
+         "rol": "Pívot finalizador",
+         "tiros_zona": 55,
+         "metidos_zona": 50,
+         "lo_normal_zona": 48.4,
+         "puntos_de_mas_100_tiros_zona_ajustado": 2.0,
+         "puntos_de_mas_100_tiros_zona": 5.83,
+         "peso_zona_pct": 50.93,
+         "tiros": 108,
+         "puntos_de_mas_100_tiros": 1.27,
+         "mejor_que_el_pct": 53.41
+        },
+        {
+         "jugador": "Tj Shorts",
+         "equipo": "PAM",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 51,
+         "metidos_zona": 40,
+         "lo_normal_zona": 38.52,
+         "puntos_de_mas_100_tiros_zona_ajustado": 1.16,
+         "puntos_de_mas_100_tiros_zona": 5.81,
+         "peso_zona_pct": 22.87,
+         "tiros": 223,
+         "puntos_de_mas_100_tiros": 1.48,
+         "mejor_que_el_pct": 56.82
+        },
+        {
+         "jugador": "Jonas Valanciunas",
+         "equipo": "ZAL",
+         "rol": "Pívot finalizador",
+         "tiros_zona": 48,
+         "metidos_zona": 38,
+         "lo_normal_zona": 37.86,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.12,
+         "puntos_de_mas_100_tiros_zona": 0.58,
+         "peso_zona_pct": 34.04,
+         "tiros": 141,
+         "puntos_de_mas_100_tiros": -1.01,
+         "mejor_que_el_pct": 34.09
+        },
+        {
+         "jugador": "Azuolas Tubelis",
+         "equipo": "ZAL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 61,
+         "metidos_zona": 46,
+         "lo_normal_zona": 47.39,
+         "puntos_de_mas_100_tiros_zona_ajustado": -1.11,
+         "puntos_de_mas_100_tiros_zona": -4.57,
+         "peso_zona_pct": 35.88,
+         "tiros": 170,
+         "puntos_de_mas_100_tiros": -0.6,
+         "mejor_que_el_pct": 38.64
+        },
+        {
+         "jugador": "Talen Horton Tucker",
+         "equipo": "ULK",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 45,
+         "metidos_zona": 34,
+         "lo_normal_zona": 35.62,
+         "puntos_de_mas_100_tiros_zona_ajustado": -1.46,
+         "puntos_de_mas_100_tiros_zona": -7.19,
+         "peso_zona_pct": 23.68,
+         "tiros": 190,
+         "puntos_de_mas_100_tiros": -6.76,
+         "mejor_que_el_pct": 4.55
+        },
+        {
+         "jugador": "Mfiondu Kabengele",
+         "equipo": "DUB",
+         "rol": "Interior con tiro",
+         "tiros_zona": 44,
+         "metidos_zona": 38,
+         "lo_normal_zona": 39.24,
+         "puntos_de_mas_100_tiros_zona_ajustado": -1.72,
+         "puntos_de_mas_100_tiros_zona": -5.63,
+         "peso_zona_pct": 26.67,
+         "tiros": 165,
+         "puntos_de_mas_100_tiros": -2.91,
+         "mejor_que_el_pct": 21.59
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "pivot_triple": {
+   "es": {
+    "text": "Entre los interiores con tiro de la 2025-26, el que más acierta en el triple es **Johnathan Motley (HTA)**: 20 de 41, cuando lo normal serían unos 15. Además, en el conjunto de sus tiros es de los mejores de la liga (mejor que el 98 %). Con más volumen destacan **Ercan Osmani (IST)**, 37 de 91 frente a unos 33, y **Marcio Santos (TEL)**, 24 de 60 frente a unos 22. Ojo: en el triple la puntería real varía poco entre jugadores, así que, ajustado por la muestra, la ventaja de todos se queda en 1-2 puntos por cada 100 tiros.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "rol": "Interior con tiro",
+       "zona": "triple",
+       "orden": "mas_de_lo_esperado",
+       "min_tiros_zona": 30,
+       "max_resultados": 8
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "triple",
+       "rol": "Interior con tiro",
+       "jugadores_que_cumplen": 18,
+       "filas": [
+        {
+         "jugador": "Johnathan Motley",
+         "equipo": "HTA",
+         "rol": "Interior con tiro",
+         "tiros_zona": 41,
+         "metidos_zona": 20,
+         "lo_normal_zona": 15.28,
+         "puntos_de_mas_100_tiros_zona_ajustado": 1.85,
+         "puntos_de_mas_100_tiros_zona": 34.52,
+         "peso_zona_pct": 23.56,
+         "tiros": 174,
+         "puntos_de_mas_100_tiros": 11.13,
+         "mejor_que_el_pct": 98.47
+        },
+        {
+         "jugador": "Ercan Osmani",
+         "equipo": "IST",
+         "rol": "Interior con tiro",
+         "tiros_zona": 91,
+         "metidos_zona": 37,
+         "lo_normal_zona": 32.95,
+         "puntos_de_mas_100_tiros_zona_ajustado": 1.52,
+         "puntos_de_mas_100_tiros_zona": 13.36,
+         "peso_zona_pct": 31.93,
+         "tiros": 285,
+         "puntos_de_mas_100_tiros": 2.94,
+         "mejor_que_el_pct": 70.41
+        },
+        {
+         "jugador": "Marcio Santos",
+         "equipo": "TEL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 60,
+         "metidos_zona": 24,
+         "lo_normal_zona": 21.54,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.96,
+         "puntos_de_mas_100_tiros_zona": 12.28,
+         "peso_zona_pct": 39.47,
+         "tiros": 152,
+         "puntos_de_mas_100_tiros": 0.37,
+         "mejor_que_el_pct": 50.0
+        },
+        {
+         "jugador": "Azuolas Tubelis",
+         "equipo": "ZAL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 79,
+         "metidos_zona": 32,
+         "lo_normal_zona": 30.21,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.67,
+         "puntos_de_mas_100_tiros_zona": 6.81,
+         "peso_zona_pct": 22.44,
+         "tiros": 352,
+         "puntos_de_mas_100_tiros": 1.5,
+         "mejor_que_el_pct": 59.69
+        },
+        {
+         "jugador": "Rodions Kurucs",
+         "equipo": "BAS",
+         "rol": "Interior con tiro",
+         "tiros_zona": 62,
+         "metidos_zona": 24,
+         "lo_normal_zona": 22.63,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.53,
+         "puntos_de_mas_100_tiros_zona": 6.64,
+         "peso_zona_pct": 39.74,
+         "tiros": 156,
+         "puntos_de_mas_100_tiros": 1.74,
+         "mejor_que_el_pct": 61.22
+        },
+        {
+         "jugador": "Leandro Bolmaro",
+         "equipo": "MIL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 48,
+         "metidos_zona": 19,
+         "lo_normal_zona": 18.27,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.28,
+         "puntos_de_mas_100_tiros_zona": 4.56,
+         "peso_zona_pct": 21.62,
+         "tiros": 222,
+         "puntos_de_mas_100_tiros": -2.82,
+         "mejor_que_el_pct": 28.06
+        },
+        {
+         "jugador": "Filip Petrusev",
+         "equipo": "DUB",
+         "rol": "Interior con tiro",
+         "tiros_zona": 33,
+         "metidos_zona": 13,
+         "lo_normal_zona": 12.46,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.21,
+         "puntos_de_mas_100_tiros_zona": 4.91,
+         "peso_zona_pct": 12.55,
+         "tiros": 263,
+         "puntos_de_mas_100_tiros": 0.46,
+         "mejor_que_el_pct": 52.04
+        },
+        {
+         "jugador": "Tornike Shengelia",
+         "equipo": "BAR",
+         "rol": "Interior con tiro",
+         "tiros_zona": 63,
+         "metidos_zona": 23,
+         "lo_normal_zona": 23.08,
+         "puntos_de_mas_100_tiros_zona_ajustado": -0.03,
+         "puntos_de_mas_100_tiros_zona": -0.37,
+         "peso_zona_pct": 22.26,
+         "tiros": 283,
+         "puntos_de_mas_100_tiros": 1.09,
+         "mejor_que_el_pct": 55.61
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "Among the stretch bigs of 2025-26, the most accurate from three is **Johnathan Motley (HTA)**: 20 of 41, when about 15 would be normal. He is also one of the best in the league on all his shots (better than 98%). With more volume, **Ercan Osmani (IST)** made 37 of 91 against about 33, and **Marcio Santos (TEL)** 24 of 60 against about 22. Note that true three-point accuracy varies little between players, so after adjusting for sample size everyone's edge shrinks to 1-2 points per 100 shots.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "rol": "Interior con tiro",
+       "zona": "triple",
+       "orden": "mas_de_lo_esperado",
+       "min_tiros_zona": 30,
+       "max_resultados": 8
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "triple",
+       "rol": "Interior con tiro",
+       "jugadores_que_cumplen": 18,
+       "filas": [
+        {
+         "jugador": "Johnathan Motley",
+         "equipo": "HTA",
+         "rol": "Interior con tiro",
+         "tiros_zona": 41,
+         "metidos_zona": 20,
+         "lo_normal_zona": 15.28,
+         "puntos_de_mas_100_tiros_zona_ajustado": 1.85,
+         "puntos_de_mas_100_tiros_zona": 34.52,
+         "peso_zona_pct": 23.56,
+         "tiros": 174,
+         "puntos_de_mas_100_tiros": 11.13,
+         "mejor_que_el_pct": 98.47
+        },
+        {
+         "jugador": "Ercan Osmani",
+         "equipo": "IST",
+         "rol": "Interior con tiro",
+         "tiros_zona": 91,
+         "metidos_zona": 37,
+         "lo_normal_zona": 32.95,
+         "puntos_de_mas_100_tiros_zona_ajustado": 1.52,
+         "puntos_de_mas_100_tiros_zona": 13.36,
+         "peso_zona_pct": 31.93,
+         "tiros": 285,
+         "puntos_de_mas_100_tiros": 2.94,
+         "mejor_que_el_pct": 70.41
+        },
+        {
+         "jugador": "Marcio Santos",
+         "equipo": "TEL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 60,
+         "metidos_zona": 24,
+         "lo_normal_zona": 21.54,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.96,
+         "puntos_de_mas_100_tiros_zona": 12.28,
+         "peso_zona_pct": 39.47,
+         "tiros": 152,
+         "puntos_de_mas_100_tiros": 0.37,
+         "mejor_que_el_pct": 50.0
+        },
+        {
+         "jugador": "Azuolas Tubelis",
+         "equipo": "ZAL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 79,
+         "metidos_zona": 32,
+         "lo_normal_zona": 30.21,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.67,
+         "puntos_de_mas_100_tiros_zona": 6.81,
+         "peso_zona_pct": 22.44,
+         "tiros": 352,
+         "puntos_de_mas_100_tiros": 1.5,
+         "mejor_que_el_pct": 59.69
+        },
+        {
+         "jugador": "Rodions Kurucs",
+         "equipo": "BAS",
+         "rol": "Interior con tiro",
+         "tiros_zona": 62,
+         "metidos_zona": 24,
+         "lo_normal_zona": 22.63,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.53,
+         "puntos_de_mas_100_tiros_zona": 6.64,
+         "peso_zona_pct": 39.74,
+         "tiros": 156,
+         "puntos_de_mas_100_tiros": 1.74,
+         "mejor_que_el_pct": 61.22
+        },
+        {
+         "jugador": "Leandro Bolmaro",
+         "equipo": "MIL",
+         "rol": "Interior con tiro",
+         "tiros_zona": 48,
+         "metidos_zona": 19,
+         "lo_normal_zona": 18.27,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.28,
+         "puntos_de_mas_100_tiros_zona": 4.56,
+         "peso_zona_pct": 21.62,
+         "tiros": 222,
+         "puntos_de_mas_100_tiros": -2.82,
+         "mejor_que_el_pct": 28.06
+        },
+        {
+         "jugador": "Filip Petrusev",
+         "equipo": "DUB",
+         "rol": "Interior con tiro",
+         "tiros_zona": 33,
+         "metidos_zona": 13,
+         "lo_normal_zona": 12.46,
+         "puntos_de_mas_100_tiros_zona_ajustado": 0.21,
+         "puntos_de_mas_100_tiros_zona": 4.91,
+         "peso_zona_pct": 12.55,
+         "tiros": 263,
+         "puntos_de_mas_100_tiros": 0.46,
+         "mejor_que_el_pct": 52.04
+        },
+        {
+         "jugador": "Tornike Shengelia",
+         "equipo": "BAR",
+         "rol": "Interior con tiro",
+         "tiros_zona": 63,
+         "metidos_zona": 23,
+         "lo_normal_zona": 23.08,
+         "puntos_de_mas_100_tiros_zona_ajustado": -0.03,
+         "puntos_de_mas_100_tiros_zona": -0.37,
+         "peso_zona_pct": 22.26,
+         "tiros": 283,
+         "puntos_de_mas_100_tiros": 1.09,
+         "mejor_que_el_pct": 55.61
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "dificiles": {
+   "es": {
+    "text": "En la 2025-26 el caso más claro es **Elijah Bryant (HTA)**: elige tiros más difíciles que el 91 % de la liga y, aun así, anota 12,1 puntos de más por cada 100 tiros (mejor que el 99 %). En la misma línea están **Zach Leday (MIL)**, con +11,0 y tiros más difíciles que el 90 %, y **Antonio Blakeney (HTA)**, con +10,5. El extremo es **Glynn Watson (ASV)**: tiene de los tiros más complicados de la liga y aun así suma +9,8. La tabla está ordenada por puntos de más; fíjate en la columna de calidad, donde un porcentaje bajo quiere decir tiros difíciles.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "orden": "mas_de_lo_esperado",
+       "max_resultados": 40
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "todos",
+       "rol": null,
+       "jugadores_que_cumplen": 197,
+       "filas": [
+        {
+         "jugador": "Alec Peters",
+         "equipo": "OLY",
+         "rol": "Tirador de triple y aro",
+         "tiros": 198,
+         "puntos_de_mas_100_tiros": 13.15,
+         "mejor_que_el_pct": 100.0,
+         "calidad_de_sus_tiros": 1.06,
+         "calidad_mejor_que_el_pct": 33.67
+        },
+        {
+         "jugador": "Elijah Bryant",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros": 393,
+         "puntos_de_mas_100_tiros": 12.07,
+         "mejor_que_el_pct": 99.49,
+         "calidad_de_sus_tiros": 1.0,
+         "calidad_mejor_que_el_pct": 8.67
+        },
+        {
+         "jugador": "Gabriel Deck",
+         "equipo": "MAD",
+         "rol": "Tirador de triple y aro",
+         "tiros": 195,
+         "puntos_de_mas_100_tiros": 11.15,
+         "mejor_que_el_pct": 98.98,
+         "calidad_de_sus_tiros": 1.02,
+         "calidad_mejor_que_el_pct": 16.33
+        },
+        {
+         "jugador": "Johnathan Motley",
+         "equipo": "HTA",
+         "rol": "Interior con tiro",
+         "tiros": 174,
+         "puntos_de_mas_100_tiros": 11.13,
+         "mejor_que_el_pct": 98.47,
+         "calidad_de_sus_tiros": 1.09,
+         "calidad_mejor_que_el_pct": 47.45
+        },
+        {
+         "jugador": "Zach Leday",
+         "equipo": "MIL",
+         "rol": "Tirador de triple y aro",
+         "tiros": 251,
+         "puntos_de_mas_100_tiros": 10.97,
+         "mejor_que_el_pct": 97.96,
+         "calidad_de_sus_tiros": 1.01,
+         "calidad_mejor_que_el_pct": 10.2
+        },
+        {
+         "jugador": "Antonio Blakeney",
+         "equipo": "HTA",
+         "rol": "Especialista del triple",
+         "tiros": 396,
+         "puntos_de_mas_100_tiros": 10.5,
+         "mejor_que_el_pct": 97.45,
+         "calidad_de_sus_tiros": 1.0,
+         "calidad_mejor_que_el_pct": 7.65
+        },
+        {
+         "jugador": "Nando De Colo",
+         "equipo": "ASV/ULK",
+         "rol": "Exterior autocreador",
+         "tiros": 195,
+         "puntos_de_mas_100_tiros": 10.3,
+         "mejor_que_el_pct": 96.94,
+         "calidad_de_sus_tiros": 1.08,
+         "calidad_mejor_que_el_pct": 42.86
+        },
+        {
+         "jugador": "Glynn Watson",
+         "equipo": "ASV",
+         "rol": "Exterior autocreador",
+         "tiros": 329,
+         "puntos_de_mas_100_tiros": 9.83,
+         "mejor_que_el_pct": 96.43,
+         "calidad_de_sus_tiros": 0.94,
+         "calidad_mejor_que_el_pct": 1.53
+        },
+        {
+         "jugador": "Timothe Luwawu-Cabarrot",
+         "equipo": "BAS",
+         "rol": "Especialista del triple",
+         "tiros": 441,
+         "puntos_de_mas_100_tiros": 9.38,
+         "mejor_que_el_pct": 95.92,
+         "calidad_de_sus_tiros": 1.04,
+         "calidad_mejor_que_el_pct": 21.94
+        },
+        {
+         "jugador": "Neno Dimitrijevic",
+         "equipo": "MUN",
+         "rol": "Exterior autocreador",
+         "tiros": 115,
+         "puntos_de_mas_100_tiros": 9.31,
+         "mejor_que_el_pct": 95.41,
+         "calidad_de_sus_tiros": 0.91,
+         "calidad_mejor_que_el_pct": 0.0
+        },
+        {
+         "jugador": "Clement Frisch",
+         "equipo": "BAS",
+         "rol": "Especialista del triple",
+         "tiros": 114,
+         "puntos_de_mas_100_tiros": 9.28,
+         "mejor_que_el_pct": 94.9,
+         "calidad_de_sus_tiros": 1.1,
+         "calidad_mejor_que_el_pct": 55.61
+        },
+        {
+         "jugador": "Walter Tavares",
+         "equipo": "MAD",
+         "rol": "Pívot finalizador",
+         "tiros": 206,
+         "puntos_de_mas_100_tiros": 8.66,
+         "mejor_que_el_pct": 94.39,
+         "calidad_de_sus_tiros": 1.18,
+         "calidad_mejor_que_el_pct": 82.14
+        },
+        {
+         "jugador": "Izundu Ebuka",
+         "equipo": "RED",
+         "rol": "Pívot finalizador",
+         "tiros": 150,
+         "puntos_de_mas_100_tiros": 8.48,
+         "mejor_que_el_pct": 93.88,
+         "calidad_de_sus_tiros": 1.2,
+         "calidad_mejor_que_el_pct": 88.27
+        },
+        {
+         "jugador": "Chris Jones",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros": 318,
+         "puntos_de_mas_100_tiros": 8.38,
+         "mejor_que_el_pct": 93.37,
+         "calidad_de_sus_tiros": 0.99,
+         "calidad_mejor_que_el_pct": 5.1
+        },
+        {
+         "jugador": "Sasha Vezenkov",
+         "equipo": "OLY",
+         "rol": "Tirador de triple y aro",
+         "tiros": 478,
+         "puntos_de_mas_100_tiros": 8.21,
+         "mejor_que_el_pct": 92.86,
+         "calidad_de_sus_tiros": 1.11,
+         "calidad_mejor_que_el_pct": 59.69
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "In 2025-26 the clearest case is **Elijah Bryant (HTA)**: he takes harder shots than 91% of the league and still scores 12.1 extra points per 100 shots (better than 99%). Along the same lines are **Zach Leday (MIL)**, +11.0 with shots harder than 90% of the league, and **Antonio Blakeney (HTA)**, +10.5. The extreme is **Glynn Watson (ASV)**: he has some of the toughest shots in the league and still adds +9.8. The table is sorted by extra points; look at the quality column, where a low percentage means difficult shots.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "orden": "mas_de_lo_esperado",
+       "max_resultados": 40
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "todos",
+       "rol": null,
+       "jugadores_que_cumplen": 197,
+       "filas": [
+        {
+         "jugador": "Alec Peters",
+         "equipo": "OLY",
+         "rol": "Tirador de triple y aro",
+         "tiros": 198,
+         "puntos_de_mas_100_tiros": 13.15,
+         "mejor_que_el_pct": 100.0,
+         "calidad_de_sus_tiros": 1.06,
+         "calidad_mejor_que_el_pct": 33.67
+        },
+        {
+         "jugador": "Elijah Bryant",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros": 393,
+         "puntos_de_mas_100_tiros": 12.07,
+         "mejor_que_el_pct": 99.49,
+         "calidad_de_sus_tiros": 1.0,
+         "calidad_mejor_que_el_pct": 8.67
+        },
+        {
+         "jugador": "Gabriel Deck",
+         "equipo": "MAD",
+         "rol": "Tirador de triple y aro",
+         "tiros": 195,
+         "puntos_de_mas_100_tiros": 11.15,
+         "mejor_que_el_pct": 98.98,
+         "calidad_de_sus_tiros": 1.02,
+         "calidad_mejor_que_el_pct": 16.33
+        },
+        {
+         "jugador": "Johnathan Motley",
+         "equipo": "HTA",
+         "rol": "Interior con tiro",
+         "tiros": 174,
+         "puntos_de_mas_100_tiros": 11.13,
+         "mejor_que_el_pct": 98.47,
+         "calidad_de_sus_tiros": 1.09,
+         "calidad_mejor_que_el_pct": 47.45
+        },
+        {
+         "jugador": "Zach Leday",
+         "equipo": "MIL",
+         "rol": "Tirador de triple y aro",
+         "tiros": 251,
+         "puntos_de_mas_100_tiros": 10.97,
+         "mejor_que_el_pct": 97.96,
+         "calidad_de_sus_tiros": 1.01,
+         "calidad_mejor_que_el_pct": 10.2
+        },
+        {
+         "jugador": "Antonio Blakeney",
+         "equipo": "HTA",
+         "rol": "Especialista del triple",
+         "tiros": 396,
+         "puntos_de_mas_100_tiros": 10.5,
+         "mejor_que_el_pct": 97.45,
+         "calidad_de_sus_tiros": 1.0,
+         "calidad_mejor_que_el_pct": 7.65
+        },
+        {
+         "jugador": "Nando De Colo",
+         "equipo": "ASV/ULK",
+         "rol": "Exterior autocreador",
+         "tiros": 195,
+         "puntos_de_mas_100_tiros": 10.3,
+         "mejor_que_el_pct": 96.94,
+         "calidad_de_sus_tiros": 1.08,
+         "calidad_mejor_que_el_pct": 42.86
+        },
+        {
+         "jugador": "Glynn Watson",
+         "equipo": "ASV",
+         "rol": "Exterior autocreador",
+         "tiros": 329,
+         "puntos_de_mas_100_tiros": 9.83,
+         "mejor_que_el_pct": 96.43,
+         "calidad_de_sus_tiros": 0.94,
+         "calidad_mejor_que_el_pct": 1.53
+        },
+        {
+         "jugador": "Timothe Luwawu-Cabarrot",
+         "equipo": "BAS",
+         "rol": "Especialista del triple",
+         "tiros": 441,
+         "puntos_de_mas_100_tiros": 9.38,
+         "mejor_que_el_pct": 95.92,
+         "calidad_de_sus_tiros": 1.04,
+         "calidad_mejor_que_el_pct": 21.94
+        },
+        {
+         "jugador": "Neno Dimitrijevic",
+         "equipo": "MUN",
+         "rol": "Exterior autocreador",
+         "tiros": 115,
+         "puntos_de_mas_100_tiros": 9.31,
+         "mejor_que_el_pct": 95.41,
+         "calidad_de_sus_tiros": 0.91,
+         "calidad_mejor_que_el_pct": 0.0
+        },
+        {
+         "jugador": "Clement Frisch",
+         "equipo": "BAS",
+         "rol": "Especialista del triple",
+         "tiros": 114,
+         "puntos_de_mas_100_tiros": 9.28,
+         "mejor_que_el_pct": 94.9,
+         "calidad_de_sus_tiros": 1.1,
+         "calidad_mejor_que_el_pct": 55.61
+        },
+        {
+         "jugador": "Walter Tavares",
+         "equipo": "MAD",
+         "rol": "Pívot finalizador",
+         "tiros": 206,
+         "puntos_de_mas_100_tiros": 8.66,
+         "mejor_que_el_pct": 94.39,
+         "calidad_de_sus_tiros": 1.18,
+         "calidad_mejor_que_el_pct": 82.14
+        },
+        {
+         "jugador": "Izundu Ebuka",
+         "equipo": "RED",
+         "rol": "Pívot finalizador",
+         "tiros": 150,
+         "puntos_de_mas_100_tiros": 8.48,
+         "mejor_que_el_pct": 93.88,
+         "calidad_de_sus_tiros": 1.2,
+         "calidad_mejor_que_el_pct": 88.27
+        },
+        {
+         "jugador": "Chris Jones",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros": 318,
+         "puntos_de_mas_100_tiros": 8.38,
+         "mejor_que_el_pct": 93.37,
+         "calidad_de_sus_tiros": 0.99,
+         "calidad_mejor_que_el_pct": 5.1
+        },
+        {
+         "jugador": "Sasha Vezenkov",
+         "equipo": "OLY",
+         "rol": "Tirador de triple y aro",
+         "tiros": 478,
+         "puntos_de_mas_100_tiros": 8.21,
+         "mejor_que_el_pct": 92.86,
+         "calidad_de_sus_tiros": 1.11,
+         "calidad_mejor_que_el_pct": 59.69
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "mejora": {
+   "es": {
+    "text": "Entre los especialistas del triple, el que más ha mejorado de la 2024-25 a la 2025-26 es **Timothe Luwawu-Cabarrot (BAS)**: ha pasado de −4,8 a +9,4 puntos de más por cada 100 tiros, una subida de 14,2. Le siguen **Tomas Satoransky (BAR)**, de −2,9 a +7,4, y **Nikola Mirotic (MCO)**, de −0,7 a +6,8 tras cambiar de equipo. Solo entran 18 jugadores con al menos 100 tiros en las dos temporadas y con ese rol en la 2025-26.",
+    "calls": [
+     [
+      "cambios_entre_temporadas",
+      {
+       "desde": 2024,
+       "hasta": 2025,
+       "rol": "Especialista del triple",
+       "sentido": "mejora",
+       "max_resultados": 8
+      },
+      {
+       "desde": "2024-25",
+       "hasta": "2025-26",
+       "jugadores_en_ambas": 18,
+       "filas": [
+        {
+         "jugador": "Timothe Luwawu-Cabarrot",
+         "equipo_antes": "BAS",
+         "equipo_despues": "BAS",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -4.83,
+         "puntos_de_mas_100_despues": 9.38,
+         "cambio": 14.21
+        },
+        {
+         "jugador": "Tomas Satoransky",
+         "equipo_antes": "BAR",
+         "equipo_despues": "BAR",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -2.88,
+         "puntos_de_mas_100_despues": 7.44,
+         "cambio": 10.32
+        },
+        {
+         "jugador": "Nikola Mirotic",
+         "equipo_antes": "MIL",
+         "equipo_despues": "MCO",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -0.66,
+         "puntos_de_mas_100_despues": 6.84,
+         "cambio": 7.5
+        },
+        {
+         "jugador": "Armoni Brooks",
+         "equipo_antes": "MIL",
+         "equipo_despues": "MIL",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -0.83,
+         "puntos_de_mas_100_despues": 6.04,
+         "cambio": 6.87
+        },
+        {
+         "jugador": "Tamir Blatt",
+         "equipo_antes": "TEL",
+         "equipo_despues": "TEL",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -2.36,
+         "puntos_de_mas_100_despues": 2.8,
+         "cambio": 5.16
+        },
+        {
+         "jugador": "Markus Howard",
+         "equipo_antes": "BAS",
+         "equipo_despues": "BAS",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -3.03,
+         "puntos_de_mas_100_despues": 0.67,
+         "cambio": 3.7
+        },
+        {
+         "jugador": "Nemanja Nedovic",
+         "equipo_antes": "RED",
+         "equipo_despues": "MCO",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": 1.33,
+         "puntos_de_mas_100_despues": 4.75,
+         "cambio": 3.42
+        },
+        {
+         "jugador": "Sergio Llull",
+         "equipo_antes": "MAD",
+         "equipo_despues": "MAD",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -7.72,
+         "puntos_de_mas_100_despues": -5.59,
+         "cambio": 2.12
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "Among three-point specialists, the biggest improver from 2024-25 to 2025-26 is **Timothe Luwawu-Cabarrot (BAS)**: from −4.8 to +9.4 extra points per 100 shots, a jump of 14.2. Next are **Tomas Satoransky (BAR)**, from −2.9 to +7.4, and **Nikola Mirotic (MCO)**, from −0.7 to +6.8 after changing teams. Only 18 players qualify, with at least 100 shots in both seasons and that role in 2025-26.",
+    "calls": [
+     [
+      "cambios_entre_temporadas",
+      {
+       "desde": 2024,
+       "hasta": 2025,
+       "rol": "Especialista del triple",
+       "sentido": "mejora",
+       "max_resultados": 8
+      },
+      {
+       "desde": "2024-25",
+       "hasta": "2025-26",
+       "jugadores_en_ambas": 18,
+       "filas": [
+        {
+         "jugador": "Timothe Luwawu-Cabarrot",
+         "equipo_antes": "BAS",
+         "equipo_despues": "BAS",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -4.83,
+         "puntos_de_mas_100_despues": 9.38,
+         "cambio": 14.21
+        },
+        {
+         "jugador": "Tomas Satoransky",
+         "equipo_antes": "BAR",
+         "equipo_despues": "BAR",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -2.88,
+         "puntos_de_mas_100_despues": 7.44,
+         "cambio": 10.32
+        },
+        {
+         "jugador": "Nikola Mirotic",
+         "equipo_antes": "MIL",
+         "equipo_despues": "MCO",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -0.66,
+         "puntos_de_mas_100_despues": 6.84,
+         "cambio": 7.5
+        },
+        {
+         "jugador": "Armoni Brooks",
+         "equipo_antes": "MIL",
+         "equipo_despues": "MIL",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -0.83,
+         "puntos_de_mas_100_despues": 6.04,
+         "cambio": 6.87
+        },
+        {
+         "jugador": "Tamir Blatt",
+         "equipo_antes": "TEL",
+         "equipo_despues": "TEL",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -2.36,
+         "puntos_de_mas_100_despues": 2.8,
+         "cambio": 5.16
+        },
+        {
+         "jugador": "Markus Howard",
+         "equipo_antes": "BAS",
+         "equipo_despues": "BAS",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -3.03,
+         "puntos_de_mas_100_despues": 0.67,
+         "cambio": 3.7
+        },
+        {
+         "jugador": "Nemanja Nedovic",
+         "equipo_antes": "RED",
+         "equipo_despues": "MCO",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": 1.33,
+         "puntos_de_mas_100_despues": 4.75,
+         "cambio": 3.42
+        },
+        {
+         "jugador": "Sergio Llull",
+         "equipo_antes": "MAD",
+         "equipo_despues": "MAD",
+         "rol_despues": "Especialista del triple",
+         "puntos_de_mas_100_antes": -7.72,
+         "puntos_de_mas_100_despues": -5.59,
+         "cambio": 2.12
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "cinco": {
+   "es": {
+    "text": "De la 2021-22 a la 2025-26, entre los 33 jugadores con 100 tiros o más en las cinco temporadas, el más constante por encima de lo esperado es **Donatas Motiejunas (RED)**. Ha promediado +8,0 puntos de más por cada 100 tiros, y las cinco temporadas por encima (la peor, +4,2). **Jan Vesely (BAR)** también tiene las cinco por encima, con +6,0 de media. **Nikola Mirotic (MCO)** y **Walter Tavares (MAD)** tienen una media alta (+6,4 y +6,0), pero cada uno tuvo una temporada algo por debajo.",
+    "calls": [
+     [
+      "trayectoria",
+      {
+       "desde": 2021,
+       "hasta": 2025,
+       "min_temporadas": 5,
+       "max_resultados": 10
+      },
+      {
+       "desde": "2021-22",
+       "hasta": "2025-26",
+       "jugadores_que_cumplen": 33,
+       "filas": [
+        {
+         "jugador": "Donatas Motiejunas",
+         "equipo_ultimo": "RED",
+         "rol_ultimo": "Interior con tiro",
+         "temporadas": 5,
+         "tiros": 998,
+         "puntos_de_mas_100_media": 7.99,
+         "temporadas_por_encima": 5,
+         "peor_temporada": 4.19
+        },
+        {
+         "jugador": "Nikola Mirotic",
+         "equipo_ultimo": "MCO",
+         "rol_ultimo": "Especialista del triple",
+         "temporadas": 5,
+         "tiros": 1447,
+         "puntos_de_mas_100_media": 6.42,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -0.66
+        },
+        {
+         "jugador": "Walter Tavares",
+         "equipo_ultimo": "MAD",
+         "rol_ultimo": "Pívot finalizador",
+         "temporadas": 5,
+         "tiros": 1117,
+         "puntos_de_mas_100_media": 6.04,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -1.0
+        },
+        {
+         "jugador": "Jan Vesely",
+         "equipo_ultimo": "BAR",
+         "rol_ultimo": "Interior con tiro",
+         "temporadas": 5,
+         "tiros": 1170,
+         "puntos_de_mas_100_media": 5.97,
+         "temporadas_por_encima": 5,
+         "peor_temporada": 3.18
+        },
+        {
+         "jugador": "Elijah Bryant",
+         "equipo_ultimo": "HTA",
+         "rol_ultimo": "Exterior autocreador",
+         "temporadas": 5,
+         "tiros": 1360,
+         "puntos_de_mas_100_media": 3.67,
+         "temporadas_por_encima": 5,
+         "peor_temporada": 0.09
+        },
+        {
+         "jugador": "Nando De Colo",
+         "equipo_ultimo": "ASV/ULK",
+         "rol_ultimo": "Exterior autocreador",
+         "temporadas": 5,
+         "tiros": 1072,
+         "puntos_de_mas_100_media": 3.65,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -1.95
+        },
+        {
+         "jugador": "Kostas Sloukas",
+         "equipo_ultimo": "PAN",
+         "rol_ultimo": "Exterior autocreador",
+         "temporadas": 5,
+         "tiros": 1359,
+         "puntos_de_mas_100_media": 3.22,
+         "temporadas_por_encima": 3,
+         "peor_temporada": -2.99
+        },
+        {
+         "jugador": "Mario Hezonja",
+         "equipo_ultimo": "MAD",
+         "rol_ultimo": "Tirador de triple y aro",
+         "temporadas": 5,
+         "tiros": 1941,
+         "puntos_de_mas_100_media": 2.42,
+         "temporadas_por_encima": 3,
+         "peor_temporada": -5.57
+        },
+        {
+         "jugador": "Nemanja Nedovic",
+         "equipo_ultimo": "MCO",
+         "rol_ultimo": "Especialista del triple",
+         "temporadas": 5,
+         "tiros": 1250,
+         "puntos_de_mas_100_media": 2.14,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -3.95
+        },
+        {
+         "jugador": "Elie Okobo",
+         "equipo_ultimo": "MCO",
+         "rol_ultimo": "Exterior autocreador",
+         "temporadas": 5,
+         "tiros": 1732,
+         "puntos_de_mas_100_media": 2.04,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -0.31
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "From 2021-22 to 2025-26, among the 33 players with 100+ shots in all five seasons, the most consistent above expectations is **Donatas Motiejunas (RED)**: +8.0 extra points per 100 shots on average and all five seasons above (worst: +4.2). **Jan Vesely (BAR)** also has all five above, averaging +6.0. **Nikola Mirotic (MCO)** and **Walter Tavares (MAD)** have high averages (+6.4 and +6.0), but each had one season slightly below.",
+    "calls": [
+     [
+      "trayectoria",
+      {
+       "desde": 2021,
+       "hasta": 2025,
+       "min_temporadas": 5,
+       "max_resultados": 10
+      },
+      {
+       "desde": "2021-22",
+       "hasta": "2025-26",
+       "jugadores_que_cumplen": 33,
+       "filas": [
+        {
+         "jugador": "Donatas Motiejunas",
+         "equipo_ultimo": "RED",
+         "rol_ultimo": "Interior con tiro",
+         "temporadas": 5,
+         "tiros": 998,
+         "puntos_de_mas_100_media": 7.99,
+         "temporadas_por_encima": 5,
+         "peor_temporada": 4.19
+        },
+        {
+         "jugador": "Nikola Mirotic",
+         "equipo_ultimo": "MCO",
+         "rol_ultimo": "Especialista del triple",
+         "temporadas": 5,
+         "tiros": 1447,
+         "puntos_de_mas_100_media": 6.42,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -0.66
+        },
+        {
+         "jugador": "Walter Tavares",
+         "equipo_ultimo": "MAD",
+         "rol_ultimo": "Pívot finalizador",
+         "temporadas": 5,
+         "tiros": 1117,
+         "puntos_de_mas_100_media": 6.04,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -1.0
+        },
+        {
+         "jugador": "Jan Vesely",
+         "equipo_ultimo": "BAR",
+         "rol_ultimo": "Interior con tiro",
+         "temporadas": 5,
+         "tiros": 1170,
+         "puntos_de_mas_100_media": 5.97,
+         "temporadas_por_encima": 5,
+         "peor_temporada": 3.18
+        },
+        {
+         "jugador": "Elijah Bryant",
+         "equipo_ultimo": "HTA",
+         "rol_ultimo": "Exterior autocreador",
+         "temporadas": 5,
+         "tiros": 1360,
+         "puntos_de_mas_100_media": 3.67,
+         "temporadas_por_encima": 5,
+         "peor_temporada": 0.09
+        },
+        {
+         "jugador": "Nando De Colo",
+         "equipo_ultimo": "ASV/ULK",
+         "rol_ultimo": "Exterior autocreador",
+         "temporadas": 5,
+         "tiros": 1072,
+         "puntos_de_mas_100_media": 3.65,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -1.95
+        },
+        {
+         "jugador": "Kostas Sloukas",
+         "equipo_ultimo": "PAN",
+         "rol_ultimo": "Exterior autocreador",
+         "temporadas": 5,
+         "tiros": 1359,
+         "puntos_de_mas_100_media": 3.22,
+         "temporadas_por_encima": 3,
+         "peor_temporada": -2.99
+        },
+        {
+         "jugador": "Mario Hezonja",
+         "equipo_ultimo": "MAD",
+         "rol_ultimo": "Tirador de triple y aro",
+         "temporadas": 5,
+         "tiros": 1941,
+         "puntos_de_mas_100_media": 2.42,
+         "temporadas_por_encima": 3,
+         "peor_temporada": -5.57
+        },
+        {
+         "jugador": "Nemanja Nedovic",
+         "equipo_ultimo": "MCO",
+         "rol_ultimo": "Especialista del triple",
+         "temporadas": 5,
+         "tiros": 1250,
+         "puntos_de_mas_100_media": 2.14,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -3.95
+        },
+        {
+         "jugador": "Elie Okobo",
+         "equipo_ultimo": "MCO",
+         "rol_ultimo": "Exterior autocreador",
+         "temporadas": 5,
+         "tiros": 1732,
+         "puntos_de_mas_100_media": 2.04,
+         "temporadas_por_encima": 4,
+         "peor_temporada": -0.31
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "equipo": {
+   "es": {
+    "text": "En la 2025-26, el equipo que consigue los tiros de más calidad es **Valencia Basket**: cada tiro suyo vale de media 1,18 puntos por desde dónde y cómo tira, el mejor de la liga. Lo curioso es que luego los mete peor de lo normal (1,12 puntos por tiro, −6,3 por cada 100 tiros). Detrás van **Zalgiris Kaunas** (1,14) y **Partizan** (1,13), que también anotan por debajo. **Olympiacos** es cuarto en calidad (1,12) y además anota por encima (+3,3). Quien más saca de sus tiros es **Hapoel Tel Aviv**, con +8,4, aunque sus tiros valen menos (1,08).",
+    "calls": [
+     [
+      "equipos",
+      {
+       "temporada": 2025,
+       "orden": "calidad_de_tiros",
+       "max_resultados": 20
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "todos",
+       "filas": [
+        {
+         "equipo": "Valencia Basket",
+         "tiros": 3009,
+         "calidad_de_sus_tiros": 1.18,
+         "puntos_por_tiro": 1.12,
+         "puntos_de_mas_100_tiros": -6.27
+        },
+        {
+         "equipo": "Zalgiris Kaunas",
+         "tiros": 2689,
+         "calidad_de_sus_tiros": 1.14,
+         "puntos_por_tiro": 1.12,
+         "puntos_de_mas_100_tiros": -3.19
+        },
+        {
+         "equipo": "Partizan Mozzart Bet Belgrade",
+         "tiros": 2451,
+         "calidad_de_sus_tiros": 1.13,
+         "puntos_por_tiro": 1.06,
+         "puntos_de_mas_100_tiros": -6.51
+        },
+        {
+         "equipo": "Olympiacos Piraeus",
+         "tiros": 2722,
+         "calidad_de_sus_tiros": 1.12,
+         "puntos_por_tiro": 1.14,
+         "puntos_de_mas_100_tiros": 3.3
+        },
+        {
+         "equipo": "Fenerbahce Beko Istanbul",
+         "tiros": 2664,
+         "calidad_de_sus_tiros": 1.11,
+         "puntos_por_tiro": 1.08,
+         "puntos_de_mas_100_tiros": -2.47
+        },
+        {
+         "equipo": "Anadolu Efes Istanbul",
+         "tiros": 2329,
+         "calidad_de_sus_tiros": 1.11,
+         "puntos_por_tiro": 1.08,
+         "puntos_de_mas_100_tiros": -3.35
+        },
+        {
+         "equipo": "Dubai Basketball",
+         "tiros": 2423,
+         "calidad_de_sus_tiros": 1.11,
+         "puntos_por_tiro": 1.08,
+         "puntos_de_mas_100_tiros": -2.5
+        },
+        {
+         "equipo": "Maccabi Rapyd Tel Aviv",
+         "tiros": 2562,
+         "calidad_de_sus_tiros": 1.1,
+         "puntos_por_tiro": 1.07,
+         "puntos_de_mas_100_tiros": -3.61
+        },
+        {
+         "equipo": "Ldlc Asvel Villeurbanne",
+         "tiros": 2447,
+         "calidad_de_sus_tiros": 1.1,
+         "puntos_por_tiro": 1.01,
+         "puntos_de_mas_100_tiros": -8.67
+        },
+        {
+         "equipo": "Ea7 Emporio Armani Milan",
+         "tiros": 2366,
+         "calidad_de_sus_tiros": 1.1,
+         "puntos_por_tiro": 1.13,
+         "puntos_de_mas_100_tiros": 2.58
+        },
+        {
+         "equipo": "Virtus Bologna",
+         "tiros": 2356,
+         "calidad_de_sus_tiros": 1.1,
+         "puntos_por_tiro": 1.09,
+         "puntos_de_mas_100_tiros": -0.48
+        },
+        {
+         "equipo": "Panathinaikos Aktor Athens",
+         "tiros": 2870,
+         "calidad_de_sus_tiros": 1.09,
+         "puntos_por_tiro": 1.1,
+         "puntos_de_mas_100_tiros": 1.79
+        },
+        {
+         "equipo": "Crvena Zvezda Meridianbet Belgrade",
+         "tiros": 2553,
+         "calidad_de_sus_tiros": 1.09,
+         "puntos_por_tiro": 1.09,
+         "puntos_de_mas_100_tiros": 0.45
+        },
+        {
+         "equipo": "Fc Bayern Munich",
+         "tiros": 2410,
+         "calidad_de_sus_tiros": 1.08,
+         "puntos_por_tiro": 1.08,
+         "puntos_de_mas_100_tiros": 0.38
+        },
+        {
+         "equipo": "Hapoel Ibi Tel Aviv",
+         "tiros": 2662,
+         "calidad_de_sus_tiros": 1.08,
+         "puntos_por_tiro": 1.15,
+         "puntos_de_mas_100_tiros": 8.39
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "In 2025-26, the team creating the highest-quality shots is **Valencia Basket**: each of its shots is worth 1.18 points on average given where and how it is taken, the best in the league. Oddly, they then make them worse than normal (1.12 points per shot, −6.3 per 100 shots). Behind them are **Zalgiris Kaunas** (1.14) and **Partizan** (1.13), who also score below expectations. **Olympiacos** is fourth in quality (1.12) and also scores above (+3.3). The team that gets the most out of its shots is **Hapoel Tel Aviv**, +8.4, even though its shots are worth less (1.08).",
+    "calls": [
+     [
+      "equipos",
+      {
+       "temporada": 2025,
+       "orden": "calidad_de_tiros",
+       "max_resultados": 20
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "todos",
+       "filas": [
+        {
+         "equipo": "Valencia Basket",
+         "tiros": 3009,
+         "calidad_de_sus_tiros": 1.18,
+         "puntos_por_tiro": 1.12,
+         "puntos_de_mas_100_tiros": -6.27
+        },
+        {
+         "equipo": "Zalgiris Kaunas",
+         "tiros": 2689,
+         "calidad_de_sus_tiros": 1.14,
+         "puntos_por_tiro": 1.12,
+         "puntos_de_mas_100_tiros": -3.19
+        },
+        {
+         "equipo": "Partizan Mozzart Bet Belgrade",
+         "tiros": 2451,
+         "calidad_de_sus_tiros": 1.13,
+         "puntos_por_tiro": 1.06,
+         "puntos_de_mas_100_tiros": -6.51
+        },
+        {
+         "equipo": "Olympiacos Piraeus",
+         "tiros": 2722,
+         "calidad_de_sus_tiros": 1.12,
+         "puntos_por_tiro": 1.14,
+         "puntos_de_mas_100_tiros": 3.3
+        },
+        {
+         "equipo": "Fenerbahce Beko Istanbul",
+         "tiros": 2664,
+         "calidad_de_sus_tiros": 1.11,
+         "puntos_por_tiro": 1.08,
+         "puntos_de_mas_100_tiros": -2.47
+        },
+        {
+         "equipo": "Anadolu Efes Istanbul",
+         "tiros": 2329,
+         "calidad_de_sus_tiros": 1.11,
+         "puntos_por_tiro": 1.08,
+         "puntos_de_mas_100_tiros": -3.35
+        },
+        {
+         "equipo": "Dubai Basketball",
+         "tiros": 2423,
+         "calidad_de_sus_tiros": 1.11,
+         "puntos_por_tiro": 1.08,
+         "puntos_de_mas_100_tiros": -2.5
+        },
+        {
+         "equipo": "Maccabi Rapyd Tel Aviv",
+         "tiros": 2562,
+         "calidad_de_sus_tiros": 1.1,
+         "puntos_por_tiro": 1.07,
+         "puntos_de_mas_100_tiros": -3.61
+        },
+        {
+         "equipo": "Ldlc Asvel Villeurbanne",
+         "tiros": 2447,
+         "calidad_de_sus_tiros": 1.1,
+         "puntos_por_tiro": 1.01,
+         "puntos_de_mas_100_tiros": -8.67
+        },
+        {
+         "equipo": "Ea7 Emporio Armani Milan",
+         "tiros": 2366,
+         "calidad_de_sus_tiros": 1.1,
+         "puntos_por_tiro": 1.13,
+         "puntos_de_mas_100_tiros": 2.58
+        },
+        {
+         "equipo": "Virtus Bologna",
+         "tiros": 2356,
+         "calidad_de_sus_tiros": 1.1,
+         "puntos_por_tiro": 1.09,
+         "puntos_de_mas_100_tiros": -0.48
+        },
+        {
+         "equipo": "Panathinaikos Aktor Athens",
+         "tiros": 2870,
+         "calidad_de_sus_tiros": 1.09,
+         "puntos_por_tiro": 1.1,
+         "puntos_de_mas_100_tiros": 1.79
+        },
+        {
+         "equipo": "Crvena Zvezda Meridianbet Belgrade",
+         "tiros": 2553,
+         "calidad_de_sus_tiros": 1.09,
+         "puntos_por_tiro": 1.09,
+         "puntos_de_mas_100_tiros": 0.45
+        },
+        {
+         "equipo": "Fc Bayern Munich",
+         "tiros": 2410,
+         "calidad_de_sus_tiros": 1.08,
+         "puntos_por_tiro": 1.08,
+         "puntos_de_mas_100_tiros": 0.38
+        },
+        {
+         "equipo": "Hapoel Ibi Tel Aviv",
+         "tiros": 2662,
+         "calidad_de_sus_tiros": 1.08,
+         "puntos_por_tiro": 1.15,
+         "puntos_de_mas_100_tiros": 8.39
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "previsiones": {
+   "es": {
+    "text": "En la 2026-27, hasta la jornada 18 y entre quienes tienen al menos 10 jornadas con previsión, el que más veces supera su rango previsto es **Theo Maledon (MAD)**: en 1 de cada 3 jornadas (5 de 15) anotó por encima de su rango, y nunca por debajo. **Marius Grigonis (ZAL)** también lo supera en 1 de cada 3 (6 de 18) y es el más consistente: de media está mejor que el 77 % de sus propios partidos posibles. Lo esperable es superarlo en 1 de cada 10 jornadas, así que estos jugadores están rindiendo por encima de su nivel previo.",
+    "calls": [
+     [
+      "previsiones_temporada",
+      {
+       "orden": "por_encima",
+       "min_jornadas": 10,
+       "max_resultados": 10
+      },
+      {
+       "temporada": "2026-27",
+       "filas": [
+        {
+         "jugador": "Theo Maledon",
+         "equipo": "MAD",
+         "jornadas": 15,
+         "pct_jornadas_por_encima": 33.33,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 68.4,
+         "percentil_medio_punteria": 56.49,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Marius Grigonis",
+         "equipo": "ZAL",
+         "jornadas": 18,
+         "pct_jornadas_por_encima": 33.33,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 77.38,
+         "percentil_medio_punteria": 61.72,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Tadas Sedekerskis",
+         "equipo": "BAS",
+         "jornadas": 10,
+         "pct_jornadas_por_encima": 30.0,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 56.86,
+         "percentil_medio_punteria": 57.75,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "David Dejulius",
+         "equipo": "BES",
+         "jornadas": 14,
+         "pct_jornadas_por_encima": 28.57,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 65.27,
+         "percentil_medio_punteria": 49.96,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Yam Madar",
+         "equipo": "TEL",
+         "jornadas": 18,
+         "pct_jornadas_por_encima": 27.78,
+         "pct_jornadas_por_debajo": 5.56,
+         "percentil_medio_puntos": 68.53,
+         "percentil_medio_punteria": 59.38,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Tyson Carter",
+         "equipo": "RED",
+         "jornadas": 18,
+         "pct_jornadas_por_encima": 27.78,
+         "pct_jornadas_por_debajo": 5.56,
+         "percentil_medio_puntos": 67.74,
+         "percentil_medio_punteria": 55.66,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Bonzie Colson",
+         "equipo": "TEL",
+         "jornadas": 18,
+         "pct_jornadas_por_encima": 27.78,
+         "pct_jornadas_por_debajo": 5.56,
+         "percentil_medio_puntos": 63.58,
+         "percentil_medio_punteria": 54.67,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Collin Malcolm",
+         "equipo": "IST",
+         "jornadas": 16,
+         "pct_jornadas_por_encima": 25.0,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 63.98,
+         "percentil_medio_punteria": 55.63,
+         "ultima_jornada": 16
+        },
+        {
+         "jugador": "Konstantinos Mitoglou",
+         "equipo": "PAN",
+         "jornadas": 12,
+         "pct_jornadas_por_encima": 25.0,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 64.28,
+         "percentil_medio_punteria": 54.65,
+         "ultima_jornada": 13
+        },
+        {
+         "jugador": "Johannes Voigtmann",
+         "equipo": "MUN",
+         "jornadas": 16,
+         "pct_jornadas_por_encima": 25.0,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 53.18,
+         "percentil_medio_punteria": 54.5,
+         "ultima_jornada": 18
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "In 2026-27, up to round 18 and among players with at least 10 forecast rounds, the one who beats his forecast range most often is **Theo Maledon (MAD)**: in 1 of every 3 rounds (5 of 15) he scored above his range, and never below. **Marius Grigonis (ZAL)** also beats it in 1 of every 3 (6 of 18) and is the most consistent: on average he is better than 77% of his own possible games. Beating it in 1 round out of 10 is what you'd expect, so these players are performing above their previous level.",
+    "calls": [
+     [
+      "previsiones_temporada",
+      {
+       "orden": "por_encima",
+       "min_jornadas": 10,
+       "max_resultados": 10
+      },
+      {
+       "temporada": "2026-27",
+       "filas": [
+        {
+         "jugador": "Theo Maledon",
+         "equipo": "MAD",
+         "jornadas": 15,
+         "pct_jornadas_por_encima": 33.33,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 68.4,
+         "percentil_medio_punteria": 56.49,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Marius Grigonis",
+         "equipo": "ZAL",
+         "jornadas": 18,
+         "pct_jornadas_por_encima": 33.33,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 77.38,
+         "percentil_medio_punteria": 61.72,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Tadas Sedekerskis",
+         "equipo": "BAS",
+         "jornadas": 10,
+         "pct_jornadas_por_encima": 30.0,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 56.86,
+         "percentil_medio_punteria": 57.75,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "David Dejulius",
+         "equipo": "BES",
+         "jornadas": 14,
+         "pct_jornadas_por_encima": 28.57,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 65.27,
+         "percentil_medio_punteria": 49.96,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Yam Madar",
+         "equipo": "TEL",
+         "jornadas": 18,
+         "pct_jornadas_por_encima": 27.78,
+         "pct_jornadas_por_debajo": 5.56,
+         "percentil_medio_puntos": 68.53,
+         "percentil_medio_punteria": 59.38,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Tyson Carter",
+         "equipo": "RED",
+         "jornadas": 18,
+         "pct_jornadas_por_encima": 27.78,
+         "pct_jornadas_por_debajo": 5.56,
+         "percentil_medio_puntos": 67.74,
+         "percentil_medio_punteria": 55.66,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Bonzie Colson",
+         "equipo": "TEL",
+         "jornadas": 18,
+         "pct_jornadas_por_encima": 27.78,
+         "pct_jornadas_por_debajo": 5.56,
+         "percentil_medio_puntos": 63.58,
+         "percentil_medio_punteria": 54.67,
+         "ultima_jornada": 18
+        },
+        {
+         "jugador": "Collin Malcolm",
+         "equipo": "IST",
+         "jornadas": 16,
+         "pct_jornadas_por_encima": 25.0,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 63.98,
+         "percentil_medio_punteria": 55.63,
+         "ultima_jornada": 16
+        },
+        {
+         "jugador": "Konstantinos Mitoglou",
+         "equipo": "PAN",
+         "jornadas": 12,
+         "pct_jornadas_por_encima": 25.0,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 64.28,
+         "percentil_medio_punteria": 54.65,
+         "ultima_jornada": 13
+        },
+        {
+         "jugador": "Johannes Voigtmann",
+         "equipo": "MUN",
+         "jornadas": 16,
+         "pct_jornadas_por_encima": 25.0,
+         "pct_jornadas_por_debajo": 0.0,
+         "percentil_medio_puntos": 53.18,
+         "percentil_medio_punteria": 54.5,
+         "ultima_jornada": 18
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "autocreador": {
+   "es": {
+    "text": "El perfil que buscas es el rol **Exterior autocreador**: los que se fabrican su tiro, con pocas canastas asistidas. En la 2025-26, el que más le saca es **Elijah Bryant (HTA)**, con +12,1 puntos de más por cada 100 tiros (mejor que el 99 % de la liga), y eso con tiros más difíciles que el 91 %. Le siguen **Nando De Colo (ASV/ULK)**, con +10,3, y **Glynn Watson (ASV)**, con +9,8. Si quieres a alguien con mucho volumen, **Kendrick Nunn (PAN)** y **Tyler Dorsey (OLY)** pasan de 500 tiros y aun así están en +7,8 y +7,2.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "rol": "Exterior autocreador",
+       "orden": "mas_de_lo_esperado",
+       "max_resultados": 10
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "todos",
+       "rol": "Exterior autocreador",
+       "jugadores_que_cumplen": 55,
+       "filas": [
+        {
+         "jugador": "Elijah Bryant",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros": 393,
+         "puntos_de_mas_100_tiros": 12.07,
+         "mejor_que_el_pct": 99.49,
+         "calidad_de_sus_tiros": 1.0,
+         "calidad_mejor_que_el_pct": 8.67
+        },
+        {
+         "jugador": "Nando De Colo",
+         "equipo": "ASV/ULK",
+         "rol": "Exterior autocreador",
+         "tiros": 195,
+         "puntos_de_mas_100_tiros": 10.3,
+         "mejor_que_el_pct": 96.94,
+         "calidad_de_sus_tiros": 1.08,
+         "calidad_mejor_que_el_pct": 42.86
+        },
+        {
+         "jugador": "Glynn Watson",
+         "equipo": "ASV",
+         "rol": "Exterior autocreador",
+         "tiros": 329,
+         "puntos_de_mas_100_tiros": 9.83,
+         "mejor_que_el_pct": 96.43,
+         "calidad_de_sus_tiros": 0.94,
+         "calidad_mejor_que_el_pct": 1.53
+        },
+        {
+         "jugador": "Neno Dimitrijevic",
+         "equipo": "MUN",
+         "rol": "Exterior autocreador",
+         "tiros": 115,
+         "puntos_de_mas_100_tiros": 9.31,
+         "mejor_que_el_pct": 95.41,
+         "calidad_de_sus_tiros": 0.91,
+         "calidad_mejor_que_el_pct": 0.0
+        },
+        {
+         "jugador": "Chris Jones",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros": 318,
+         "puntos_de_mas_100_tiros": 8.38,
+         "mejor_que_el_pct": 93.37,
+         "calidad_de_sus_tiros": 0.99,
+         "calidad_mejor_que_el_pct": 5.1
+        },
+        {
+         "jugador": "Kevin Punter",
+         "equipo": "BAR",
+         "rol": "Exterior autocreador",
+         "tiros": 425,
+         "puntos_de_mas_100_tiros": 7.9,
+         "mejor_que_el_pct": 91.84,
+         "calidad_de_sus_tiros": 0.98,
+         "calidad_mejor_que_el_pct": 3.57
+        },
+        {
+         "jugador": "Kendrick Nunn",
+         "equipo": "PAN",
+         "rol": "Exterior autocreador",
+         "tiros": 508,
+         "puntos_de_mas_100_tiros": 7.8,
+         "mejor_que_el_pct": 90.82,
+         "calidad_de_sus_tiros": 1.05,
+         "calidad_mejor_que_el_pct": 30.61
+        },
+        {
+         "jugador": "Tyler Dorsey",
+         "equipo": "OLY",
+         "rol": "Exterior autocreador",
+         "tiros": 502,
+         "puntos_de_mas_100_tiros": 7.2,
+         "mejor_que_el_pct": 88.27,
+         "calidad_de_sus_tiros": 1.02,
+         "calidad_mejor_que_el_pct": 14.8
+        },
+        {
+         "jugador": "Mckinley Wright Iv",
+         "equipo": "DUB",
+         "rol": "Exterior autocreador",
+         "tiros": 333,
+         "puntos_de_mas_100_tiros": 6.71,
+         "mejor_que_el_pct": 86.22,
+         "calidad_de_sus_tiros": 1.02,
+         "calidad_mejor_que_el_pct": 15.31
+        },
+        {
+         "jugador": "Dario Brizuela",
+         "equipo": "BAR",
+         "rol": "Exterior autocreador",
+         "tiros": 290,
+         "puntos_de_mas_100_tiros": 5.44,
+         "mejor_que_el_pct": 84.69,
+         "calidad_de_sus_tiros": 1.01,
+         "calidad_mejor_que_el_pct": 11.73
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "The profile you're after is the **Self-creator** role: players who make their own shot, with few assisted baskets. In 2025-26 the most productive is **Elijah Bryant (HTA)**, +12.1 extra points per 100 shots (better than 99% of the league), and with shots harder than 91% of the league. Next are **Nando De Colo (ASV/ULK)**, +10.3, and **Glynn Watson (ASV)**, +9.8. If you want volume, **Kendrick Nunn (PAN)** and **Tyler Dorsey (OLY)** take more than 500 shots and still sit at +7.8 and +7.2.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "rol": "Exterior autocreador",
+       "orden": "mas_de_lo_esperado",
+       "max_resultados": 10
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "todos",
+       "rol": "Exterior autocreador",
+       "jugadores_que_cumplen": 55,
+       "filas": [
+        {
+         "jugador": "Elijah Bryant",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros": 393,
+         "puntos_de_mas_100_tiros": 12.07,
+         "mejor_que_el_pct": 99.49,
+         "calidad_de_sus_tiros": 1.0,
+         "calidad_mejor_que_el_pct": 8.67
+        },
+        {
+         "jugador": "Nando De Colo",
+         "equipo": "ASV/ULK",
+         "rol": "Exterior autocreador",
+         "tiros": 195,
+         "puntos_de_mas_100_tiros": 10.3,
+         "mejor_que_el_pct": 96.94,
+         "calidad_de_sus_tiros": 1.08,
+         "calidad_mejor_que_el_pct": 42.86
+        },
+        {
+         "jugador": "Glynn Watson",
+         "equipo": "ASV",
+         "rol": "Exterior autocreador",
+         "tiros": 329,
+         "puntos_de_mas_100_tiros": 9.83,
+         "mejor_que_el_pct": 96.43,
+         "calidad_de_sus_tiros": 0.94,
+         "calidad_mejor_que_el_pct": 1.53
+        },
+        {
+         "jugador": "Neno Dimitrijevic",
+         "equipo": "MUN",
+         "rol": "Exterior autocreador",
+         "tiros": 115,
+         "puntos_de_mas_100_tiros": 9.31,
+         "mejor_que_el_pct": 95.41,
+         "calidad_de_sus_tiros": 0.91,
+         "calidad_mejor_que_el_pct": 0.0
+        },
+        {
+         "jugador": "Chris Jones",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros": 318,
+         "puntos_de_mas_100_tiros": 8.38,
+         "mejor_que_el_pct": 93.37,
+         "calidad_de_sus_tiros": 0.99,
+         "calidad_mejor_que_el_pct": 5.1
+        },
+        {
+         "jugador": "Kevin Punter",
+         "equipo": "BAR",
+         "rol": "Exterior autocreador",
+         "tiros": 425,
+         "puntos_de_mas_100_tiros": 7.9,
+         "mejor_que_el_pct": 91.84,
+         "calidad_de_sus_tiros": 0.98,
+         "calidad_mejor_que_el_pct": 3.57
+        },
+        {
+         "jugador": "Kendrick Nunn",
+         "equipo": "PAN",
+         "rol": "Exterior autocreador",
+         "tiros": 508,
+         "puntos_de_mas_100_tiros": 7.8,
+         "mejor_que_el_pct": 90.82,
+         "calidad_de_sus_tiros": 1.05,
+         "calidad_mejor_que_el_pct": 30.61
+        },
+        {
+         "jugador": "Tyler Dorsey",
+         "equipo": "OLY",
+         "rol": "Exterior autocreador",
+         "tiros": 502,
+         "puntos_de_mas_100_tiros": 7.2,
+         "mejor_que_el_pct": 88.27,
+         "calidad_de_sus_tiros": 1.02,
+         "calidad_mejor_que_el_pct": 14.8
+        },
+        {
+         "jugador": "Mckinley Wright Iv",
+         "equipo": "DUB",
+         "rol": "Exterior autocreador",
+         "tiros": 333,
+         "puntos_de_mas_100_tiros": 6.71,
+         "mejor_que_el_pct": 86.22,
+         "calidad_de_sus_tiros": 1.02,
+         "calidad_mejor_que_el_pct": 15.31
+        },
+        {
+         "jugador": "Dario Brizuela",
+         "equipo": "BAR",
+         "rol": "Exterior autocreador",
+         "tiros": 290,
+         "puntos_de_mas_100_tiros": 5.44,
+         "mejor_que_el_pct": 84.69,
+         "calidad_de_sus_tiros": 1.01,
+         "calidad_mejor_que_el_pct": 11.73
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  },
+  "media": {
+   "es": {
+    "text": "En la 2025-26, los dos mejores en media distancia son **Tyler Dorsey (OLY)** y **Elijah Bryant (HTA)**. Dorsey tiene más volumen: 44 de 82, cuando lo normal serían unos 32 (+13,5 por cada 100 tiros, ajustado por la muestra). Bryant metió 33 de 60 frente a unos 23 (+12,7). La diferencia está en el resto de su juego: Bryant es de los mejores de la liga en el conjunto de sus tiros (mejor que el 99 %) y Dorsey, muy bueno pero un escalón por debajo (mejor que el 88 %). Para la media distancia, Dorsey; como anotador completo, Bryant.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "zona": "media",
+       "orden": "mas_de_lo_esperado",
+       "min_tiros_zona": 40,
+       "max_resultados": 6
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "media",
+       "rol": null,
+       "jugadores_que_cumplen": 33,
+       "filas": [
+        {
+         "jugador": "Tyler Dorsey",
+         "equipo": "OLY",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 82,
+         "metidos_zona": 44,
+         "lo_normal_zona": 31.75,
+         "puntos_de_mas_100_tiros_zona_ajustado": 13.51,
+         "puntos_de_mas_100_tiros_zona": 29.88,
+         "peso_zona_pct": 16.33,
+         "tiros": 502,
+         "puntos_de_mas_100_tiros": 7.2,
+         "mejor_que_el_pct": 88.27
+        },
+        {
+         "jugador": "Elijah Bryant",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 60,
+         "metidos_zona": 33,
+         "lo_normal_zona": 22.95,
+         "puntos_de_mas_100_tiros_zona_ajustado": 12.67,
+         "puntos_de_mas_100_tiros_zona": 33.51,
+         "peso_zona_pct": 15.27,
+         "tiros": 393,
+         "puntos_de_mas_100_tiros": 12.07,
+         "mejor_que_el_pct": 99.49
+        },
+        {
+         "jugador": "Mckinley Wright Iv",
+         "equipo": "DUB",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 45,
+         "metidos_zona": 26,
+         "lo_normal_zona": 17.28,
+         "puntos_de_mas_100_tiros_zona_ajustado": 12.11,
+         "puntos_de_mas_100_tiros_zona": 38.75,
+         "peso_zona_pct": 13.51,
+         "tiros": 333,
+         "puntos_de_mas_100_tiros": 6.71,
+         "mejor_que_el_pct": 86.22
+        },
+        {
+         "jugador": "Antonio Blakeney",
+         "equipo": "HTA",
+         "rol": "Especialista del triple",
+         "tiros_zona": 94,
+         "metidos_zona": 48,
+         "lo_normal_zona": 36.83,
+         "puntos_de_mas_100_tiros_zona_ajustado": 11.51,
+         "puntos_de_mas_100_tiros_zona": 23.76,
+         "peso_zona_pct": 23.74,
+         "tiros": 396,
+         "puntos_de_mas_100_tiros": 10.5,
+         "mejor_que_el_pct": 97.45
+        },
+        {
+         "jugador": "Jerian Grant",
+         "equipo": "PAN",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 55,
+         "metidos_zona": 29,
+         "lo_normal_zona": 20.52,
+         "puntos_de_mas_100_tiros_zona_ajustado": 11.06,
+         "puntos_de_mas_100_tiros_zona": 30.82,
+         "peso_zona_pct": 23.11,
+         "tiros": 238,
+         "puntos_de_mas_100_tiros": 3.52,
+         "mejor_que_el_pct": 74.49
+        },
+        {
+         "jugador": "Kendrick Nunn",
+         "equipo": "PAN",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 59,
+         "metidos_zona": 32,
+         "lo_normal_zona": 23.43,
+         "puntos_de_mas_100_tiros_zona_ajustado": 10.75,
+         "puntos_de_mas_100_tiros_zona": 29.04,
+         "peso_zona_pct": 11.61,
+         "tiros": 508,
+         "puntos_de_mas_100_tiros": 7.8,
+         "mejor_que_el_pct": 90.82
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "en": {
+    "text": "In 2025-26, the two best mid-range scorers are **Tyler Dorsey (OLY)** and **Elijah Bryant (HTA)**. Dorsey has more volume: 44 of 82, when about 32 would be normal (+13.5 per 100 shots, adjusted for sample size). Bryant made 33 of 60 against about 23 (+12.7). The difference is the rest of their game: Bryant is among the league's best on all his shots (better than 99%), Dorsey very good but a step below (better than 88%). For mid-range alone, Dorsey; as an all-round scorer, Bryant.",
+    "calls": [
+     [
+      "buscar_jugadores",
+      {
+       "temporada": 2025,
+       "zona": "media",
+       "orden": "mas_de_lo_esperado",
+       "min_tiros_zona": 40,
+       "max_resultados": 6
+      },
+      {
+       "temporada": "2025-26",
+       "zona": "media",
+       "rol": null,
+       "jugadores_que_cumplen": 33,
+       "filas": [
+        {
+         "jugador": "Tyler Dorsey",
+         "equipo": "OLY",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 82,
+         "metidos_zona": 44,
+         "lo_normal_zona": 31.75,
+         "puntos_de_mas_100_tiros_zona_ajustado": 13.51,
+         "puntos_de_mas_100_tiros_zona": 29.88,
+         "peso_zona_pct": 16.33,
+         "tiros": 502,
+         "puntos_de_mas_100_tiros": 7.2,
+         "mejor_que_el_pct": 88.27
+        },
+        {
+         "jugador": "Elijah Bryant",
+         "equipo": "HTA",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 60,
+         "metidos_zona": 33,
+         "lo_normal_zona": 22.95,
+         "puntos_de_mas_100_tiros_zona_ajustado": 12.67,
+         "puntos_de_mas_100_tiros_zona": 33.51,
+         "peso_zona_pct": 15.27,
+         "tiros": 393,
+         "puntos_de_mas_100_tiros": 12.07,
+         "mejor_que_el_pct": 99.49
+        },
+        {
+         "jugador": "Mckinley Wright Iv",
+         "equipo": "DUB",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 45,
+         "metidos_zona": 26,
+         "lo_normal_zona": 17.28,
+         "puntos_de_mas_100_tiros_zona_ajustado": 12.11,
+         "puntos_de_mas_100_tiros_zona": 38.75,
+         "peso_zona_pct": 13.51,
+         "tiros": 333,
+         "puntos_de_mas_100_tiros": 6.71,
+         "mejor_que_el_pct": 86.22
+        },
+        {
+         "jugador": "Antonio Blakeney",
+         "equipo": "HTA",
+         "rol": "Especialista del triple",
+         "tiros_zona": 94,
+         "metidos_zona": 48,
+         "lo_normal_zona": 36.83,
+         "puntos_de_mas_100_tiros_zona_ajustado": 11.51,
+         "puntos_de_mas_100_tiros_zona": 23.76,
+         "peso_zona_pct": 23.74,
+         "tiros": 396,
+         "puntos_de_mas_100_tiros": 10.5,
+         "mejor_que_el_pct": 97.45
+        },
+        {
+         "jugador": "Jerian Grant",
+         "equipo": "PAN",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 55,
+         "metidos_zona": 29,
+         "lo_normal_zona": 20.52,
+         "puntos_de_mas_100_tiros_zona_ajustado": 11.06,
+         "puntos_de_mas_100_tiros_zona": 30.82,
+         "peso_zona_pct": 23.11,
+         "tiros": 238,
+         "puntos_de_mas_100_tiros": 3.52,
+         "mejor_que_el_pct": 74.49
+        },
+        {
+         "jugador": "Kendrick Nunn",
+         "equipo": "PAN",
+         "rol": "Exterior autocreador",
+         "tiros_zona": 59,
+         "metidos_zona": 32,
+         "lo_normal_zona": 23.43,
+         "puntos_de_mas_100_tiros_zona_ajustado": 10.75,
+         "puntos_de_mas_100_tiros_zona": 29.04,
+         "peso_zona_pct": 11.61,
+         "tiros": 508,
+         "puntos_de_mas_100_tiros": 7.8,
+         "mejor_que_el_pct": 90.82
+        }
+       ]
+      }
+     ]
+    ],
+    "fecha": "2026-12-21",
+    "input_tokens": 0,
+    "output_tokens": 0
+   }
+  }
+ }
+}
