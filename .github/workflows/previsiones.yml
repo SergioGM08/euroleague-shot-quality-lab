@@ -1,5 +1,5 @@
 # Tarea diaria de las previsiones (D23): descarga partidos nuevos, congela la jornada siguiente
-# si empieza en menos de 36 h y evalúa. Corre en GitHub, sin el PC de Sergio y sin tokens de Claude.
+# si empieza en menos de 36 h, evalúa y refresca los datos de la app (D27). Corre en GitHub, sin el PC de Sergio y sin tokens de Claude.
 name: Previsiones diarias
 
 on:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,12 +28,18 @@ jobs:
       - run: pip install -r requirements-previsiones.txt
       - name: Actualizar, congelar y evaluar
         run: python scripts/daily_update.py
+      # D27: paso aparte y que puede fallar sin parar el resto, para que nunca impida subir una previsión congelada
+      - name: Refrescar los datos de la app
+        continue-on-error: true
+        run: |
+          pip install pymc arviz
+          python scripts/refresh_app_data.py
       - name: Subir cambios
         if: always()
         run: |
           git config user.name "previsiones-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data forecasts
+          git add data forecasts reports/players reports/roles app/data
           if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
           resumen=$(python -c "import json;d=json.load(open('forecasts/ultima_ejecucion.json'));print('congelada '+d['congelada'] if 'congelada' in d else 'jornada '+str(d.get('ultima_jornada_con_datos')))")
           git commit -m "Actualización diaria $(date -u +%F): $resumen"

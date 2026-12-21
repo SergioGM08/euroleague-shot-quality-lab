@@ -1,0 +1,9 @@
+# Dependencias SOLO de la app, para Streamlit Community Cloud (busca este fichero junto a app/app.py
+# antes que el de la raíz). El análisis completo (PyMC, LightGBM...) usa requirements.txt de la raíz.
+streamlit>=1.40
+plotly
+pandas
+pyarrow
+numpy
+scipy
+anthropic>=2.23

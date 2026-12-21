@@ -26,7 +26,7 @@ no dice quién lo hace mejor. El xP separa las dos cosas: un triple de esquina e
 el 45 % de las veces y vale 0,45 × 3 = **1,35 puntos**; un tiro de 4,5 m vale
 **0,77**.
 
-**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Asistente de scouting con LLM terminado (D25): pestaña con 10 preguntas de ejemplo con la respuesta guardada y preguntas libres con la clave del visitante. Lanzamiento: repositorio público con aviso de datos y licencia MIT para el código (D26). Siguiente: app en Streamlit Community Cloud y post de LinkedIn.
+**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Asistente de scouting con LLM terminado (D25): pestaña con 10 preguntas de ejemplo con la respuesta guardada y preguntas libres con la clave del visitante. Lanzamiento: aviso de datos y licencia MIT para el código (D26), y datos de la app al día cada jornada (D27). Siguiente: app en Streamlit Community Cloud y post de LinkedIn.
 
 ---
 
@@ -124,6 +124,7 @@ pero no de estadística: cada gráfico tiene una pregunta por título y una lín
 | **Ficha de jugador** | Su rol, sus percentiles frente a su rol, su evolución por temporada y su mapa |
 | **Roles** | En qué consiste cada uno de los 5 roles y quién juega así |
 | **Previsiones** | El rango normal de puntos de cada jugador antes de la jornada, cómo le fue después frente a su partido típico (puntos y puntería) y si el modelo es fiable |
+| **Asistente** | Preguntas en lenguaje normal ("un tirador de esquina que meta más de lo esperado"): Claude elige la búsqueda, Python la hace y la tabla consultada se ve debajo. 10 ejemplos gratis; preguntas libres con tu propia clave de Anthropic |
 
 ![Mapa de tiros](reports/figures/app_v2_mapa.png)
 ![Ranking](reports/figures/app_v2_ranking.png)
@@ -152,8 +153,8 @@ API Euroliga ─► tiros + play-by-play ─► contexto ─► xP (GAM) ─► 
 6. **App** (`app/`): Streamlit y Plotly; `core.py` tiene la lógica sin Streamlit, para los tests.
 7. **Previsiones** (`src/elsq/forecast.py`, `scripts/forecast.py`,
    `scripts/daily_update.py`): un workflow de GitHub Actions descarga cada día los partidos
-   nuevos, congela la jornada siguiente cuando falta poco para que empiece y evalúa
-   las anteriores.
+   nuevos, congela la jornada siguiente cuando falta poco para que empiece, evalúa
+   las anteriores y refresca los datos de la app (`scripts/refresh_app_data.py`).
 
 ### Puesta en marcha (Windows)
 
@@ -206,7 +207,7 @@ skills/            # skill de Claude Code para documentar cada paso
 
 ### Documentación
 
-- [docs/metodologia.md](docs/metodologia.md): datos, fórmulas, resultados y registro de decisiones (D1-D26).
+- [docs/metodologia.md](docs/metodologia.md): datos, fórmulas, resultados y registro de decisiones (D1-D27).
 - [docs/explicado.md](docs/explicado.md): cada paso en sencillo (qué, por qué, qué esperábamos, qué salió y un ejemplo).
 - [docs/cierres/](docs/cierres/): el detalle de cada fase, con lo probado y descartado.
 
@@ -349,6 +350,7 @@ green is better than usual and red, worse.
 | **Player profile** | Their role, their percentiles against their role, their evolution by season and their map |
 | **Roles** | What each of the 5 roles means and who plays that way |
 | **Forecasts** | Each player's normal points range before the round, how it went afterwards against their typical game (points and shooting) and whether the model can be trusted |
+| **Assistant** | Questions in plain language ("a corner shooter who scores more than expected"): Claude picks the search, Python runs it and the table it used is shown below. 10 free examples; free questions with your own Anthropic key |
 
 ---
 
@@ -364,7 +366,8 @@ green is better than usual and red, worse.
 6. **App** (`app/`): Streamlit and Plotly; `core.py` holds the logic without Streamlit, for testing.
 7. **Forecasts** (`src/elsq/forecast.py`, `scripts/forecast.py`,
    `scripts/daily_update.py`): a GitHub Actions workflow downloads new games every day,
-   freezes the next round shortly before it starts and evaluates the previous ones.
+   freezes the next round shortly before it starts, evaluates the previous ones and
+   refreshes the app data (`scripts/refresh_app_data.py`).
 
 ### Setup and running it
 

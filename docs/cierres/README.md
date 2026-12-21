@@ -21,3 +21,4 @@ Todo lo demás vive en estos cierres.
 | [05-app.md](05-app.md) | App bilingüe v1 | 20 dic 2026 |
 | [06-previsiones.md](06-previsiones.md) | Previsiones por jornada y textos de la app | 21 dic 2026 |
 | [07-asistente.md](07-asistente.md) | Asistente de scouting con LLM | 21 dic 2026 |
+| [08-lanzamiento.md](08-lanzamiento.md) | Lanzamiento: repo público, refresco de la app, despliegue y post | 21 dic 2026 (provisional) |

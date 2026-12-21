@@ -239,3 +239,26 @@ def calibration() -> pd.DataFrame:
         n=("dentro", "size"), dentro=("dentro", "mean"), ref_dentro=("ref_dentro", "mean"),
         encima=("pts_real", lambda x: (x > ev.loc[x.index, "hi"]).mean()),
         debajo=("pts_real", lambda x: (x < ev.loc[x.index, "lo"]).mean()))
+
+
+# ---------- datos que cambian con la tarea diaria (D27) ----------
+_SEEN: list = [None]
+
+
+def data_version() -> float:
+    """Última modificación de los datos que lee la app. La tarea diaria los cambia en el repositorio, y
+    en Streamlit Community Cloud un push actualiza los ficheros sin reiniciar el proceso."""
+    files = [*DATA.glob("*"), *FORECASTS.rglob("*")]
+    return max((f.stat().st_mtime for f in files if f.is_file()), default=0.0)
+
+
+def refresh_if_changed(*extra_caches) -> bool:
+    """Vacía las cachés si los datos han cambiado desde la última vez. Devuelve True si las vació."""
+    v, changed = data_version(), False
+    if _SEEN[0] is not None and v != _SEEN[0]:
+        for fn in (load_shots, load_players, load_teams, load_roles, _player_table,
+                   load_manifest, load_forecasts, load_evaluation, *extra_caches):
+            fn.cache_clear()
+        changed = True
+    _SEEN[0] = v
+    return changed

@@ -345,7 +345,22 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 
 **Ejemplo.** Si mañana la Euroliga pidiera retirar los datos, se borrarían `data/` y `app/data/` del repositorio y de su historial, y la app pasaría a leer sus datos de un sitio privado. El código y la metodología seguirían públicos.
 
-## 15. Estado y siguientes pasos
+## 15. Los datos de la app, al día cada jornada
+
+**Qué hicimos.** Cada mañana, después de descargar los partidos nuevos y congelar la previsión, la tarea automática actualiza también lo que enseña la app de la temporada en curso: los tiros, el ranking, las fichas y los roles. Antes solo se actualizaban las previsiones.
+
+**Por qué así (frente a qué alternativa).**
+- **Los roles se calculan con el modelo ya ajustado, sin reajustarlo.** El modelo de roles aprendió de unas 1.700 temporadas de jugadores. Si se reajustara cada día, cada jornada nueva movería un poco los roles de jugadores de hace diez años. Con el modelo fijo, a cada jugador de este año se le pregunta "¿a qué rol te pareces más?" con los mismos 5 roles de siempre.
+- **El ranking usa el mismo cálculo bayesiano (PyMC) que el resto de temporadas,** no una aproximación. Tarda poco más de un minuto.
+- **La app se entera sola.** Cuando llegan ficheros nuevos, vuelve a leerlos sin tener que reiniciarla.
+
+**Qué esperábamos.** Que los roles de este año cambiaran poco al añadir 6 partidos.
+
+**Qué salió.** Se pasó de 174 a 180 partidos. Hay 93 jugadores de este año con rol (antes 89), y de los 89 que ya lo tenían, el 96,6 % sigue en el mismo. Las temporadas anteriores no cambian ni una cifra.
+
+**Ejemplo.** Rokas Jokubaitis (MUN) no tenía rol porque no llegaba a 100 tiros. Con los partidos nuevos llega justo a 100, y la app ya lo pone como exterior autocreador, con una probabilidad del 99 %. De los 3 que cambian de rol, los 3 eran casos frontera (probabilidad entre 0,47 y 0,68), como Dario Saric.
+
+## 16. Estado y siguientes pasos
 
 | Fase | Estado |
 | --- | --- |
@@ -357,5 +372,6 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 | Previsiones por jornada (D23, D24): motor, jornadas 1-18, congelado diario y pestaña de la app | Hecha |
 | Asistente de scouting con LLM (D25) | Hecha |
 | Lanzamiento: repositorio público con aviso de datos (D26) | Hecho |
-| Lanzamiento: app en Streamlit Community Cloud y post de LinkedIn | En preparación |
+| Datos de la app al día cada jornada (D27) | Hecho |
+| Lanzamiento: app en Streamlit Community Cloud y post de LinkedIn | Preparados, a falta de publicar |
 | Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |

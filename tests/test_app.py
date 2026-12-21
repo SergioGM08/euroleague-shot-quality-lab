@@ -28,7 +28,10 @@ def test_nombres_de_roles_coinciden_con_d16():
 
 def test_datos_app():
     sh, pl = core.load_shots(), core.load_players()
-    assert len(sh) == 430_263
+    # temporadas cerradas: fijas; la 2026-27 crece con la tarea diaria (D27) y debe coincidir con shots_xp
+    assert (sh.Season < core.FC_SEASON).sum() == 407_345
+    xp = pd.read_parquet(core.APP.parent / "data" / "processed" / "shots_xp.parquet", columns=["Season", "Gamecode"])
+    assert set(sh.loc[sh.Season == core.FC_SEASON, "Gamecode"]) == set(xp.loc[xp.Season == core.FC_SEASON, "Gamecode"])
     assert not pl.duplicated(["Season", "ID_PLAYER"]).any()
     assert pl.loc[pl.rol.notna(), "tiros"].min() >= core.MIN_ROLE_SHOTS
     # p_xp de la app ya está ajustada a su temporada (D11): suma de probabilidades = canastas
@@ -150,3 +153,21 @@ def test_pestana_previsiones_no_rompe():
             assert not at.exception, (lang, v)
         at.selectbox(key="fc_round").set_value(int(core.forecast_rounds().Round.iloc[-1])).run()
         assert not at.exception
+
+
+def test_cache_se_refresca_con_datos_nuevos(tmp_path, monkeypatch):
+    """D27: si cambian los ficheros de datos (push de la tarea diaria), la app vacía sus cachés."""
+    import os
+    core.refresh_if_changed()
+    core.load_teams()
+    assert core.load_teams.cache_info().currsize == 1
+    assert core.refresh_if_changed() is False
+    f = core.DATA / "teams.parquet"
+    st = f.stat()
+    try:
+        os.utime(f, (st.st_atime, st.st_mtime + 10))
+        assert core.refresh_if_changed() is True
+        assert core.load_teams.cache_info().currsize == 0
+    finally:
+        os.utime(f, (st.st_atime, st.st_mtime))
+        core.refresh_if_changed()
