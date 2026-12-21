@@ -1,6 +1,6 @@
 # Cierre 08: lanzamiento (preparación)
 
-Hilo "Preparar el lanzamiento público", 21 dic 2026. Cierre **provisional**: lo que se podía hacer sin Sergio está hecho; quedan tres pasos suyos (ver *Pendiente*).
+Hilo "Preparar el lanzamiento público", 21 dic 2026. Repositorio público y app publicada el 21 dic 2026 (https://euroleague-shot-quality-lab.streamlit.app). Solo queda el post de LinkedIn.
 
 ## Resultado
 
@@ -50,8 +50,8 @@ Los cierres 06 y 07 y la memoria decían que Streamlit Community Cloud necesita 
 
 ## Pendiente
 
-1. **Sergio:** GitHub → Settings → General → *Danger Zone* → *Change visibility* → Public (1 minuto).
-2. **Sergio:** publicar la app siguiendo `docs/despliegue_streamlit.md` (10-15 minutos) y pasar la URL.
-3. Con la URL: ponerla en el README (ES/EN) y en el primer comentario del post; quitar "private until its public release" del README del perfil (SergioGM08/SergioGM08) cuando Sergio lo confirme.
+1. Hecho: repositorio público (Sergio, 21 dic, 10:43 Madrid). Sergio preguntó si alguien le podía "robar" la autoría; se le explicó que los commits la prueban y que la MIT obliga a citarle, y mantuvo la MIT.
+2. Hecho: app publicada por Sergio (21 dic, 12:22 Madrid), comprobada por él (ES/EN, ficha, Previsiones con la J19 y ejemplo del Asistente). URL en el README y en el post.
+3. Quitar "private until its public release" del README del perfil (SergioGM08/SergioGM08) cuando Sergio lo confirme.
 4. Visto bueno de Sergio a D27 y al borrador del post (gancho, cierre y línea de empleo).
-5. Comprobar en la ejecución diaria del 21 dic (10:17 UTC) que el workflow instala PyMC y sube `app/data`.
+5. Hecho: el programado de las 10:17 UTC se retrasó y se lanzó a mano (run 50786822289, 11:06 UTC). Congeló la J19 (29,9 h antes del primer partido) y el paso D27 terminó bien (sin partidos nuevos).
