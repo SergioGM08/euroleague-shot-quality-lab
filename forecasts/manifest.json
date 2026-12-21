@@ -124,5 +124,12 @@
   "sha256": "9efc4620dc2a277e8b3089f90637776a0b3fb81234f6261035edd799d703ce4a",
   "jugadores": 281,
   "primer_partido_utc": null
+ },
+ "E2026_R19": {
+  "tipo": "congelada",
+  "creada_utc": "2026-12-21T11:06:52+00:00",
+  "sha256": "6e5442b68d2dc579c097c07a751ee3c66ed968f97b50bf2a35be3f5e5366d2e2",
+  "jugadores": 283,
+  "primer_partido_utc": "2026-12-22T17:00:00Z"
  }
 }
