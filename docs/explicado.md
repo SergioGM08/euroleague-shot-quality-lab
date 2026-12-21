@@ -373,5 +373,6 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 | Asistente de scouting con LLM (D25) | Hecha |
 | Lanzamiento: repositorio público con aviso de datos (D26) | Hecho |
 | Datos de la app al día cada jornada (D27) | Hecho |
-| Lanzamiento: app en Streamlit Community Cloud y post de LinkedIn | Preparados, a falta de publicar |
+| Lanzamiento: repositorio público y app en Streamlit Community Cloud | Hecho (21 dic 2026) |
+| Post de LinkedIn | Borrador, a falta de publicar |
 | Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |

@@ -8,6 +8,8 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-app%20ES%2FEN-FF4B4B?logo=streamlit&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
 
+[![Abrir la app / Open the app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://euroleague-shot-quality-lab.streamlit.app/?lang=es) **[App en línea (ES)](https://euroleague-shot-quality-lab.streamlit.app/?lang=es) · [Live app (EN)](https://euroleague-shot-quality-lab.streamlit.app/?lang=en)**
+
 ![Ficha de jugador en la app](reports/figures/app_v2_ficha.png)
 
 ---
@@ -26,7 +28,7 @@ no dice quién lo hace mejor. El xP separa las dos cosas: un triple de esquina e
 el 45 % de las veces y vale 0,45 × 3 = **1,35 puntos**; un tiro de 4,5 m vale
 **0,77**.
 
-**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Asistente de scouting con LLM terminado (D25): pestaña con 10 preguntas de ejemplo con la respuesta guardada y preguntas libres con la clave del visitante. Lanzamiento: aviso de datos y licencia MIT para el código (D26), y datos de la app al día cada jornada (D27). Siguiente: app en Streamlit Community Cloud y post de LinkedIn.
+**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Asistente de scouting con LLM terminado (D25): pestaña con 10 preguntas de ejemplo con la respuesta guardada y preguntas libres con la clave del visitante. Lanzamiento: aviso de datos y licencia MIT para el código (D26), y datos de la app al día cada jornada (D27). App publicada en Streamlit Community Cloud ([enlace](https://euroleague-shot-quality-lab.streamlit.app/?lang=es)). Siguiente: post de LinkedIn.
 
 ---
 
@@ -112,6 +114,8 @@ jornadas 1-18 se reconstruyeron usando solo los datos anteriores a cada una; des
 ---
 
 ### La app
+
+**Pruébala en [euroleague-shot-quality-lab.streamlit.app](https://euroleague-shot-quality-lab.streamlit.app/?lang=es)** (si lleva 12 horas sin visitas, tarda unos segundos en despertar).
 
 App en Streamlit, en español e inglés, pensada para alguien que sabe de baloncesto
 pero no de estadística: cada gráfico tiene una pregunta por título y una línea de
@@ -338,6 +342,8 @@ each one; from round 19 on, forecasts are genuinely frozen before the game.
 ---
 
 ### The app
+
+**Try it at [euroleague-shot-quality-lab.streamlit.app](https://euroleague-shot-quality-lab.streamlit.app/?lang=en)** (if nobody has visited it for 12 hours, it takes a few seconds to wake up).
 
 A Streamlit app in Spanish and English, designed for someone who knows basketball but
 not statistics: each chart has a question as its title and a "how to read it" line;

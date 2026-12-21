@@ -622,7 +622,7 @@ El modelo congelado se obtuvo reajustando exactamente como `roles_final.py` (k =
 
 **Caché de la app.** En Streamlit Community Cloud, un push actualiza los ficheros sin reiniciar el proceso, así que las cachés en memoria (`lru_cache`) servirían datos viejos. `core.refresh_if_changed()` compara en cada ejecución la última modificación de `app/data` y `forecasts/` y vacía las cachés si ha cambiado. Hay un test.
 
-**Despliegue.** `app/requirements.txt` con solo las dependencias de la app (Streamlit Cloud lo busca junto a `app/app.py` antes que en la raíz). La app ocupa unos 340 MB de memoria con todos los datos cargados, dentro del límite gratuito (2,7 GB). Pasos en `docs/despliegue_streamlit.md`.
+**Despliegue.** `app/requirements.txt` con solo las dependencias de la app (Streamlit Cloud lo busca junto a `app/app.py` antes que en la raíz). La app ocupa unos 340 MB de memoria con todos los datos cargados, dentro del límite gratuito (2,7 GB). Pasos en `docs/despliegue_streamlit.md`. Publicada por Sergio el 21 dic 2026: https://euroleague-shot-quality-lab.streamlit.app.
 
 ## 7. Registro de decisiones
 
