@@ -26,7 +26,7 @@ no dice quién lo hace mejor. El xP separa las dos cosas: un triple de esquina e
 el 45 % de las veces y vale 0,45 × 3 = **1,35 puntos**; un tiro de 4,5 m vale
 **0,77**.
 
-**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Asistente de scouting con LLM terminado (D25): pestaña con 10 preguntas de ejemplo con la respuesta guardada y preguntas libres con la clave del visitante. Siguiente: lanzamiento y post de LinkedIn.
+**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Asistente de scouting con LLM terminado (D25): pestaña con 10 preguntas de ejemplo con la respuesta guardada y preguntas libres con la clave del visitante. Lanzamiento: repositorio público con aviso de datos y licencia MIT para el código (D26). Siguiente: app en Streamlit Community Cloud y post de LinkedIn.
 
 ---
 
@@ -206,7 +206,7 @@ skills/            # skill de Claude Code para documentar cada paso
 
 ### Documentación
 
-- [docs/metodologia.md](docs/metodologia.md): datos, fórmulas, resultados y registro de decisiones (D1-D23).
+- [docs/metodologia.md](docs/metodologia.md): datos, fórmulas, resultados y registro de decisiones (D1-D26).
 - [docs/explicado.md](docs/explicado.md): cada paso en sencillo (qué, por qué, qué esperábamos, qué salió y un ejemplo).
 - [docs/cierres/](docs/cierres/): el detalle de cada fase, con lo probado y descartado.
 
@@ -222,12 +222,22 @@ skills/            # skill de Claude Code para documentar cada paso
 ### Datos
 
 API pública de la Euroliga (`live.euroleague.net`, `api-live.euroleague.net`), a
-través de [euroleague-api](https://pypi.org/project/euroleague-api/). Los datos
-pertenecen a la Euroliga y se incluyen solo para reproducir el análisis.
+través de [euroleague-api](https://pypi.org/project/euroleague-api/).
+
+> **Aviso sobre los datos.** Los datos de partidos, tiros y play-by-play pertenecen a
+> Euroleague Basketball. Este es un proyecto personal, sin ánimo de lucro y sin
+> relación con la Euroliga. Los datos se incluyen solo para que el análisis se pueda
+> reproducir, y **no** están cubiertos por la licencia del código (MIT, ver
+> [LICENSE](LICENSE)). Si eres titular de los datos y quieres que se retiren, abre un
+> *issue* y se quitarán. Para descargarlos tú mismo, usa `src/elsq/ingest_chunked.py`.
 
 ### Tecnologías
 
 Python 3.12+ · pandas · NumPy · SciPy · PyMC · ArviZ · scikit-learn · LightGBM · Streamlit · Plotly · pytest
+
+### Licencia
+
+Código bajo licencia MIT ([LICENSE](LICENSE)). Los datos no están incluidos en la licencia (ver *Datos*).
 
 ---
 
@@ -383,9 +393,19 @@ listed in the Spanish section (*Ejecución*). Tests: `python -m pytest tests`.
 ### Data
 
 Public EuroLeague API (`live.euroleague.net`, `api-live.euroleague.net`), through
-[euroleague-api](https://pypi.org/project/euroleague-api/). The data belong to the
-EuroLeague and are included only to reproduce the analysis.
+[euroleague-api](https://pypi.org/project/euroleague-api/).
+
+> **Data notice.** Game, shot and play-by-play data belong to Euroleague Basketball.
+> This is a personal, non-commercial project with no affiliation with the EuroLeague.
+> The data are included only so that the analysis can be reproduced, and they are
+> **not** covered by the code licence (MIT, see [LICENSE](LICENSE)). If you hold
+> rights to the data and want them removed, open an issue and they will be taken
+> down. To download them yourself, use `src/elsq/ingest_chunked.py`.
 
 ### Tech stack
 
 Python 3.12+ · pandas · NumPy · SciPy · PyMC · ArviZ · scikit-learn · LightGBM · Streamlit · Plotly · pytest
+
+### Licence
+
+Code under the MIT licence ([LICENSE](LICENSE)). The data are not covered by it (see *Data*).
