@@ -69,7 +69,7 @@ Al terminar cada fase independiente, o cada minifase con varios pasos:
 
 - Minifase de previsiones (D23, D24): cerrada (`docs/cierres/06-previsiones.md`). La tarea diaria sigue sola.
 - Asistente de scouting con LLM (D25): cerrado (`docs/cierres/07-asistente.md`).
-- Lanzamiento (D26, D27; `docs/cierres/08-lanzamiento.md`): repo con datos, aviso y licencia MIT. Repo público y app publicada por Sergio el 21 dic: https://euroleague-shot-quality-lab.streamlit.app. Falta el post (borrador en `/mnt/project-files/lanzamiento/post_linkedin.md`).
+- Lanzamiento (D26, D27; `docs/cierres/08-lanzamiento.md`): repo con datos, aviso y licencia MIT. Repo público y app publicada por Sergio el 21 dic: https://euroleague-shot-quality-lab.streamlit.app. Post de LinkedIn programado para el 12 ene 2027 a las 9:00 (texto y carrusel en `/mnt/project-files/lanzamiento/`).
 - Estudios aparte: 2019-20, bocina y "mano caliente".
 - Repositorio público: github.com/SergioGM08/euroleague-shot-quality-lab (rama main). El workflow diario sube ahí `data/` y `forecasts/`: haz `git pull` antes de trabajar. Es público desde el 21 dic.
 - Una previsión congelada no se toca nunca a mano.
