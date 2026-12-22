@@ -7,7 +7,7 @@ Hilo "Construir el asistente de scouting", 20 y 21 dic 2026.
 - Pestaña 7 de la app, **Asistente**, en ES y EN.
 - Preguntas en lenguaje normal: Claude Opus 5.5 las traduce a una de 6 búsquedas sobre los datos de la app. Python hace la búsqueda y el modelo redacta la respuesta solo con lo que devuelve. Debajo de cada respuesta se ve la tabla exacta que ha consultado.
 - **10 preguntas de ejemplo** con la respuesta guardada, que se ven gratis.
-- **Preguntas libres** con la clave de Anthropic del propio visitante. La clave solo vive en la sesión: no se guarda en disco ni en el repositorio.
+- **Preguntas libres** con la clave de Anthropic del propio visitante. La clave solo vive en la sesión: no se guarda en disco ni en el repositorio. *Precisión del 22 dic 2026:* esa sesión está en el servidor de Streamlit, que es quien llama a Anthropic. El texto de la pestaña que decía "solo vive en esta pestaña del navegador" se corrigió (metodología §6.5).
 - Sergio lo probó con su clave el 21 dic: "va de locos".
 
 ## Decisiones (D25; todas de Sergio, 20 y 21 dic)
