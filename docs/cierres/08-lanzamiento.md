@@ -1,6 +1,6 @@
 # Cierre 08: lanzamiento (preparación)
 
-Hilo "Preparar el lanzamiento público", 21 dic 2026. Repositorio público y app publicada el 21 dic 2026 (https://euroleague-shot-quality-lab.streamlit.app). Solo queda el post de LinkedIn.
+Hilo "Preparar el lanzamiento público", 21 dic 2026. Repositorio público y app publicada el 21 dic 2026 (https://euroleague-shot-quality-lab.streamlit.app). Post de LinkedIn programado para el martes 12 de enero de 2027 a las 9:00 (Madrid).
 
 ## Resultado
 
@@ -53,5 +53,8 @@ Los cierres 06 y 07 y la memoria decían que Streamlit Community Cloud necesita 
 1. Hecho: repositorio público (Sergio, 21 dic, 10:43 Madrid). Sergio preguntó si alguien le podía "robar" la autoría; se le explicó que los commits la prueban y que la MIT obliga a citarle, y mantuvo la MIT.
 2. Hecho: app publicada por Sergio (21 dic, 12:22 Madrid), comprobada por él (ES/EN, ficha, Previsiones con la J19 y ejemplo del Asistente). URL en el README y en el post.
 3. Quitar "private until its public release" del README del perfil (SergioGM08/SergioGM08) cuando Sergio lo confirme.
-4. Visto bueno de Sergio a D27 y al borrador del post (gancho, cierre y línea de empleo).
+4. Visto bueno de Sergio a D27.
 5. Hecho: el programado de las 10:17 UTC se retrasó y se lanzó a mano (run 50786822289, 11:06 UTC). Congeló la J19 (29,9 h antes del primer partido) y el paso D27 terminó bien (sin partidos nuevos).
+6. Hecho: post programado en el LinkedIn de Sergio (22 dic) desde su Chrome, con una sesión en su PC. Sergio descartó Buffer. Texto de 1.841 caracteres y carrusel PDF de 6 diapositivas. Los ficheros están en `/mnt/project-files/lanzamiento/`.
+7. Lunes 11 de enero, 10:00: actualizar las cifras de previsiones (jornadas congeladas, J19 en adelante) en el texto y en la diapositiva 5, y cambiar el post programado.
+8. Martes 12 de enero, 9:00: Sergio pega el primer comentario con los enlaces.
