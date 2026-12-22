@@ -5,6 +5,7 @@ Hilo "Definir la siguiente fase del proyecto", 22 dic 2026. Fórmulas y tablas c
 ## Resultado
 
 - **No hay prueba de mano caliente.** +0,19 puntos de acierto por cada canasta de más en los 3 últimos tiros, IC 95 % [−0,06; +0,43]. En triples, −0,56 [−1,14; +0,01].
+- **Revisión crítica (pedida por Sergio):** la conclusión global aguanta (+0,02 a +0,19 según el método), con matices: tiros de dos +0,46 ± 0,19 y triples −0,41 ± 0,27, sin interpretar; la cota de medio punto es de la media y depende del xP. Las 8 fallas están en `docs/metodologia.md`, 6.8.
 - **La conducta sí cambia.** Por cada canasta de más, el jugador lanza +1,39 puntos de los 5 siguientes tiros de su equipo (media, 15,5 %) y su siguiente tiro tiene −1,06 puntos de acierto esperado.
 - No se distinguen "jugadores de rachas" (218 jugadores, desviación típica de z de 1,02).
 
@@ -34,10 +35,12 @@ Hilo "Definir la siguiente fase del proyecto", 22 dic 2026. Fórmulas y tablas c
 | Funciones | `src/elsq/hothand.py` |
 | Protocolo D28 | `scripts/hot_hand.py` (unos 3 min), `reports/hot_hand/resultados.json`, `jugadores.csv` |
 | Corrección D29 y gráficos | `scripts/hot_hand_checks.py` (unos 2 min), `reports/hot_hand/comprobaciones.json`, `reports/figures/mano_caliente_rachas.png`, `mano_caliente_conducta.png` |
-| Tests | `tests/test_hothand.py`, 8 pasan |
+| Revisión crítica | `scripts/hot_hand_robustness.py` (20 s), `reports/hot_hand/robustez.json` |
+| Tests | `tests/test_hothand.py`, 9 pasan |
 
 ## Pendiente
 
 - Visto bueno de Sergio a D29.
+- Confirmar con partidos nuevos lo de los tiros de dos, fijando antes el método.
 - Pantalla en la app, con boceto antes, si Sergio la quiere.
 - Siguientes estudios: tiros sobre la bocina y, después, la 2019-20.

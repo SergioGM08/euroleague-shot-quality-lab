@@ -83,8 +83,8 @@ validación en la 2025-26 y test en la 2026-27, que no intervino en ninguna deci
 
 **¿Existe la mano caliente?** No hay prueba. Por cada canasta de más en sus 3 últimos
 tiros, el acierto del siguiente cambia +0,19 puntos (IC 95 %: −0,06 a +0,43). Lo que sí
-cambia es la conducta: el jugador lanza más y sus tiros son más difíciles. Método y
-corrección posterior, en la sección 6.8 de la [metodología](docs/metodologia.md).
+cambia es la conducta: tras meter, el jugador lanza más y sus tiros son más difíciles.
+Método, corrección posterior y revisión crítica, en la sección 6.8 de la [metodología](docs/metodologia.md).
 
 ![Acierto según las canastas anteriores](reports/figures/mano_caliente_rachas.png)
 
@@ -318,8 +318,8 @@ Training on 2015-16 to 2024-25 (without 2019-20, cut short by COVID), validation
 
 **Is the hot hand real?** There is no evidence for it. For each extra basket in a player's
 last 3 shots, accuracy on the next one changes by +0.19 points (95% CI: −0.06 to +0.43).
-Behaviour does change: the player shoots more, and the shots are harder. The method, and a
-correction made after the first result, are in section 6.8 of the
+Behaviour does change: after making shots, the player shoots more, and the shots are harder.
+The method, a correction made after the first result and a critical review are in section 6.8 of the
 [methodology](docs/metodologia.md) (in Spanish).
 
 ### The models

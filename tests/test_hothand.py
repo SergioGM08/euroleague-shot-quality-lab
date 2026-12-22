@@ -105,3 +105,23 @@ def test_si_el_acierto_alarga_la_serie_el_barajado_falla_y_la_medida_directa_no(
     null = np.array([hh.direct_slope(games, sh.draw(rng)) for _ in range(20)])
     assert abs(obs) < 0.012
     assert obs - null.mean() > 5 * null.std()
+
+
+def test_referencia_con_otros_partidos():
+    """La referencia de otros partidos iguala lo observado sin racha, aunque el nivel varíe, y no la tapa si existe."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import hot_hand_robustness as hr
+    tau = np.array([0.3, 0.3, 0.3])
+    diff = {}
+    for beta in (0.0, 0.3):
+        rng = np.random.default_rng(7)
+        g, n = 24000, 9
+        of = np.repeat(np.arange(g // 30), 30)
+        p, mask = rng.uniform(0.3, 0.7, (g, n)), np.ones((g, n), bool)
+        y = hh.simulate_hot(p, mask, beta, rng, level=rng.normal(0, 0.3, g // 30)[of]).ravel()
+        game, kind, p = np.repeat(np.arange(g), n), np.full(g * n, 2), p.ravel()
+        player = of[game]
+        q = hh.Games(game, hh.level_without_game(y, p, kind, player, game, tau))
+        diff[beta] = hh.direct_slope(q, q.to_matrix(y)) - hh.slope(hr.reference(y, p, kind, player, game, tau).sum(0))
+    assert abs(diff[0.0]) < 0.012
+    assert diff[0.3] > 0.05

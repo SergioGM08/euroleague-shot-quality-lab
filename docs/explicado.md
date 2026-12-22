@@ -372,12 +372,17 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 **Qué esperábamos.** Un efecto pequeño, de uno o dos puntos, o ninguno.
 
 **Qué salió.**
-- **No hay prueba de mano caliente.** Cada canasta de más en los 3 últimos tiros cambia el acierto del siguiente en +0,19 puntos, con un margen de −0,06 a +0,43. Puede ser cero y, si existe, es menos de medio punto.
+- **No hay prueba de mano caliente.** Cada canasta de más en los 3 últimos tiros cambia el acierto del siguiente en +0,19 puntos, con un margen de −0,06 a +0,43. Puede ser cero y, si existe, de media es probablemente menos de medio punto.
 - **En los triples, tampoco.** El método original daba una racha clara; al corregirlo, desaparece.
-- **El jugador sí cambia.** Por cada canasta de más lanza 1,4 puntos más de los siguientes tiros de su equipo (lo normal es un 15,5 %), y su siguiente tiro es más difícil: 1,1 puntos menos de acierto esperado.
+- **El jugador sí cambia.** Por cada canasta de más lanza 1,4 puntos más de los siguientes tiros de su equipo (lo normal es un 15,5 %), sobre todo por haber metido el último, y su siguiente tiro es más difícil: 1,1 puntos menos de acierto esperado.
 - **No encontramos "jugadores de rachas".** Las diferencias entre los 218 con más tiros son las que daría el azar.
 
 **Ejemplo.** Doncic, en sus temporadas de Euroliga, sale en bruto entre los que más "se calientan": +4,5 puntos por canasta de más. Pero son solo 320 tiros, con un error de ±2,4. Al ajustarlo por la muestra se queda en +0,2, como casi todos.
+
+**La revisión.** Tres revisores independientes intentaron tumbar el resultado. La conclusión general aguanta: otro cálculo hecho desde cero da +0,04. Pero salieron matices:
+- La media junta dos cosas opuestas. En los tiros de dos sale un poco de efecto positivo (+0,46) y en los triples negativo (−0,41). Lo de los tiros de dos se parece más a tener un buen día que a una racha, y no se puede asegurar.
+- Hay partidos en los que aciertan más los dos equipos, quizá por cómo se anotan los tiros en cada pabellón. Al tenerlo en cuenta, el efecto global baja casi a cero.
+- "Menos de medio punto" es la media. Una racha que aparece y desaparece, o que la defensa tapa, no la veríamos.
 
 **Límite.** No sabemos cómo lo defienden. Que el tiro siguiente sea más difícil puede ser confianza del jugador o que lo marcan mejor.
 

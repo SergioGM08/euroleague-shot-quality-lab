@@ -684,7 +684,7 @@ Pasado a acierto real con partidos simulados de efecto conocido: **+0,19 puntos 
 
 Tras 3 aciertos frente a tras 3 fallos se observa −0,8 puntos, cuando sin racha saldría +0,4 ± 0,4. No hay subida tampoco ahí.
 
-**Conclusión.** No hay prueba de mano caliente en el acierto. Si existe, vale menos de medio punto por cada canasta de más.
+**Conclusión.** No hay prueba de mano caliente en el acierto. Si existe, su efecto medio es probablemente menor de medio punto por cada canasta de más (matices en la revisión crítica, más abajo).
 
 #### Conducta tras la racha
 
@@ -702,6 +702,38 @@ Con $\tilde S_i$ y comparando al jugador con su media de la temporada (IC por bo
 - **Tener el día:** la variación entre partidos equivale a $\sigma = 0{,}09$ en logit, IC 95 % [0,03; 0,13], unos 2 puntos de acierto; frente a las simulaciones, $z = 1{,}7$. Tampoco es concluyente. Si fuera real, explicaría por sí sola la diferencia de +0,19 ($z$ bajaría de 1,5 a 0,1).
 
 **Límites.** Las conclusiones dependen del xP, que no ve la defensa: el −1,06 puede ser elección del jugador o mejor marcaje. Que lance más incluye que el entrenador lo mantenga en pista. La simulación imita la conducta media, no la de cada jugador.
+
+#### Revisión crítica de la medida directa
+
+Tres revisiones independientes, pedidas por Sergio, intentaron refutar la medida: una del método estadístico, otra de los datos y del xP, y un cálculo hecho desde cero con otro método. Lo principal se volvió a calcular con código propio (`scripts/hot_hand_robustness.py`, `reports/hot_hand/robustez.json`). Todo esto es posterior al resultado, así que es **exploratorio**.
+
+**Referencia sin simular.** En lugar de temporadas simuladas, $\tilde S$ se toma de otro partido del mismo jugador y temporada, sin usar ninguno de los dos partidos para su nivel. Recoge el nivel mal estimado, pero no una racha. El **ajuste por partido** añade a $p$ lo que comparten los demás jugadores de los dos equipos, por tipo de tiro.
+
+| Diferencia (± error típico) | Todos | Tiros de dos | Triples |
+|---|---|---|---|
+| D29, con simulaciones | +0,19 ± 0,13 | | −0,58 ± 0,30 |
+| Referencia de otros partidos | +0,14 ± 0,14 | +0,68 ± 0,19 | −0,37 ± 0,29 |
+| Más ajuste por temporada y partido | +0,02 ± 0,13 | +0,46 ± 0,19 | −0,41 ± 0,27 |
+| Cálculo desde cero (IC 95 %) | +0,04 [−0,18; +0,26] | | −0,75 [−1,17; −0,32] |
+
+El cálculo desde cero deja fuera la 2026-27 y usa todos los tiros con al menos uno anterior.
+
+**Fallas encontradas.**
+
+1. **La media esconde signos opuestos.** Los tiros de dos salen positivos ($z = 2{,}4$ con todos los ajustes) y los triples negativos. En los de dos, los tiros antiguos del partido pesan casi como los recientes, lo que se parece más a un buen día, un emparejamiento favorable o un xP incompleto que a una racha. No se interpreta el signo de ninguno de los dos: en triples depende del método (el barajado da positivo y la medida directa negativo), y la simulación no reproduce bien esa discrepancia.
+2. **Efecto del partido.** Los aciertos de jugadores distintos del mismo partido están relacionados, también entre rivales: $\sigma$ de 0,37 en logit en el aro, 0,20 en el resto de dos y 0,12 en triples. Puede ser la forma de anotar las coordenadas en cada pabellón. La simulación de D29 no lo incluía, y al ajustarlo la diferencia global pasa de +0,14 a +0,02.
+3. **La referencia simulada (+0,17) es algo baja.** Con niveles relacionados entre tipos de tiro sube a +0,24. El +0,19 está, por tanto, más cerca del límite alto que del centro.
+4. **La cota de medio punto es condicional.** Vale para el efecto medio y neto, si el xP recoge bien la dificultad. Una defensa no observada que explicara un 1-2 % más de la varianza llevaría el límite superior a 0,55-0,65 (ilustración, no estimación). Un estado de racha intermitente, que la suma de 3 tiros mide mal, puede existir con esa misma media.
+5. **"Tener el día" no se puede separar de la racha** con esta medida: dentro del IC de su $\sigma$ [0,03; 0,13], el $z$ de la diferencia va de +1,3 a −1,5.
+6. **"Lanza más tras la racha" es sobre todo "lanza más tras meter el último tiro":** +3,65 puntos por el último tiro, +0,54 por el anterior y +0,01 por el de antes. Parte se debe a que sigue en pista.
+7. **Coordenadas en el aro.** Los tiros anotados a menos de 25 cm entran el 95,6 % de las veces. Si parte es que las canastas se anotan más cerca, el xP sabe algo del resultado y taparía racha. Promediando esos tiros, la diferencia sube a +0,26.
+8. **Errata.** El protocolo dice que $p$ está ajustada a la media de su temporada (D11), pero D28 y D29 se calcularon sin ese ajuste. Con él, la pendiente cambia menos de 0,02 puntos.
+
+**Lo que aguantó.** El orden de los tiros, el marcador previo, la regla de parada, el error típico (0,126 en la simulación frente a 0,126-0,128 en un bootstrap por jugador, partido o jugador-partido), el paso a puntos reales, los $\tau$ y el propio rechazo del barajado. Los tiros libres, que no tienen defensor, tampoco mejoran tras meter: −0,08 puntos [−0,44; +0,26].
+
+**Sensibilidad.** Con un 80 % de potencia se detectaría un efecto de unos 0,35 puntos en todos los tiros y de unos 0,8 en los triples.
+
+**Conclusión revisada.** En conjunto no hay prueba de mano caliente, y el efecto medio es probablemente menor de medio punto por canasta de más. No se puede descartar una racha intermitente ni una que la defensa compense.
 
 ## 7. Registro de decisiones
 

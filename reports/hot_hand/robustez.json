@@ -1,0 +1,100 @@
+{
+  "todos": {
+    "sin_ajuste_de_temporada": {
+      "observado_pp": 0.3532705176853086,
+      "sin_racha_pp": 0.21458055033779147,
+      "diferencia_pp": 0.13868996734751712,
+      "error_pp": 0.14048997749880504,
+      "z": 0.9871876258838235
+    },
+    "con_ajuste_de_temporada": {
+      "observado_pp": 0.35079320975014655,
+      "sin_racha_pp": 0.21356250015380643,
+      "diferencia_pp": 0.13723070959634012,
+      "error_pp": 0.13709867617172128,
+      "z": 1.0009630539718228
+    },
+    "con_ajuste_de_temporada_y_partido": {
+      "observado_pp": 0.22450352644714464,
+      "sin_racha_pp": 0.20574004355097048,
+      "diferencia_pp": 0.01876348289617416,
+      "error_pp": 0.13145787085993288,
+      "z": 0.14273381101818144,
+      "sigma_partido_logit": [
+        0.37168088836649804,
+        0.2023353580457813,
+        0.11610456091975706
+      ]
+    }
+  },
+  "tiros_de_dos": {
+    "sin_ajuste_de_temporada": {
+      "observado_pp": 1.0180177696456412,
+      "sin_racha_pp": 0.33874170846046175,
+      "diferencia_pp": 0.6792760611851794,
+      "error_pp": 0.1938746835006441,
+      "z": 3.503686241648578
+    },
+    "con_ajuste_de_temporada": {
+      "observado_pp": 1.0095836845228348,
+      "sin_racha_pp": 0.33190301398078337,
+      "diferencia_pp": 0.6776806705420514,
+      "error_pp": 0.19154427939639126,
+      "z": 3.5379843902287744
+    },
+    "con_ajuste_de_temporada_y_partido": {
+      "observado_pp": 0.7704170284762605,
+      "sin_racha_pp": 0.3138464889557585,
+      "diferencia_pp": 0.456570539520502,
+      "error_pp": 0.18885472050835952,
+      "z": 2.417575469077524,
+      "sigma_partido_logit": [
+        0.37168088836649804,
+        0.20233535804578132,
+        0.001
+      ]
+    }
+  },
+  "triples": {
+    "sin_ajuste_de_temporada": {
+      "observado_pp": -0.34922432090774,
+      "sin_racha_pp": 0.025454687578630696,
+      "diferencia_pp": -0.3746790084863707,
+      "error_pp": 0.28598826398283733,
+      "z": -1.3101202240552636
+    },
+    "con_ajuste_de_temporada": {
+      "observado_pp": -0.33536392553826005,
+      "sin_racha_pp": 0.035235228632853,
+      "diferencia_pp": -0.37059915417111305,
+      "error_pp": 0.2764567971103762,
+      "z": -1.3405318951993437
+    },
+    "con_ajuste_de_temporada_y_partido": {
+      "observado_pp": -0.3716074152115712,
+      "sin_racha_pp": 0.03501265885133114,
+      "diferencia_pp": -0.40662007406290235,
+      "error_pp": 0.2728776017166695,
+      "z": -1.4901189086420454,
+      "sigma_partido_logit": [
+        0.001,
+        0.001,
+        0.11610456091975697
+      ]
+    }
+  },
+  "reparto_por_tiro_pp": {
+    "ultimo_tiro": [
+      3.649984285629304,
+      0.11532847893665273
+    ],
+    "el_anterior": [
+      0.5358810477995882,
+      0.08101613949352886
+    ],
+    "dos_antes": [
+      0.013501507429073795,
+      0.07236915101663992
+    ]
+  }
+}
