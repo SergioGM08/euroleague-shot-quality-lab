@@ -12,7 +12,7 @@ Hilo "Definir la siguiente fase del proyecto", 22 dic 2026. Fórmulas y tablas c
 ## Decisiones
 
 - **D28 (criterios elegidos por Sergio, 22 dic):** qué es venir caliente, comparación del jugador consigo mismo, muestra y shrinkage por jugador. El protocolo se subió en el commit 6834e1c, antes de calcular nada con los aciertos reales.
-- **D29 (Claude, 22 dic, pendiente del visto bueno de Sergio):** medida directa en lugar del barajado. Es un cambio **posterior** a ver el resultado; el del protocolo original (+0,18, p = 0,043) queda publicado.
+- **D29 (propuesta por Claude, aprobada por Sergio el 22 dic tras la revisión):** medida directa en lugar del barajado. Es un cambio **posterior** a ver el resultado; el del protocolo original (+0,18, p = 0,043) queda publicado.
 
 ## Cómo se encontró el fallo del barajado
 
@@ -40,7 +40,6 @@ Hilo "Definir la siguiente fase del proyecto", 22 dic 2026. Fórmulas y tablas c
 
 ## Pendiente
 
-- Visto bueno de Sergio a D29.
 - Confirmar con partidos nuevos lo de los tiros de dos, fijando antes el método.
 - Pantalla en la app, con boceto antes, si Sergio la quiere.
 - Siguientes estudios: tiros sobre la bocina y, después, la 2019-20.
