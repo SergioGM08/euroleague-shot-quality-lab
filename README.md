@@ -28,7 +28,7 @@ no dice quién lo hace mejor. El xP separa las dos cosas: un triple de esquina e
 el 45 % de las veces y vale 0,45 × 3 = **1,35 puntos**; un tiro de 4,5 m vale
 **0,77**.
 
-**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Asistente de scouting con LLM terminado (D25): pestaña con 10 preguntas de ejemplo con la respuesta guardada y preguntas libres con la clave del visitante. Lanzamiento: aviso de datos y licencia MIT para el código (D26), y datos de la app al día cada jornada (D27). App publicada en Streamlit Community Cloud ([enlace](https://euroleague-shot-quality-lab.streamlit.app/?lang=es)). Post de LinkedIn programado para el 12 de enero de 2027.
+**Estado:** fases de datos, xP, jugadores, roles y app terminadas. Minifase de previsiones terminada: motor, jornadas 1-18 reconstruidas y evaluadas, tarea diaria en GitHub Actions que congela cada jornada desde la 19 (D23) y pestaña de previsiones en la app, con todos los textos sin siglas (D24). Asistente de scouting con LLM terminado (D25): pestaña con 10 preguntas de ejemplo con la respuesta guardada y preguntas libres con la clave del visitante. Lanzamiento: aviso de datos y licencia MIT para el código (D26), y datos de la app al día cada jornada (D27). App publicada en Streamlit Community Cloud ([enlace](https://euroleague-shot-quality-lab.streamlit.app/?lang=es)). Estudio de la mano caliente terminado (D28, D29): no hay prueba de que las rachas suban el acierto. Post de LinkedIn programado para el 12 de enero de 2027. Siguiente: estudios de la bocina y la 2019-20.
 
 ---
 
@@ -80,6 +80,13 @@ validación en la 2025-26 y test en la 2026-27, que no intervino en ninguna deci
   anterior al partido.
 
 ---
+
+**¿Existe la mano caliente?** No hay prueba. Por cada canasta de más en sus 3 últimos
+tiros, el acierto del siguiente cambia +0,19 puntos (IC 95 %: −0,06 a +0,43). Lo que sí
+cambia es la conducta: tras meter, el jugador lanza más y sus tiros son más difíciles.
+Método, corrección posterior y revisión crítica, en la sección 6.8 de la [metodología](docs/metodologia.md).
+
+![Acierto según las canastas anteriores](reports/figures/mano_caliente_rachas.png)
 
 ### Los modelos
 
@@ -308,6 +315,12 @@ Training on 2015-16 to 2024-25 (without 2019-20, cut short by COVID), validation
   SHA-256 hash in this repository. The commit date proves it predates the game.
 
 ---
+
+**Is the hot hand real?** There is no evidence for it. For each extra basket in a player's
+last 3 shots, accuracy on the next one changes by +0.19 points (95% CI: −0.06 to +0.43).
+Behaviour does change: after making shots, the player shoots more, and the shots are harder.
+The method, a correction made after the first result and a critical review are in section 6.8 of the
+[methodology](docs/metodologia.md) (in Spanish).
 
 ### The models
 

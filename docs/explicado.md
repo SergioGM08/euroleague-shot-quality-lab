@@ -360,7 +360,33 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 
 **Ejemplo.** Rokas Jokubaitis (MUN) no tenía rol porque no llegaba a 100 tiros. Con los partidos nuevos llega justo a 100, y la app ya lo pone como exterior autocreador, con una probabilidad del 99 %. De los 3 que cambian de rol, los 3 eran casos frontera (probabilidad entre 0,47 y 0,68), como Dario Saric.
 
-## 16. Estado y siguientes pasos
+## 16. La mano caliente: ¿existen las rachas?
+
+**Qué hicimos.** Miramos si un jugador que viene de meter más de lo esperado en sus 3 últimos tiros del partido tiene más probabilidad de meter el siguiente. "Más de lo esperado" cuenta la dificultad: meter 3 triples difíciles calienta más que meter 3 bandejas.
+
+**Por qué así (frente a qué alternativa).**
+- **Frente a comparar "tras acierto" con "tras fallo".** Esa cuenta engaña: en partidos simulados sin ninguna racha, con 8 tiros o más, sale 11 puntos peor tras acierto, solo por la forma de contar.
+- **Escribimos el método antes de mirar el resultado**, para no elegir la cuenta que más nos gustara.
+- **Y aun así hubo que corregirlo.** El plan era barajar los aciertos de cada jugador dentro del partido y ver si los reales se salían de lo normal. Pero barajar supone que el jugador habría tirado lo mismo metiendo o fallando, y no es verdad: quien empieza metiendo sigue tirando. Eso hacía aparecer rachas donde no las hay. Lo cambiamos por una comparación sin barajar, contra temporadas simuladas sin rachas en las que los jugadores también tiran más cuando meten.
+
+**Qué esperábamos.** Un efecto pequeño, de uno o dos puntos, o ninguno.
+
+**Qué salió.**
+- **No hay prueba de mano caliente.** Cada canasta de más en los 3 últimos tiros cambia el acierto del siguiente en +0,19 puntos, con un margen de −0,06 a +0,43. Puede ser cero y, si existe, de media es probablemente menos de medio punto.
+- **En los triples, tampoco.** El método original daba una racha clara; al corregirlo, desaparece.
+- **El jugador sí cambia.** Por cada canasta de más lanza 1,4 puntos más de los siguientes tiros de su equipo (lo normal es un 15,5 %), sobre todo por haber metido el último, y su siguiente tiro es más difícil: 1,1 puntos menos de acierto esperado.
+- **No encontramos "jugadores de rachas".** Las diferencias entre los 218 con más tiros son las que daría el azar.
+
+**Ejemplo.** Doncic, en sus temporadas de Euroliga, sale en bruto entre los que más "se calientan": +4,5 puntos por canasta de más. Pero son solo 320 tiros, con un error de ±2,4. Al ajustarlo por la muestra se queda en +0,2, como casi todos.
+
+**La revisión.** Tres revisores independientes intentaron tumbar el resultado. La conclusión general aguanta: otro cálculo hecho desde cero da +0,04. Pero salieron matices:
+- La media junta dos cosas opuestas. En los tiros de dos sale un poco de efecto positivo (+0,46) y en los triples negativo (−0,41). Lo de los tiros de dos se parece más a tener un buen día que a una racha, y no se puede asegurar.
+- Hay partidos en los que aciertan más los dos equipos, quizá por cómo se anotan los tiros en cada pabellón. Al tenerlo en cuenta, el efecto global baja casi a cero.
+- "Menos de medio punto" es la media. Una racha que aparece y desaparece, o que la defensa tapa, no la veríamos.
+
+**Límite.** No sabemos cómo lo defienden. Que el tiro siguiente sea más difícil puede ser confianza del jugador o que lo marcan mejor.
+
+## 17. Estado y siguientes pasos
 
 | Fase | Estado |
 | --- | --- |
@@ -375,4 +401,5 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 | Datos de la app al día cada jornada (D27) | Hecho |
 | Lanzamiento: repositorio público y app en Streamlit Community Cloud | Hecho (21 dic 2026) |
 | Post de LinkedIn | Borrador, a falta de publicar |
-| Estudios aparte: 2019-20, bocina, "mano caliente" | Apuntados |
+| Estudio de la mano caliente (D28, D29) | Hecho (22 dic 2026) |
+| Estudios aparte: bocina y 2019-20 | Apuntados |
