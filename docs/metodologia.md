@@ -510,7 +510,7 @@ La correlación de Spearman entre los dos rankings es de al menos 0,9994 en toda
 
 ### 6.3 Fases siguientes
 
-**Estudios aparte pendientes:** (1) la temporada 2019-20, cortada por el COVID (D1); (2) los tiros de bocina y de medio campo (D3); (3) la **"mano caliente"**: ¿las rachas son reales o azar? Se usaría el percentil de cada partido dentro de la distribución simulada del propio jugador, corregido por la dificultad de cada tiro (xP), y con la corrección del sesgo de Miller y Sanjurjo (2018) al estudio clásico de Gilovich, Vallone y Tversky (1985).
+**Estudios aparte.** Hecho: la **"mano caliente"** (sección 6.8, D28 y D29), con la corrección del sesgo que Miller y Sanjurjo (2018) encontraron en el estudio clásico de Gilovich, Vallone y Tversky (1985). Pendientes: (1) los tiros de bocina y de medio campo (D3); (2) la temporada 2019-20, cortada por el COVID (D1).
 
 **En la app, la comparación del jugador consigo mismo:** antes del partido se muestra el rango esperado (su media es casi trivial, porque coincide con su propio nivel); después del partido, el percentil en que cayó su actuación dentro de ese rango.
 
@@ -656,6 +656,53 @@ donde $e_k$ es el polinomio simétrico elemental. Se barajan así los aciertos d
 
 **Límite.** No hay datos de la defensa. Si al que está en racha lo defienden mejor, el efecto medido es menor que el real.
 
+#### Resultado del protocolo y por qué no se da por bueno
+
+Muestra: 382.497 tiros, 64.671 actuaciones de jugador en partido y 206.494 tiros analizados (`reports/hot_hand/resultados.json`).
+
+| Medida con barajado (puntos de acierto por canasta de más) | Corregida | IC 95 % | p |
+|---|---|---|---|
+| **Principal** | +0,18 | [0,01; 0,36] | 0,043 |
+| Ajustando el nivel por tipo de tiro | +0,16 | [−0,04; 0,34] | 0,093 |
+| Sin tiros de segunda oportunidad | +0,11 | [−0,10; 0,34] | 0,28 |
+| Memoria de 1 / 2 / 5 tiros | +0,07 / +0,04 / +0,30 | | 0,62 / 0,74 / 0,003 |
+| Solo triples | +0,73 | [0,35; 1,13] | 0,002 |
+| Tras 3 aciertos menos tras 3 fallos | +0,84 | [0,15; 1,52] | 0,007 |
+
+Leído al pie de la letra, el protocolo daría una mano caliente muy pequeña ($p = 0{,}043$). **No es válido.** El barajado supone que el número de tiros $N_{jg}$ del jugador en el partido no depende de sus aciertos, y sí depende: por cada canasta de más en sus 3 últimos tiros, el logit de que ese tiro sea el último baja 0,21 (0,37 en los triples). Quien empieza metiendo sigue tirando. Los partidos con muchos tiros tienen entonces aciertos acumulados al principio, y barajarlos los reparte por todo el partido. En partidos simulados sin racha que imitan esa conducta, el barajado inventa un efecto de +0,07 ± 0,01 en todos los tiros y de +0,30 ± 0,03 en los triples (media ± error típico).
+
+#### Corrección (D29): medida directa
+
+Se decidió **después** de ver el resultado anterior. Con $\tilde p_i$ el xP ajustado al nivel del jugador en cada tipo de tiro (aro, resto de dos, triple), estimado sin ese partido y con shrinkage, se toma la pendiente de $Y_i - \tilde p_i$ sobre $\tilde S_i$ **sin barajar**. Si no hay racha, $E[Y_i - p_i \mid \text{pasado}] = 0$ sea cual sea la regla con la que el jugador decide seguir tirando, así que $N_{jg}$ deja de importar. Queda un resto positivo, porque el nivel del jugador se estima con error. Ese resto se mide con 60 temporadas completas simuladas sin racha, con la conducta de tiro observada (`scripts/hot_hand_checks.py`, `reports/hot_hand/comprobaciones.json`).
+
+| Medida directa, memoria de 3 tiros | Observada | Sin racha | Diferencia | z |
+|---|---|---|---|---|
+| Todos los tiros | +0,35 | +0,17 | +0,19 ± 0,13 | 1,5 |
+| Solo triples | −0,35 | +0,23 | −0,58 ± 0,30 | −1,9 |
+
+Pasado a acierto real con partidos simulados de efecto conocido: **+0,19 puntos por canasta de más, IC 95 % [−0,06; +0,43]**, en todos los tiros, y −0,56 [−1,14; +0,01] en los triples. Con memorias de 1, 2 y 5 tiros, $z$ vale 1,0, 0,6 y 1,9 en todos los tiros, y −1,7, −1,6 y −2,7 en los triples.
+
+Tras 3 aciertos frente a tras 3 fallos se observa −0,8 puntos, cuando sin racha saldría +0,4 ± 0,4. No hay subida tampoco ahí.
+
+**Conclusión.** No hay prueba de mano caliente en el acierto. Si existe, vale menos de medio punto por cada canasta de más.
+
+#### Conducta tras la racha
+
+Con $\tilde S_i$ y comparando al jugador con su media de la temporada (IC por bootstrap de jugadores), por cada canasta de más en sus 3 últimos tiros:
+
+| Qué cambia | Media | Cambio | IC 95 % |
+|---|---|---|---|
+| Parte de los 5 siguientes tiros de su equipo que lanza él | 15,5 % | +1,39 puntos | [1,26; 1,53] |
+| Acierto esperado de su siguiente tiro | 47,1 % | −1,06 puntos | [−1,17; −0,96] |
+| Lo mismo, sin tiros de segunda oportunidad | 46,7 % | −0,99 puntos | [−1,09; −0,89] |
+
+#### Por jugador y "tener el día"
+
+- **Por jugador:** en los 218 con al menos 300 tiros analizables, la desviación típica de los $z$ es 1,02; si no hubiera diferencias entre jugadores sería 1. No se identifican "jugadores de rachas". Esta parte usa el barajado, así que su media arrastra el sesgo descrito.
+- **Tener el día:** la variación entre partidos equivale a $\sigma = 0{,}09$ en logit, IC 95 % [0,03; 0,13], unos 2 puntos de acierto; frente a las simulaciones, $z = 1{,}7$. Tampoco es concluyente. Si fuera real, explicaría por sí sola la diferencia de +0,19 ($z$ bajaría de 1,5 a 0,1).
+
+**Límites.** Las conclusiones dependen del xP, que no ve la defensa: el −1,06 puede ser elección del jugador o mejor marcaje. Que lance más incluye que el entrenador lo mantenga en pista. La simulación imita la conducta media, no la de cada jugador.
+
 ## 7. Registro de decisiones
 
 Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D25 (20 dic 2026) y D26-D27 (21 dic 2026).
@@ -690,3 +737,4 @@ Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D25
 | D26 | **Repositorio público con los datos dentro.** Se publica el repositorio entero, con su historial y los datos, más un aviso en el README (los datos son de Euroleague Basketball, uso sin ánimo de lucro, se retiran si lo piden) y licencia MIT solo para el código. | Quitar solo `data/raw` no protege casi nada, porque la app ya lleva cada tiro con sus coordenadas, y obligaba a un repositorio nuevo y a rehacer la tarea diaria. El riesgo es una petición de retirada, poco probable en un proyecto sin ánimo de lucro, y tiene arreglo. Decidido por Sergio el 21 dic 2026, con la recomendación de Claude. |
 | D27 | **Datos de la app al día cada jornada.** La tarea diaria refresca la temporada en curso en `app/data`: estilo, roles con el modelo de roles congelado (`models/roles_dmm.pkl`), PAx bayesiano con PyMC y datos de la app. La app vacía sus cachés cuando cambian los ficheros. | Congelar la mezcla deja intactas las temporadas cerradas y los perfiles de los roles; reajustarla cada día los movería. El PAx sigue siendo el oficial (PyMC), no una aproximación. El modelo congelado reproduce exactamente los roles oficiales. Propuesto y hecho por Claude el 21 dic 2026, mientras Sergio dormía y con su encargo de seguir; pendiente de su visto bueno. |
 | D28 | **Estudio de la mano caliente.** "Venir caliente" = canastas de más sobre lo esperado en los 3 tiros anteriores del partido; se compara al jugador consigo mismo, barajando sus aciertos dentro del partido según la dificultad; todas las temporadas menos la 2019-20, sin bocina, medio campo ni basura; primero la liga y, por jugador, solo con shrinkage. | Meter 3 triples difíciles no es lo mismo que 3 bandejas. Barajar dentro del partido corrige el sesgo de Miller y Sanjurjo y no confunde racha con talento. El método se fijó antes de ver el resultado. Los 4 criterios los propuso Claude; el detalle estadístico de 6.8 también. Criterios decididos por Sergio el 22 dic 2026. |
+| D29 | **La mano caliente se juzga con la medida directa, no con el barajado de D28.** Se compara el acierto con el esperado según el nivel del jugador, estimado sin ese partido, y con temporadas simuladas sin racha que imitan su conducta de tiro. | El barajado supone que el número de tiros del partido no depende de los aciertos, y sí depende: inventa un efecto de +0,07 (todos) y +0,30 (triples). Se cambió después de ver el resultado, y el del protocolo original se publica también. Decidido por Claude el 22 dic 2026, pendiente del visto bueno de Sergio. |
