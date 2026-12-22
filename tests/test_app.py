@@ -165,7 +165,7 @@ def test_cache_se_refresca_con_datos_nuevos(tmp_path, monkeypatch):
     f = core.DATA / "teams.parquet"
     st = f.stat()
     try:
-        os.utime(f, (st.st_atime, st.st_mtime + 10))
+        os.utime(f, (st.st_atime, core.data_version() + 10))   # más nuevo que cualquier otro fichero de datos
         assert core.refresh_if_changed() is True
         assert core.load_teams.cache_info().currsize == 0
     finally:
