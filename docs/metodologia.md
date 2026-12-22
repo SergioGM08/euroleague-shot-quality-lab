@@ -624,6 +624,38 @@ El modelo congelado se obtuvo reajustando exactamente como `roles_final.py` (k =
 
 **Despliegue.** `app/requirements.txt` con solo las dependencias de la app (Streamlit Cloud lo busca junto a `app/app.py` antes que en la raíz). La app ocupa unos 340 MB de memoria con todos los datos cargados, dentro del límite gratuito (2,7 GB). Pasos en `docs/despliegue_streamlit.md`. Publicada por Sergio el 21 dic 2026: https://euroleague-shot-quality-lab.streamlit.app.
 
+### 6.8 Estudio de la mano caliente (D28)
+
+**Este protocolo se escribió y se subió al repositorio antes de calcular el resultado con los datos reales.** Hasta entonces solo se habían hecho recuentos y simulaciones sin rachas.
+
+**Pregunta.** Si un jugador viene de meter más de lo esperado en sus últimos tiros del partido, ¿tiene más probabilidad de meter el siguiente?
+
+**Muestra.** Tiros de campo de 2015-16 a 2026-27 (hasta el 20 dic 2026), sin la 2019-20 (D1), y sin tiros de bocina, medio campo ni basura (D3, D4). Se ordenan por jugador y partido. Solo se analizan los tiros con al menos 3 anteriores en el mismo partido.
+
+**Cómo de caliente viene.** Con $Y_i$ el acierto y $p_i$ la probabilidad del GAM que no ha visto esa temporada, ajustada a su media (D11):
+
+$$S_i = \sum_{k=1}^{3} (Y_{i-k} - p_{i-k})$$
+
+Son las canastas de más sobre lo esperado en sus 3 tiros anteriores.
+
+**Hipótesis nula exacta.** Si $\operatorname{logit} P(Y_i = 1) = a_{jg} + \operatorname{logit} p_i$, con un nivel $a_{jg}$ propio de cada jugador $j$ en cada partido $g$, entonces, dado el número de canastas $K_{jg}$ del partido, el orden no depende de $a_{jg}$:
+
+$$P(\mathbf Y = \mathbf y \mid K_{jg} = k) = \frac{\prod_i w_i^{y_i}}{e_k(\mathbf w)}, \qquad w_i = \frac{p_i}{1-p_i}$$
+
+donde $e_k$ es el polinomio simétrico elemental. Se barajan así los aciertos dentro de cada partido. Esto quita a la vez lo bueno que es el jugador, cómo tiene el día y el sesgo de Miller y Sanjurjo.
+
+**Medida principal.** Pendiente $b$ de $Y_i - p_i$ sobre $S_i$, menos su media bajo la nula. Se lee como puntos de acierto por cada canasta de más en los 3 últimos tiros. El p-valor es bilateral, con 2.000 barajados; el intervalo del 95 % sale de un bootstrap por jugadores. **Solo esta medida decide si hay mano caliente.** Para darle tamaño se simulan partidos con un efecto conocido y se busca cuál produce lo observado (calibración).
+
+**Medidas secundarias, fijadas también de antemano.**
+
+1. Diferencia de acierto entre venir de 3 aciertos y de 3 fallos, corregida igual.
+2. Variantes: memoria de 1, 2 y 5 tiros; solo triples; sin tiros de segunda oportunidad; por temporada; y con $p_i$ corregido por lo bueno que es el jugador en cada tipo de tiro (aro, resto de dos, triple), calculado sin ese partido.
+3. Conducta tras la racha: dificultad del tiro siguiente (con $p_i$ como respuesta) y parte de los 5 siguientes tiros de su equipo que lanza él, sin contar los que siguen a un rebote ofensivo.
+4. Por jugador: pendiente de su carrera con shrinkage normal-normal, solo con al menos 300 tiros analizables.
+5. "Tener el día": si los partidos de un jugador varían más de lo que explica el azar. La medida principal no puede verlo, porque descuenta el nivel de cada partido.
+
+**Límite.** No hay datos de la defensa. Si al que está en racha lo defienden mejor, el efecto medido es menor que el real.
+
 ## 7. Registro de decisiones
 
 Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D25 (20 dic 2026) y D26-D27 (21 dic 2026).
@@ -657,3 +689,4 @@ Cada decisión dice qué se hace y por qué. Fecha: 18 dic 2026, salvo D17 a D25
 | D25 | **Asistente de scouting con LLM.** Pestaña nueva en la que Claude Opus 5.5 (esfuerzo bajo) traduce la pregunta a 6 búsquedas fijas sobre los datos de la app. Python las ejecuta y el modelo redacta la respuesta solo con esos resultados; debajo se enseñan las tablas consultadas. Para el público hay 10 preguntas de ejemplo con la respuesta guardada (gratis) y preguntas libres con la clave del propio visitante, que solo vive en su sesión. En una zona, la diferencia se ajusta por la muestra con bayes empírico normal-normal. Sin siglas en las respuestas (D24). | El modelo no ve ni calcula los datos, así que no puede inventarse una cifra, y cada cifra se puede comprobar en la tabla. Sergio no quiere pagar las consultas de los visitantes, y se descartó una versión de pago (cobros, cuentas y datos de la Euroliga que no son suyos). El ajuste cerrado sigue la idea de D7 sin necesitar PyMC para cada combinación de zona y temporada. Las 10 respuestas de ejemplo las redactó Claude con las mismas búsquedas. Decidido por Sergio (modelo, clave, alcance y ajuste por zona, este último tras verlo explicado con el ejemplo de Sterling Brown). |
 | D26 | **Repositorio público con los datos dentro.** Se publica el repositorio entero, con su historial y los datos, más un aviso en el README (los datos son de Euroleague Basketball, uso sin ánimo de lucro, se retiran si lo piden) y licencia MIT solo para el código. | Quitar solo `data/raw` no protege casi nada, porque la app ya lleva cada tiro con sus coordenadas, y obligaba a un repositorio nuevo y a rehacer la tarea diaria. El riesgo es una petición de retirada, poco probable en un proyecto sin ánimo de lucro, y tiene arreglo. Decidido por Sergio el 21 dic 2026, con la recomendación de Claude. |
 | D27 | **Datos de la app al día cada jornada.** La tarea diaria refresca la temporada en curso en `app/data`: estilo, roles con el modelo de roles congelado (`models/roles_dmm.pkl`), PAx bayesiano con PyMC y datos de la app. La app vacía sus cachés cuando cambian los ficheros. | Congelar la mezcla deja intactas las temporadas cerradas y los perfiles de los roles; reajustarla cada día los movería. El PAx sigue siendo el oficial (PyMC), no una aproximación. El modelo congelado reproduce exactamente los roles oficiales. Propuesto y hecho por Claude el 21 dic 2026, mientras Sergio dormía y con su encargo de seguir; pendiente de su visto bueno. |
+| D28 | **Estudio de la mano caliente.** "Venir caliente" = canastas de más sobre lo esperado en los 3 tiros anteriores del partido; se compara al jugador consigo mismo, barajando sus aciertos dentro del partido según la dificultad; todas las temporadas menos la 2019-20, sin bocina, medio campo ni basura; primero la liga y, por jugador, solo con shrinkage. | Meter 3 triples difíciles no es lo mismo que 3 bandejas. Barajar dentro del partido corrige el sesgo de Miller y Sanjurjo y no confunde racha con talento. El método se fijó antes de ver el resultado. Los 4 criterios los propuso Claude; el detalle estadístico de 6.8 también. Criterios decididos por Sergio el 22 dic 2026. |
