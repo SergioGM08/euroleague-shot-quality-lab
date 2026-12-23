@@ -474,9 +474,11 @@ def range_chart(d, played):
                                          f"<br>{_('fc_col_mean')}: %{{customdata[2]:.1f}}<extra></extra>"))
     if played:
         j = d[d.pts_real.notna()]
-        col = np.where(j.percentil > 90, GREEN, np.where(j.percentil < 10, RED, NEUTRAL))
-        tips = [_("fc_tip", pts=f"{p:.0f}", lo=f"{a:.0f}", hi=f"{b:.0f}", v=_(core.verdict(q)).lower())
-                for p, a, b, q in zip(j.pts_real, j.lo, j.hi, j.percentil)]
+        side = core.range_side(j.pts_real, j.lo, j.hi)  # mismo criterio que las cifras de la jornada
+        col = np.where(side == "above", GREEN, np.where(side == "below", RED, NEUTRAL))
+        word = {"above": "fc_above", "below": "fc_below", "in": "fc_normal"}
+        tips = [_("fc_tip", pts=f"{p:.0f}", m=f"{m:.1f}".replace(".", "," if lang == "es" else "."), lo=f"{a:.0f}",
+                  hi=f"{b:.0f}", v=_(word[s]).lower()) for p, a, b, m, s in zip(j.pts_real, j.lo, j.hi, j.media, side)]
         fig.add_trace(go.Scatter(x=j.pts_real, y=[f"{n} · {e}" for n, e in zip(j.nombre, j.TEAM)], mode="markers",
                                  marker=dict(size=13, color=col, line=dict(width=1, color="white")),
                                  customdata=tips, hovertemplate="<b>%{y}</b><br>%{customdata}<extra></extra>"))
@@ -536,9 +538,10 @@ with tabs[5]:
                 j = d[d.pts_real.notna()]
                 k = st.columns(4)
                 k[0].metric(_("fc_kpi_n"), len(j))
-                k[1].metric(_("fc_kpi_in"), f"{100 * j.dentro.mean():.0f} %", help=_("h_fc_kpi_in"))
-                k[2].metric(_("fc_kpi_above"), f"{100 * (j.pts_real > j.hi).mean():.0f} %")
-                k[3].metric(_("fc_kpi_below"), f"{100 * (j.pts_real < j.lo).mean():.0f} %")
+                side = core.range_side(j.pts_real, j.lo, j.hi)
+                k[1].metric(_("fc_kpi_in"), f"{100 * (side == 'in').mean():.0f} %", help=_("h_fc_kpi_in"))
+                k[2].metric(_("fc_kpi_above"), f"{100 * (side == 'above').mean():.0f} %")
+                k[3].metric(_("fc_kpi_below"), f"{100 * (side == 'below').mean():.0f} %")
             with st.container(border=True):
                 card_title(_("fc_q_round" if played else "fc_q_round_pending"),
                            _("fc_how_round" if played else "fc_how_round_pending"))
@@ -561,7 +564,7 @@ with tabs[5]:
                 if played:
                     lv = lambda p: core.gauge_svg(p, f"{_(core.level(p))[2:]} · {p:.0f}") if pd.notna(p) else None  # noqa: E731
                     d = d.assign(como=[lv(p) for p in d.percentil], punteria=[lv(p) for p in d.percentil_acierto])
-                    cols.update({"pts_real": _("fc_col_pts"), "como": _("fc_col_pct"), "fga_real": _("fc_col_fga"),
+                    cols.update({"media": _("fc_col_mean"), "pts_real": _("fc_col_pts"), "como": _("fc_col_pct"), "fga_real": _("fc_col_fga"),
                                  "punteria": _("fc_col_skill")})
                 tb = d[list(cols)].rename(columns=cols)
                 st.dataframe(tb, hide_index=True, width="stretch", height=420, column_config={
@@ -600,8 +603,9 @@ with tabs[5]:
                 if "pts_real" in f:
                     j = f[f.pts_real.notna()]
                     col = np.where(j.pts_real > j.hi, GREEN, np.where(j.pts_real < j.lo, RED, NEUTRAL))
-                    tips = [_("fc_tip", pts=f"{p:.0f}", lo=f"{a:.0f}", hi=f"{b:.0f}", v=_(core.verdict(q)).lower())
-                            for p, a, b, q in zip(j.pts_real, j.lo, j.hi, j.percentil)]
+                    tips = [_("fc_tip", pts=f"{p:.0f}", m=f"{m:.1f}".replace(".", "," if lang == "es" else "."), lo=f"{a:.0f}",
+                              hi=f"{b:.0f}", v=_(core.verdict(q)).lower())
+                            for p, a, b, q, m in zip(j.pts_real, j.lo, j.hi, j.percentil, j.media)]
                     fig.add_trace(go.Scatter(x=j.Round, y=j.pts_real, mode="markers+lines",
                                              line=dict(color="rgba(128,128,128,0.4)", width=1),
                                              marker=dict(size=12, color=col, line=dict(width=1, color="white")),
@@ -625,6 +629,7 @@ with tabs[5]:
                 n, inside = len(ev_all), 100 * ev_all.dentro.mean()
                 st.markdown(_("fc_trust_md", n=f"{n:,}".replace(",", "." if lang == "es" else ","), v=f"{inside:.0f}",
                               ref=f"{100 * ev_all.ref_dentro.mean():.0f}"))
+                st.caption(_("fc_trust_note"))
                 with st.container(border=True):
                     card_title(_("fc_q_cover"), _("fc_how_cover"))
                     fig = go.Figure(go.Bar(x=cal.Round, y=100 * cal.dentro, width=0.6,
