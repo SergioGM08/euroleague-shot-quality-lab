@@ -206,6 +206,16 @@ def verdict(pct: float) -> str:
     return "fc_above" if pct > 90 else "fc_below" if pct < 10 else "fc_normal"
 
 
+def range_side(pts, lo, hi):
+    """Vista de una jornada: "above", "below" o "in". Caer justo en un extremo del rango cuenta como fuera
+    (verde o rojo), salvo hacer 0 cuando el rango empieza en 0, que es lo normal (decidido por Sergio, 23 dic).
+    La cobertura de «¿Nos podemos fiar?» sigue contando los extremos como dentro."""
+    pts, lo, hi = np.asarray(pts, float), np.asarray(lo, float), np.asarray(hi, float)
+    below = (pts < lo) | ((pts == lo) & (lo > 0) & (lo < hi))
+    above = ~below & ((pts > hi) | ((pts == hi) & (lo < hi)))
+    return np.where(above, "above", np.where(below, "below", "in"))
+
+
 def level(pct: float) -> str:
     """Clave de texto de 5 niveles para un percentil frente a sí mismo (50 = su partido típico)."""
     return ("lv_much_better" if pct >= 90 else "lv_better" if pct >= 65 else "lv_normal" if pct > 35
