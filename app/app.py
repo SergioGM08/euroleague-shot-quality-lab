@@ -602,10 +602,12 @@ with tabs[5]:
                                                      f"%{{customdata[0]:.0f}}-%{{customdata[1]:.0f}}<extra></extra>"))
                 if "pts_real" in f:
                     j = f[f.pts_real.notna()]
-                    col = np.where(j.pts_real > j.hi, GREEN, np.where(j.pts_real < j.lo, RED, NEUTRAL))
+                    side = core.range_side(j.pts_real, j.lo, j.hi)  # mismo criterio que la vista de la jornada (D31)
+                    col = np.where(side == "above", GREEN, np.where(side == "below", RED, NEUTRAL))
+                    word = {"above": "fc_above", "below": "fc_below", "in": "fc_normal"}
                     tips = [_("fc_tip", pts=f"{p:.0f}", m=f"{m:.1f}".replace(".", "," if lang == "es" else "."), lo=f"{a:.0f}",
-                              hi=f"{b:.0f}", v=_(core.verdict(q)).lower())
-                            for p, a, b, q, m in zip(j.pts_real, j.lo, j.hi, j.percentil, j.media)]
+                              hi=f"{b:.0f}", v=_(word[w]).lower())
+                            for p, a, b, m, w in zip(j.pts_real, j.lo, j.hi, j.media, side)]
                     fig.add_trace(go.Scatter(x=j.Round, y=j.pts_real, mode="markers+lines",
                                              line=dict(color="rgba(128,128,128,0.4)", width=1),
                                              marker=dict(size=12, color=col, line=dict(width=1, color="white")),
@@ -616,9 +618,10 @@ with tabs[5]:
             if "pts_real" in f and f.pts_real.notna().any():
                 j = f[f.pts_real.notna()]
                 k = st.columns(3)
-                k[0].metric(_("fc_p_above"), int((j.pts_real > j.hi).sum()))
-                k[1].metric(_("fc_p_inside"), int(((j.pts_real >= j.lo) & (j.pts_real <= j.hi)).sum()))
-                k[2].metric(_("fc_p_below"), int((j.pts_real < j.lo).sum()))
+                side = core.range_side(j.pts_real, j.lo, j.hi)
+                k[0].metric(_("fc_p_above"), int((side == "above").sum()))
+                k[1].metric(_("fc_p_inside"), int((side == "in").sum()))
+                k[2].metric(_("fc_p_below"), int((side == "below").sum()))
                 st.caption(_("fc_p_how", n=len(j)))
 
         else:
