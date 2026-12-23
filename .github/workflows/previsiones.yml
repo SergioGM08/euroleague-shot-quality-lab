@@ -4,7 +4,12 @@ name: Previsiones diarias
 
 on:
   schedule:
-    - cron: "17 10 * * *"   # 10:17 UTC = 11:17 en Madrid (invierno)
+    # Tres intentos al día (horas UTC; en Madrid, +1 en invierno). Los datos de la Euroliga se llenan en directo
+    # y están completos minutos después del final; el último partido de la noche acaba hacia las 21:45 UTC.
+    # GitHub retrasa a menudo varias horas las tareas programadas, así que se reparten para no depender de una sola.
+    - cron: "47 0 * * *"    # 01:47 en Madrid: ya han acabado todos los partidos del día anterior
+    - cron: "17 7 * * *"    # 08:17 en Madrid: por si la de la noche se retrasó o falló
+    - cron: "17 14 * * *"   # 15:17 en Madrid: último intento del día
   workflow_dispatch: {}
 
 permissions:
@@ -40,7 +45,8 @@ jobs:
           git config user.name "previsiones-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data forecasts reports/players reports/roles app/data
-          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          # si solo cambia la hora de ultima_ejecucion.json no se sube nada, para no llenar el historial de commits vacíos
+          if [ -z "$(git diff --cached --name-only | grep -v '^forecasts/ultima_ejecucion.json$')" ]; then echo "sin cambios"; exit 0; fi
           resumen=$(python -c "import json;d=json.load(open('forecasts/ultima_ejecucion.json'));print('congelada '+d['congelada'] if 'congelada' in d else 'jornada '+str(d.get('ultima_jornada_con_datos')))")
           git commit -m "Actualización diaria $(date -u +%F): $resumen"
           git push
