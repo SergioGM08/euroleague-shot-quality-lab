@@ -1,9 +1,10 @@
 {
- "utc": "2026-12-27T14:38:57+00:00",
+ "utc": "2026-12-28T07:29:29+00:00",
  "update_ok": true,
  "ultima_jornada_con_datos": 19,
  "completa": true,
  "siguiente": 20,
- "horas_hasta_siguiente": 51.1,
+ "horas_hasta_siguiente": 34.3,
+ "congelada": "E2026_R20",
  "evaluacion_ok": true
 }
