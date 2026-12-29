@@ -168,28 +168,59 @@ def load_evaluation() -> pd.DataFrame:
     return ev
 
 
+GAMES = APP.parent / "data" / "raw" / f"games_E{FC_SEASON}.parquet"
+
+
+@lru_cache(maxsize=1)
+def load_games() -> pd.DataFrame:
+    """Partidos terminados de la temporada (la tarea diaria solo guarda los jugados)."""
+    cols = ["Round", "homecode", "awaycode"]
+    return pd.read_parquet(GAMES, columns=cols) if GAMES.exists() else pd.DataFrame(columns=cols)
+
+
+def finished_teams(rnd: int) -> set:
+    """Equipos cuyo partido de la jornada ha terminado y ya tiene resultados (D32). No basta con mirar los
+    resultados: un jugador que cambió de equipo tras congelar puede tenerlos sin que su equipo haya jugado."""
+    ev, g = load_evaluation(), load_games()
+    if not len(ev):
+        return set()
+    g = g[g.Round == rnd]
+    return (set(g.homecode) | set(g.awaycode)) & set(ev.loc[ev.Round == rnd, "TEAM"])
+
+
+def round_status(rnd: int) -> str:
+    """"jugada" si han terminado todos los equipos con previsión, "en_juego" si solo algunos, o "por_jugar"."""
+    fc = load_forecasts()
+    teams, done = set(fc.loc[fc.Round == rnd, "TEAM"]), finished_teams(rnd)
+    return "por_jugar" if not done else "jugada" if teams <= done else "en_juego"
+
+
 def forecast_rounds() -> pd.DataFrame:
-    """Jornadas con previsión: tipo (congelada / reconstruida), fecha de creación y si ya se ha jugado."""
-    man, ev = load_manifest(), load_evaluation()
-    played = set(ev["Round"].unique()) if len(ev) else set()
+    """Jornadas con previsión: tipo (congelada / reconstruida), fecha de creación y estado (round_status)."""
+    man = load_manifest()
     rows = []
     for k, v in man.items():
         if not k.startswith(f"E{FC_SEASON}_R"):
             continue
         r = int(k.split("_R")[1])
         rows.append({"Round": r, "tipo": v["tipo"], "creada_utc": v["creada_utc"], "sha256": v["sha256"],
-                     "jugadores": v["jugadores"], "jugada": r in played})
+                     "jugadores": v["jugadores"], "estado": round_status(r)})
     return pd.DataFrame(rows).sort_values("Round", ascending=False).reset_index(drop=True) if rows else pd.DataFrame()
 
 
 def round_table(rnd: int) -> pd.DataFrame:
-    """Previsión de una jornada con el resultado si ya se ha jugado (solo los que jugaron tienen resultado)."""
+    """Previsión de una jornada con el resultado de quien ya jugó. `estado`: "jugado", "pendiente" (su equipo
+    aún no tiene resultado) o "no_jugo" (su equipo terminó y él no jugó)."""
     fc = load_forecasts()
     fc = fc[fc.Round == rnd].drop(columns="pmf")
     ev = load_evaluation()
     if len(ev):
         cols = ["ID_PLAYER", "pts_real", "fga_real", "percentil", "dentro", "xP_tiros_reales", "percentil_acierto"]
         fc = fc.merge(ev.loc[ev.Round == rnd, cols], on="ID_PLAYER", how="left")
+    else:
+        fc["pts_real"] = np.nan
+    fc["estado"] = np.where(fc.pts_real.notna(), "jugado",
+                            np.where(fc.TEAM.isin(finished_teams(rnd)), "no_jugo", "pendiente"))
     return fc.reset_index(drop=True)
 
 
@@ -258,7 +289,7 @@ _SEEN: list = [None]
 def data_version() -> float:
     """Última modificación de los datos que lee la app. La tarea diaria los cambia en el repositorio, y
     en Streamlit Community Cloud un push actualiza los ficheros sin reiniciar el proceso."""
-    files = [*DATA.glob("*"), *FORECASTS.rglob("*")]
+    files = [*DATA.glob("*"), *FORECASTS.rglob("*"), GAMES]
     return max((f.stat().st_mtime for f in files if f.is_file()), default=0.0)
 
 
@@ -267,7 +298,7 @@ def refresh_if_changed(*extra_caches) -> bool:
     v, changed = data_version(), False
     if _SEEN[0] is not None and v != _SEEN[0]:
         for fn in (load_shots, load_players, load_teams, load_roles, _player_table,
-                   load_manifest, load_forecasts, load_evaluation, *extra_caches):
+                   load_manifest, load_forecasts, load_evaluation, load_games, *extra_caches):
             fn.cache_clear()
         changed = True
     _SEEN[0] = v

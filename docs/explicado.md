@@ -311,6 +311,20 @@ Con rangos igual de anchos, el nuestro acierta más y falla por igual por arriba
 
 ---
 
+### Las jornadas a medias (D32)
+
+**Qué hicimos.** Una jornada se juega en dos o más días. Ahora la app mira equipo por equipo: quien ya jugó sale con su resultado y quien no, con su previsión pendiente. Mientras falte algún partido, la jornada pone "en juego".
+
+**Por qué así (frente a qué alternativa).** Antes, con un solo partido terminado la app daba por jugada la jornada entera y escondía a todos los demás. Mirar solo si hay resultados de un equipo tampoco vale: si un jugador cambia de equipo después de congelar la previsión, su equipo antiguo parecería haber jugado. Por eso se mira la lista de partidos terminados.
+
+**Qué esperábamos.** Que los equipos sin jugar volvieran a verse sin tocar ninguna previsión congelada.
+
+**Qué salió.** Eso mismo. En la jornada 20, con 2 partidos con resultado de 10, salen 40 jugadores con su punto y 228 con su previsión pendiente.
+
+**Ejemplo.** El 29 de diciembre el Real Madrid salía con "0 jugadores" y "nan %" antes de tener resultado. Ahora se ven sus 15 previsiones.
+
+---
+
 ## 13. El asistente de scouting
 
 **Qué hicimos.** Una pestaña nueva, "Asistente", en la que se pregunta con palabras normales, por ejemplo *"búscame un tirador de esquina que meta más de lo esperado"*. Un modelo de lenguaje (Claude Opus 5.5) convierte la pregunta en una búsqueda sobre nuestros datos: temporada, rol, zona y mínimo de tiros. La app hace la búsqueda y el modelo explica el resultado en 3 a 6 frases. Debajo se ve la tabla exacta que ha consultado.

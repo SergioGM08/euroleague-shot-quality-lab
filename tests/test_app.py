@@ -155,6 +155,57 @@ def test_pestana_previsiones_no_rompe():
         assert not at.exception
 
 
+@pytest.fixture
+def jornada_a_medias(monkeypatch):
+    """La jornada 19 (congelada y completa) como si solo hubieran terminado los partidos del martes."""
+    from functools import lru_cache
+    ev, g = core.load_evaluation(), core.load_games()
+    g19 = g[g.Round == 19]
+    done = g19[g19.homecode.isin(["BES", "HTA", "ASV", "MUN", "VIR"])]
+    teams = set(done.homecode) | set(done.awaycode)
+    assert len(teams) == 10
+    # un jugador de un equipo que aún no ha jugado ya tiene resultado (cambió de equipo tras congelar)
+    fichado = ev[(ev.Round == 19) & (ev.TEAM == "RED")].ID_PLAYER.iloc[0]
+    ev2 = ev[(ev.Round < 19) | ((ev.Round == 19) & (ev.TEAM.isin(teams) | (ev.ID_PLAYER == fichado)))]
+    g2 = pd.concat([g[g.Round < 19], done])
+    monkeypatch.setattr(core, "load_evaluation", lru_cache(lambda: ev2))
+    monkeypatch.setattr(core, "load_games", lru_cache(lambda: g2))
+    return teams, fichado
+
+
+def test_jornada_a_medias_por_equipo(jornada_a_medias):
+    # D32: quien no tiene resultado porque su equipo no ha terminado está pendiente, no "no jugó"
+    teams, fichado = jornada_a_medias
+    est = core.forecast_rounds().set_index("Round").estado
+    assert est[19] == "en_juego" and est[18] == "jugada"
+    assert core.finished_teams(19) == teams
+    d = core.round_table(19)
+    assert (d[d.TEAM.isin(teams)].estado != "pendiente").all()
+    rest = d[~d.TEAM.isin(teams)]
+    assert (rest[rest.ID_PLAYER != fichado].estado == "pendiente").all()
+    assert (rest[rest.ID_PLAYER == fichado].estado == "jugado").all()
+
+
+@pytest.mark.parametrize("lang", ["es", "en"])
+def test_app_con_jornada_a_medias(jornada_a_medias, lang):
+    # D32: con todos, con un equipo que ha terminado, uno pendiente y el del jugador que cambió de equipo
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(APP / "app.py"), default_timeout=120)
+    at.query_params["lang"] = lang
+    at.run()
+    at.selectbox(key="fc_round").set_value(19).run()
+    assert not at.exception
+    assert any(T[lang]["fc_live"] in o for o in at.selectbox(key="fc_round").options)
+    n_kpi = lambda: [m.value for m in at.metric if m.label == T[lang]["fc_kpi_n"]]  # noqa: E731
+    for team, n in (("all", None), ("MAD", None), ("RED", "1"), ("PAN", "")):
+        at.selectbox(key="fc_team").set_value(team).run()
+        assert not at.exception, team
+        assert not any("nan" in str(m.value).lower() for m in at.metric), team
+        if n is not None:
+            assert n_kpi() == ([n] if n else []), team
+        assert len(at.selectbox(key="fc_pick").options) > 5, team      # se ve la previsión
+
+
 def test_cache_se_refresca_con_datos_nuevos(tmp_path, monkeypatch):
     """D27: si cambian los ficheros de datos (push de la tarea diaria), la app vacía sus cachés."""
     import os

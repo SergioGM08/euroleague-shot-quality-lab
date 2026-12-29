@@ -463,8 +463,8 @@ def madrid(ts: str) -> str:
     return pd.Timestamp(ts).tz_convert("Europe/Madrid").strftime("%d/%m/%Y %H:%M")
 
 
-def range_chart(d, played):
-    """Una fila por jugador: barra gris con su rango y punto con lo que hizo (o rombo con su media)."""
+def range_chart(d):
+    """Una fila por jugador: barra gris con su rango y punto con lo que hizo (o rombo con su media si no ha jugado)."""
     d = d.iloc[::-1]
     labels = [f"{n} · {e}" for n, e in zip(d.nombre, d.TEAM)]
     fig = go.Figure(go.Bar(x=d.hi - d.lo + 0.001, base=d.lo, y=labels, orientation="h", width=0.5,
@@ -472,8 +472,8 @@ def range_chart(d, played):
                            customdata=np.c_[d.lo, d.hi, d.media],
                            hovertemplate=f"%{{y}}<br>{_('fc_col_range')}: %{{customdata[0]:.0f}}-%{{customdata[1]:.0f}}"
                                          f"<br>{_('fc_col_mean')}: %{{customdata[2]:.1f}}<extra></extra>"))
-    if played:
-        j = d[d.pts_real.notna()]
+    j, p = d[d.estado == "jugado"], d[d.estado == "pendiente"]
+    if len(j):
         side = core.range_side(j.pts_real, j.lo, j.hi)  # mismo criterio que las cifras de la jornada
         col = np.where(side == "above", GREEN, np.where(side == "below", RED, NEUTRAL))
         word = {"above": "fc_above", "below": "fc_below", "in": "fc_normal"}
@@ -482,11 +482,11 @@ def range_chart(d, played):
         fig.add_trace(go.Scatter(x=j.pts_real, y=[f"{n} · {e}" for n, e in zip(j.nombre, j.TEAM)], mode="markers",
                                  marker=dict(size=13, color=col, line=dict(width=1, color="white")),
                                  customdata=tips, hovertemplate="<b>%{y}</b><br>%{customdata}<extra></extra>"))
-    else:
-        fig.add_trace(go.Scatter(x=d.media, y=labels, mode="markers", marker=dict(symbol="diamond", size=10, color=NEUTRAL),
+    if len(p):
+        fig.add_trace(go.Scatter(x=p.media, y=[f"{n} · {e}" for n, e in zip(p.nombre, p.TEAM)], mode="markers", marker=dict(symbol="diamond", size=10, color=NEUTRAL),
                                  hovertemplate=f"%{{y}}<br>{_('fc_col_mean')}: %{{x:.1f}}<extra></extra>"))
-    style(fig, max(260, 24 * len(d) + 60), xaxis=dict(title=_("ax_points"), range=[-1.5, max(d.hi.max(), d.get("pts_real", d.hi).max()) + 2]),
-          yaxis=dict(showgrid=False))
+    style(fig, max(260, 24 * len(d) + 60), xaxis=dict(title=_("ax_points"), range=[-1.5, max(d.hi.max(), d.pts_real.max()) + 2]),
+          yaxis=dict(showgrid=False, categoryorder="array", categoryarray=labels))
     return fig
 
 
@@ -519,7 +519,8 @@ with tabs[5]:
             c1, c2 = st.columns([2, 1])
             lbl = lambda r: _("fc_round_lbl", r=r, **{  # noqa: E731
                 "tipo": _("fc_frozen" if rounds.set_index("Round").tipo[r] == "congelada" else "fc_rebuilt"),
-                "estado": _("fc_played" if rounds.set_index("Round").jugada[r] else "fc_pending")})
+                "estado": _({"jugada": "fc_played", "en_juego": "fc_live", "por_jugar": "fc_pending"}[
+                    rounds.set_index("Round").estado[r]])})
             rnd = c1.selectbox(_("fc_round"), rounds.Round.tolist(), format_func=lbl, key="fc_round")
             info = rounds.set_index("Round").loc[rnd]
             d = core.round_table(rnd)
@@ -532,10 +533,10 @@ with tabs[5]:
                 st.success(_("fc_badge_frozen", d=madrid(info.creada_utc), h=info.sha256[:12]))
             else:
                 st.caption(_("fc_badge_rebuilt"))
-            played = bool(info.jugada) and "pts_real" in d
-            if played:                                    # quien no jugó no cuenta (la previsión se anula)
-                d = d[d.pts_real.notna()]
-                j = d[d.pts_real.notna()]
+            d = d[d.estado != "no_jugo"]                  # quien no jugó no cuenta (la previsión se anula)
+            j = d[d.estado == "jugado"]                   # el resto está pendiente: su equipo no ha terminado (D32)
+            played, mixed = len(j) > 0, 0 < len(j) < len(d)
+            if played:
                 k = st.columns(4)
                 k[0].metric(_("fc_kpi_n"), len(j))
                 side = core.range_side(j.pts_real, j.lo, j.hi)
@@ -544,7 +545,7 @@ with tabs[5]:
                 k[3].metric(_("fc_kpi_below"), f"{100 * (side == 'below').mean():.0f} %")
             with st.container(border=True):
                 card_title(_("fc_q_round" if played else "fc_q_round_pending"),
-                           _("fc_how_round" if played else "fc_how_round_pending"))
+                           _("fc_how_round_live" if mixed else "fc_how_round" if played else "fc_how_round_pending"))
                 sort = "mean"
                 if played:
                     sort = st.segmented_control(_("fc_sort"), ["mean", "surprise"], default="mean", key="fc_sort",
@@ -554,7 +555,7 @@ with tabs[5]:
                 else:
                     d = d.sort_values("media", ascending=False)
                 top = d.head(30) if team == "all" else d
-                show(range_chart(top, played))
+                show(range_chart(top))
             with st.container(border=True):
                 card_title(_("fc_table"))
                 cols = {"nombre": _("col_name"), "TEAM": _("col_team"), "rango": _("fc_col_range")}
